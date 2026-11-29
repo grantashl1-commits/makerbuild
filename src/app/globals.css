@@ -242,3 +242,8 @@ select.field option {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
 }
+
+/* Fallback when the app failed to start: no intro, everything visible. */
+.no-app [data-preloader] {
+  display: none;
+}
