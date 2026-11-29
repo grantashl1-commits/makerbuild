@@ -32,7 +32,9 @@ export const viewport: Viewport = {
 
 // Runs before first paint: flags JS (so reveal states apply without a flash)
 // and skips the intro panel for return visits in the same session.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('mb-intro')==='1')d.classList.add('intro-seen')}catch(e){}})();`;
+// Safety net: if the app hasn't started within 8s (blocked or failed scripts),
+// drop back to the plain, fully visible page instead of leaving the intro up.
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('mb-intro')==='1')d.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__mbReady){d.classList.remove('js');d.classList.add('no-app');document.querySelectorAll('[data-preloader]').forEach(function(e){e.remove()})}},8000)})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

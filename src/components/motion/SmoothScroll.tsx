@@ -14,6 +14,9 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   const first = useRef(true);
 
   useEffect(() => {
+    (window as Window & { __mbReady?: boolean }).__mbReady = true;
+    // If the boot fallback fired on a slow first load, switch the motion back on.
+    document.documentElement.classList.remove("no-app");
     document.documentElement.classList.add("js");
     if (prefersReducedMotion()) return;
 
