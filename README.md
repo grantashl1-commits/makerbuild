@@ -2,7 +2,7 @@
 
 Website concept for [Maker Build](https://www.makerbuild.co.nz), an award-winning, family-owned building company in Kinloch, Taupō.
 
-Built with Next.js (App Router), Tailwind CSS, GSAP (ScrollTrigger + SplitText) and Lenis. Content is managed in Sanity Studio at `/studio`, and the contact form sends email through Resend, with an optional copy saved to Supabase.
+Built with Next.js (App Router), Tailwind CSS, GSAP (ScrollTrigger + SplitText) and Lenis. Content is managed in Sanity Studio at `/studio`, and the contact form sends email through Resend, with each enquiry also saved in the Studio (Supabase optional).
 
 ## Run it
 

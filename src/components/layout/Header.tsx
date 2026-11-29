@@ -116,7 +116,7 @@ export function Header() {
       <div
         id="site-menu"
         ref={menuRef}
-        className="invisible fixed inset-0 z-40 flex bg-char opacity-0 lg:hidden"
+        className="woodgrain invisible fixed inset-0 z-40 flex opacity-0 lg:hidden"
         style={{ clipPath: "inset(0 0 100% 0)" }}
         aria-hidden={!open}
       >

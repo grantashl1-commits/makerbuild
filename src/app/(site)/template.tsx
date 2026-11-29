@@ -15,7 +15,7 @@ export default function Template({ children }: { children: ReactNode }) {
   });
   return (
     <>
-      <div ref={ref} className="pointer-events-none fixed inset-0 z-[75] hidden bg-char" aria-hidden />
+      <div ref={ref} className="pointer-events-none fixed inset-0 z-[75] hidden woodgrain" aria-hidden />
       {children}
     </>
   );

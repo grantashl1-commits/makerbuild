@@ -8,7 +8,7 @@ import { nav } from "./nav";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-char text-mist">
+    <footer className="woodgrain relative overflow-hidden text-mist">
       <div className="gridlines absolute inset-0" aria-hidden />
 
       {/* Closing call to action */}

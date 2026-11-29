@@ -109,6 +109,15 @@ export const awards: Award[] = [
     projectSlug: "the-fairways",
     projectName: "The Fairways Showhome",
   },
+  {
+    id: "2021-fairways-top100",
+    year: 2021,
+    programme: "Registered Master Builders House of the Year",
+    region: "National",
+    level: "National Top 100",
+    projectSlug: "the-fairways",
+    projectName: "The Fairways Showhome",
+  },
 ];
 
 export const projects: Project[] = [
@@ -116,7 +125,7 @@ export const projects: Project[] = [
     slug: "lacebark",
     name: "Lacebark",
     location: "Kinloch, Taupō",
-    year: "2021",
+    year: "2020",
     type: "New build",
     status: "Completed",
     featured: true,
@@ -124,14 +133,16 @@ export const projects: Project[] = [
       "A 330m² pavilion-style home on the edge of Kinloch Village, framed around views of Lake Taupō and Mount Ruapehu.",
     body: [
       "Lacebark is a series of gabled pavilions laid out along the land, each one turned to catch the light and the long views across Lake Taupō to Mount Ruapehu.",
-      "Cedar warms the entry and living pavilions, while dark vertical cladding keeps the forms crisp against the landscape. Inside, full-height gable glazing, a central fireplace and generous living spaces open straight onto the lawn.",
-      "The home earned a Gold Award and the New Home $1M – $1.5M category at the 2021 Registered Master Builders House of the Year, and a place in the national Top 100.",
+      "Designed by Project Zero Architecture and finished in September 2020, it's clad in cedar and Linea Oblique vertical weatherboards. Cedar warms the entry and living pavilions, while dark vertical cladding keeps the forms crisp against the landscape. Inside, full-height gable glazing, a central fireplace and generous living spaces open straight onto the lawn.",
+      "At the 2021 Registered Master Builders House of the Year it won a Gold Award and the New Home $1M – $1.5M category, and was named in the national Top 100. It was also featured in House of the Year: Inspiring Homes as 'The wide view yonder'.",
     ],
     facts: [
       { label: "Location", value: "Kinloch, Taupō" },
       { label: "Size", value: "330 m²" },
-      { label: "Form", value: "Pavilion-style, gabled" },
-      { label: "Exterior", value: "Cedar + vertical oblique cladding" },
+      { label: "Designer", value: "Project Zero Architecture" },
+      { label: "Form", value: "Triple pavilion, gabled" },
+      { label: "Exterior", value: "Cedar + Linea Oblique vertical weatherboards" },
+      { label: "Photography", value: "Joel McDowell" },
       { label: "Outlook", value: "Lake Taupō + Mount Ruapehu" },
     ],
     hero: img("/media/projects/lacebark/02.jpg", "Lacebark at dusk, its glazed gable glowing from inside"),
@@ -156,7 +167,7 @@ export const projects: Project[] = [
       { layout: "full", images: [img("/media/projects/lacebark/02.jpg", "Glazed gable and terrace at night")] },
     ],
     awardIds: ["2021-lacebark-gold", "2021-lacebark-category", "2021-lacebark-top100"],
-    todo: "Confirm photo-to-project match against the client's Facebook PDF; get architect/designer credit.",
+    todo: "Confirmed from Facebook captions (designer, cladding, photographer, Sept 2020 completion).",
   },
   {
     slug: "the-fairways",
@@ -171,13 +182,13 @@ export const projects: Project[] = [
     body: [
       "Built on The Fairways subdivision, wrapped around New Zealand's only Jack Nicklaus-designed golf course, this is the home we built to show what Maker Build is about.",
       "Crisp white forms sit against dark and cedar cladding, with decks stepping out onto the landscape. Inside there's a calm material palette of timber, matte black and soft stone, with joinery by Palazzo Kitchens, a butler's pantry, and a hard-working laundry and mudroom.",
-      "In July 2021 it took a Gold Award and the regional Builders Own Home category at the Registered Master Builders House of the Year.",
+      "In July 2021 it took a Gold Award and the regional Builders Own Home category at the Registered Master Builders House of the Year, and was named in the national Top 100.",
     ],
     facts: [
       { label: "Location", value: "The Fairways, Kinloch" },
       { label: "Type", value: "Builders own home / showhome" },
-      { label: "Designer", value: "Project Zero Architecture" },
       { label: "Kitchen", value: "Palazzo Kitchens" },
+      { label: "Photography", value: "Joel McDowell" },
       { label: "Completed", value: "2021" },
     ],
     hero: img("/media/projects/fairways/01.jpg", "Aerial view of The Fairways showhome among poplars"),
@@ -200,6 +211,7 @@ export const projects: Project[] = [
           img("/media/projects/fairways/fb45.jpg", "Laundry and mudroom with timber bench"),
         ],
       },
+      { layout: "full", images: [img("/media/projects/fairways/fb26.jpg", "Kitchen joinery detail with timber and black cabinetry")] },
       {
         layout: "offset",
         images: [
@@ -209,8 +221,74 @@ export const projects: Project[] = [
       },
     ],
     video: videos.awardHome,
-    awardIds: ["2021-fairways-gold", "2021-fairways-category"],
-    todo: "Confirm photo-to-project match; confirm designer credit.",
+    awardIds: ["2021-fairways-gold", "2021-fairways-category", "2021-fairways-top100"],
+    todo: "Showhome at 14 The Fairways confirmed (kitchen post Nov 2021, photos Joel McDowell). Designer credit still TBC.",
+  },
+  {
+    slug: "courtyard-lake-house",
+    name: "Courtyard Lake House",
+    location: "Kinloch, Lake Taupō",
+    year: "2025",
+    type: "New build, architectural",
+    status: "Completed",
+    featured: true,
+    summary:
+      "An architectural home in Kinloch designed with Mount Maunganui-based Object Office Architects, built in brick and timber around a sheltered courtyard.",
+    body: [
+      "Designed in collaboration with Object Office Architects, the Courtyard Lake House pairs solid brick forms with warm timber, arranged around a courtyard that shelters outdoor living from the wind.",
+      "Work started on site in Kinloch in autumn 2025, with the foundations going in above the lake. We'll be sharing more of the finished home very soon.",
+    ],
+    facts: [
+      { label: "Location", value: "Kinloch, Lake Taupō" },
+      { label: "Architect", value: "Object Office Architects" },
+      { label: "Exterior", value: "Brick + timber" },
+      { label: "Started", value: "March 2025" },
+    ],
+    hero: img("/media/projects/courtyard-lake-house/fb03.jpg", "Brick and timber pavilion of the Courtyard Lake House at sunset"),
+    cover: img("/media/projects/courtyard-lake-house/fb03.jpg", "Courtyard Lake House at sunset"),
+    gallery: [
+      {
+        layout: "pair",
+        images: [
+          img("/media/projects/courtyard-lake-house/fb61.jpg", "Corner glazing reflecting the sunset"),
+          img("/media/projects/courtyard-lake-house/render.jpg", "Object Office Architects' design for the Courtyard Lake House"),
+        ],
+      },
+      { layout: "full", images: [img("/media/projects/courtyard-lake-house/site.jpg", "Foundations going in above Lake Taupō, March 2025")] },
+    ],
+    awardIds: [],
+    todo: "fb03 + fb08 + fb07 confirmed from Facebook captions. fb61 (corner window) looks like the same brick home but isn't captioned. Need finished photography.",
+  },
+  {
+    slug: "acacia-bay",
+    name: "Acacia Bay",
+    location: "Acacia Bay, Taupō",
+    year: "2024",
+    type: "New build",
+    status: "Completed",
+    summary:
+      "A low, dark-clad home with cedar accents in Acacia Bay, built from the ground up and handed over just in time for Christmas 2024.",
+    body: [
+      "This Acacia Bay home started as a render in September 2023 and was handed over to its owners in December 2024.",
+      "Long, low forms in dark cladding with cedar accents sit quietly into the hillside, with a generous garage and entry wing.",
+    ],
+    facts: [
+      { label: "Location", value: "Acacia Bay, Taupō" },
+      { label: "Handover", value: "December 2024" },
+    ],
+    hero: img("/media/projects/acacia-bay/handover.jpg", "The Acacia Bay home at handover"),
+    cover: img("/media/projects/acacia-bay/handover.jpg", "The Acacia Bay home at handover"),
+    gallery: [
+      {
+        layout: "pair",
+        images: [
+          img("/media/projects/acacia-bay/render.jpg", "Concept render, September 2023"),
+          img("/media/projects/acacia-bay/frame.jpg", "Framing up in July 2024"),
+        ],
+      },
+    ],
+    awardIds: [],
+    todo: "Confirmed from Facebook captions. Need finished photography + designer credit.",
   },
   {
     slug: "lakeside",
@@ -218,7 +296,6 @@ export const projects: Project[] = [
     location: "Lake Taupō",
     type: "New build",
     status: "Completed",
-    featured: true,
     summary:
       "A two-storey family home in dark standing-seam cladding, wrapped around a sheltered pool courtyard above the lake.",
     body: [
@@ -253,87 +330,59 @@ export const projects: Project[] = [
     ],
     video: videos.hero,
     awardIds: [],
-    todo: "Project name and suburb TBC from the client (stills are from the drone video).",
+    todo: "Not in the Facebook PDF: name + location still TBC (stills come from the drone video). Possibly the 'Seven Oaks, Kinloch' build (Oct 2021) - ask the client.",
   },
   {
-    slug: "the-courtyard",
-    name: "The Courtyard House",
+    slug: "karaka-place",
+    name: "Karaka Place",
     location: "Kinloch",
-    type: "New build + outdoor living",
+    year: "2019",
+    type: "New build",
+    status: "Completed",
+    summary: "A Kinloch home in brick and dark vertical cladding, closed in just eight weeks after the floor went down.",
+    body: [
+      "Karaka Place was looking sharp only eight weeks after the floor went down, with the team making the most of a beautiful autumn in 2019.",
+    ],
+    facts: [
+      { label: "Location", value: "Kinloch" },
+      { label: "Built", value: "2019" },
+    ],
+    hero: img("/media/projects/karaka-place/build.jpg", "Karaka Place nearing completion in autumn 2019"),
+    cover: img("/media/projects/karaka-place/build.jpg", "Karaka Place nearing completion"),
+    gallery: [{ layout: "full", images: [img("/media/projects/karaka-place/sunset.jpg", "Brick and cedar at sunset")] }],
+    awardIds: [],
+    todo: "fb62 confirmed as Karaka Place. The sunset photo (old website TESB8658) is NOT confirmed as Karaka Place - check with client or move it.",
+  },
+  {
+    slug: "pergola-pool",
+    name: "Pergola + Pool",
+    location: "Taupō district",
+    type: "Outdoor living",
     status: "Completed",
     summary:
-      "An outdoor room built for long Taupō summers: a black steel pergola, a sunken lounge and a pool wrapped in hardwood decking.",
+      "An outdoor room built for long Taupō summers: a black pergola, an outdoor fireplace lounge and a pool wrapped in hardwood decking.",
     body: [
-      "Outdoor living is treated as another room of the house, with a black pergola framing a garden walk to an outdoor fireplace lounge.",
-      "Hardwood decking wraps the pool and leads straight back to the living spaces, all built to the same finish standard as the interiors.",
+      "Outdoor living treated as another room of the house, with a black pergola framing a garden walk to an outdoor fireplace lounge.",
+      "Hardwood decking wraps the pool and leads straight back to the living spaces, built to the same finish standard as the interiors.",
     ],
     facts: [
-      { label: "Location", value: "Kinloch" },
-      { label: "Scope", value: "Home + landscape structures" },
+      { label: "Scope", value: "Landscape structures + outdoor living" },
       { label: "Features", value: "Pergola, outdoor fireplace, pool deck" },
     ],
-    hero: img("/media/projects/courtyard/01.jpg", "Black pergola leading to an outdoor fireplace lounge"),
-    cover: img("/media/projects/courtyard/02.jpg", "Aerial view of a pool framed in hardwood decking"),
+    hero: img("/media/projects/pergola/01.jpg", "Black pergola leading to an outdoor fireplace lounge"),
+    cover: img("/media/projects/pergola/02.jpg", "Aerial view of a pool framed in hardwood decking"),
     gallery: [
-      { layout: "full", images: [img("/media/projects/courtyard/01.jpg", "The pergola walk")] },
+      { layout: "full", images: [img("/media/projects/pergola/01.jpg", "The pergola walk")] },
       {
         layout: "pair",
         images: [
-          img("/media/projects/courtyard/02.jpg", "Pool and deck from above"),
-          img("/media/projects/courtyard/fb64.jpg", "Outdoor lounge with fireplace"),
+          img("/media/projects/pergola/02.jpg", "Pool and deck from above"),
+          img("/media/projects/pergola/fb64.jpg", "Outdoor lounge with fireplace"),
         ],
       },
     ],
     awardIds: [],
-    todo: "Project name TBC from the client PDF.",
-  },
-  {
-    slug: "brick-and-cedar",
-    name: "Brick + Cedar",
-    location: "Taupō district",
-    type: "New build",
-    status: "Completed",
-    summary: "A low-slung home in brick and vertical cedar, with corner glazing set up to catch the evening sky.",
-    body: [
-      "A simple palette of brick and vertical cedar, carefully detailed, with deep corner windows that frame the sunset over the lawn.",
-    ],
-    facts: [
-      { label: "Location", value: "Taupō district" },
-      { label: "Exterior", value: "Brick + vertical cedar" },
-    ],
-    hero: img("/media/projects/brick-cedar/01.jpg", "Brick and cedar home reflecting a pink sunset"),
-    cover: img("/media/projects/brick-cedar/01.jpg", "Brick and cedar home at sunset"),
-    gallery: [
-      {
-        layout: "pair",
-        images: [
-          img("/media/projects/brick-cedar/fb61.jpg", "Corner glazing at sunset"),
-          img("/media/projects/brick-cedar/fb03.jpg", "Cedar carport at dusk"),
-        ],
-      },
-    ],
-    awardIds: [],
-    todo: "Project name + location TBC from the client PDF.",
-  },
-  {
-    slug: "highland",
-    name: "Highland",
-    location: "Kinloch",
-    type: "New build",
-    status: "Coming soon",
-    summary: "The next Maker Build home on the boards. Watch this space.",
-    body: [
-      "Highland is the next Maker Build home taking shape. We'll share it here as it comes out of the ground, from first slab to finished home.",
-    ],
-    facts: [
-      { label: "Location", value: "Kinloch" },
-      { label: "Status", value: "Coming soon" },
-    ],
-    hero: img("/media/projects/highland/render.jpg", "Architectural render of the Highland home"),
-    cover: img("/media/projects/highland/render.jpg", "Architectural render of the Highland home"),
-    gallery: [],
-    awardIds: [],
-    todo: "Confirm the render belongs to Highland; swap for a high-res render.",
+    todo: "Not in the Facebook PDF: project name TBC. Aerial pool shot is by Joel McDowell (JM filename) - may belong to another project.",
   },
 ];
 
@@ -365,7 +414,7 @@ export const services: Service[] = [
       "Whole-home transformations",
       "Outdoor living, decks + pergolas",
     ],
-    image: img("/media/projects/courtyard/01.jpg", "Black pergola and outdoor lounge"),
+    image: img("/media/projects/pergola/01.jpg", "Black pergola and outdoor lounge"),
     icon: "renovate",
   },
 ];
@@ -379,7 +428,7 @@ export const process: ProcessStep[] = [
   {
     title: "Design with the right people",
     body: "We bring in local Architectural Designers & Architects, or work from your plans, adding buildability and pricing input as the design comes together.",
-    image: img("/media/projects/highland/render.jpg", "Architectural render"),
+    image: img("/media/projects/courtyard-lake-house/render.jpg", "Architectural design for the Courtyard Lake House"),
   },
   {
     title: "Build it properly",
@@ -408,8 +457,8 @@ export const team: TeamMember[] = [
   },
   {
     name: "Andy Todd",
-    role: "2IC & Site Foreman",
-    bio: "As Aarons 2IC and one of our two Maker Build Site Foreman - Andy has added endless enthusiasm to the team. A talented motocross rider in his spare time - Andy is never late to work, gets burnt on a rainy day, and always has a perfect homemade lunch... thanks mum! (Update.... Andy has moved out of home, so it's store brought every day now.... sad face!)",
+    role: "Director + Site Foreman",
+    bio: "Andy has been with Maker Build since 2018, and in March 2025 became a part owner and Director alongside Aaron. As Aarons 2IC and one of our two Maker Build Site Foreman - Andy has added endless enthusiasm to the team. A talented motocross rider in his spare time - Andy is never late to work, gets burnt on a rainy day, and always has a perfect homemade lunch... thanks mum! (Update.... Andy has moved out of home, so it's store brought every day now.... sad face!)",
     photo: img("/media/team/andy.jpg", "Andy Todd"),
   },
   {
@@ -430,6 +479,12 @@ export const team: TeamMember[] = [
     bio: "Adult Apprentice James keeps the team entertained on a daily basis with some of the best travel yarns we have ever heard. The proud owner of a stunning moustache/mullet combination, James has taken to the trade like a total natural and is excited to learn everything there is to know about building!",
     photo: img("/media/team/james.jpg", "James Gurnell"),
   },
+  {
+    name: "Coop",
+    role: "Apprentice",
+    bio: "The newest member of the crew. Welcome to the Maker Build team Coop!",
+    photo: img("/media/team/coop.jpg", "Coop, Maker Build apprentice, on site in Kinloch"),
+  },
 ];
 
 export const testimonials: Testimonial[] = [
@@ -442,18 +497,18 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const life: Media[] = [
-  img("/media/life/fb05.jpg", "The crew in team colours at a summer sports day"),
-  img("/media/life/fb17.jpg", "The team in matching shirts at the Christmas do"),
-  img("/media/life/fb49.jpg", "Aaron, Kyly and family"),
+  img("/media/life/fb05.jpg", "The crew at Camp Awosting, Connecticut, summer 2025"),
+  img("/media/life/fb17.jpg", "Team night out at Synthony, Auckland, 2022"),
+  img("/media/life/fb49.jpg", "Aaron, Kyly and family, Christmas 2020"),
   img("/media/life/fb21.jpg", "Team dinner"),
-  img("/media/life/fb15.jpg", "Three of the crew on site"),
+  img("/media/life/fb15.jpg", "Three of the crew at summer camp in Connecticut, 2023"),
   img("/media/life/fb58.jpg", "Morning tea delivered to site"),
   img("/media/life/fb60.jpg", "Junior league team in Maker Build sponsored kits"),
   img("/media/life/fb65.jpg", "The Kinloch Beach Library and Toy Shed, proudly sponsored by Maker Build"),
   img("/media/life/fb12.jpg", "Aaron in a star-spangled vest"),
-  img("/media/life/fb04.jpg", "One of the crew on site with his tool belt"),
-  img("/media/life/fb16.jpg", "The crew lined up on the lake front"),
-  img("/media/life/fb06.jpg", "Aaron and Andy in front of the site container"),
+  img("/media/life/fb11.jpg", "Saturday mahi on a new Kinloch build"),
+  img("/media/life/fb16.jpg", "The whole crew"),
+  img("/media/life/fb06.jpg", "Aaron and Andy, now co-directors, March 2025"),
 ];
 
 export const awardNight: Media[] = [
@@ -473,12 +528,12 @@ export const press: Media[] = [
 ];
 
 export const onSite: Media[] = [
-  img("/media/process/fb27.jpg", "Site works above Kinloch with the lake behind"),
-  img("/media/process/fb10.jpg", "Foundations going in"),
-  img("/media/process/fb07.jpg", "Roof framing in the afternoon sun"),
+  img("/media/process/fb27.jpg", "Breaking ground at Seven Oaks, Kinloch, October 2021"),
+  img("/media/process/fb10.jpg", "The Acacia Bay build taking shape, July 2024"),
+  img("/media/process/fb07.jpg", "Foundations for the Courtyard Lake House, Kinloch"),
   img("/media/process/fb53.jpg", "The Maker Build vans on site"),
-  img("/media/life/fb13.jpg", "The crew on the deck of a finished home"),
-  img("/media/process/fb26.jpg", "Joinery detail"),
+  img("/media/life/fb13.jpg", "The crew wrapping up 2023"),
+  img("/media/process/fb59.jpg", "Te Kowhai build: trusses and steelwork going in, August 2019"),
 ];
 
 export const trustBadges = img(
@@ -499,7 +554,7 @@ export const copy = {
     marquee: ["Design + Build", "Renovation + Alteration + Addition"],
     awardsTitle: "Recognised by Registered Master Builders.",
     awardsBody:
-      "In 2021 two Maker Build homes took Gold at the Registered Master Builders House of the Year, Bay of Plenty & Central Plateau, with two category wins and a place in the national Top 100.",
+      "In 2021 two Maker Build homes took Gold at the Registered Master Builders House of the Year, Bay of Plenty & Central Plateau, with two category wins, and both were named in the national Top 100.",
   },
   about: {
     title: "A family business with a lot of heart.",

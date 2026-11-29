@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
+import { createClient } from "next-sanity";
 import { Resend } from "resend";
 
 // Contact form handler.
 // - Emails the enquiry to CONTACT_TO_EMAIL (info@makerbuild.co.nz) via Resend.
-// - Optionally stores a copy in Supabase (table: enquiries, see supabase/migrations).
+// - Optionally saves a copy as an "Enquiries" document in Sanity (shows in the
+//   Studio, no extra service needed) when SANITY_API_WRITE_TOKEN is set.
+// - Or, alternatively, in Supabase (table: enquiries, see supabase/migrations).
 // Both are skipped gracefully when their env vars aren't set, so the demo works
 // before the client's accounts are connected.
 
@@ -74,6 +77,28 @@ export async function POST(req: Request) {
     );
   }
 
+  const sanityProject = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+  if (sanityProject && process.env.SANITY_API_WRITE_TOKEN) {
+    const writer = createClient({
+      projectId: sanityProject,
+      dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
+      apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2025-10-01",
+      token: process.env.SANITY_API_WRITE_TOKEN,
+      useCdn: false,
+    });
+    tasks.push(
+      writer.create({
+        _type: "enquiry",
+        receivedAt: new Date().toISOString(),
+        name: `${e.firstName} ${e.lastName}`,
+        email: e.email,
+        phone: e.phone || undefined,
+        projectType: e.projectType || undefined,
+        message: e.message,
+      })
+    );
+  }
+
   if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
     tasks.push(
       fetch(`${process.env.SUPABASE_URL}/rest/v1/enquiries`, {
@@ -99,7 +124,7 @@ export async function POST(req: Request) {
   }
 
   if (!tasks.length) {
-    console.info("[contact] No RESEND_API_KEY / SUPABASE_URL set; enquiry not delivered:", { ...e, message: e.message.slice(0, 80) });
+    console.info("[contact] No RESEND_API_KEY / Sanity token / SUPABASE_URL set; enquiry not delivered:", { ...e, message: e.message.slice(0, 80) });
     return NextResponse.json({ ok: true, delivered: false });
   }
 

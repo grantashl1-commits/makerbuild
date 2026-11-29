@@ -155,3 +155,24 @@ export const photoSet = defineType({
   ],
   preview: { select: { title: "key", media: "images.0" } },
 });
+
+/** Website enquiries, written by /api/contact. Read-only in the Studio. */
+export const enquiry = defineType({
+  name: "enquiry",
+  title: "Enquiries",
+  type: "document",
+  readOnly: true,
+  fields: [
+    defineField({ name: "receivedAt", title: "Received", type: "datetime" }),
+    defineField({ name: "name", type: "string" }),
+    defineField({ name: "email", type: "string" }),
+    defineField({ name: "phone", type: "string" }),
+    defineField({ name: "projectType", title: "Project type", type: "string" }),
+    defineField({ name: "message", type: "text", rows: 8 }),
+  ],
+  orderings: [{ title: "Newest first", name: "received", by: [{ field: "receivedAt", direction: "desc" }] }],
+  preview: {
+    select: { title: "name", subtitle: "projectType", date: "receivedAt" },
+    prepare: ({ title, subtitle, date }) => ({ title, subtitle: [date?.slice(0, 10), subtitle].filter(Boolean).join(" / ") }),
+  },
+});

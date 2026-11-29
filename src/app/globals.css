@@ -138,6 +138,14 @@ body {
   background-position: center;
 }
 
+/* Charred-timber grain, sampled from the board behind the Maker Build logo. */
+@utility woodgrain {
+  background-color: var(--color-char);
+  background-image: linear-gradient(rgb(14 14 13 / 0.3), rgb(14 14 13 / 0.45)), url("/media/brand/woodgrain.jpg");
+  background-size: auto, 1084px auto;
+  background-repeat: repeat;
+}
+
 /* Film grain over the whole page for a photographic finish. */
 .grain {
   pointer-events: none;

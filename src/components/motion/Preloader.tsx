@@ -64,7 +64,7 @@ export function Preloader() {
 
   if (done) return null;
   return (
-    <div ref={ref} data-preloader className="fixed inset-0 z-[80] flex items-center justify-center bg-ink">
+    <div ref={ref} data-preloader className="woodgrain fixed inset-0 z-[80] flex items-center justify-center">
       <div data-pre-inner className="flex flex-col items-center gap-6">
         <div data-pre-mark>
           <Mark className="h-16 w-auto text-paper md:h-20" />
