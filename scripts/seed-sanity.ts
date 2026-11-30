@@ -37,7 +37,7 @@ const row = (r: GalleryRow) => ({ _key: key(), _type: "galleryRow", layout: r.la
 const docs: Record<string, unknown>[] = [];
 
 docs.push({ _id: "siteSettings", _type: "siteSettings", ...site.settings,
-  heroVideo: video(site.videos.hero), awardVideo: video(site.videos.awardHome), timelapseVideo: video(site.videos.timelapseA),
+  heroVideo: video(site.videos.homeHero), awardVideo: video(site.videos.awardHome), timelapseVideo: video(site.videos.timelapseA),
   processVideo: video(site.videos.onSite), teamVideo: video(site.videos.skydive) });
 
 docs.push({ _id: "pageCopy", _type: "pageCopy", home: site.copy.home,

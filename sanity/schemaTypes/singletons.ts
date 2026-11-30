@@ -23,7 +23,7 @@ export const siteSettings = defineType({
     defineField({ name: "facebookFollowers", title: "Facebook follower count", type: "string", group: "social" }),
     defineField({ name: "instagram", type: "url", group: "social" }),
     defineField({ name: "instagramHandle", type: "string", group: "social" }),
-    defineField({ name: "heroVideo", title: "Homepage hero video", type: "videoAsset", group: "video" }),
+    defineField({ name: "heroVideo", title: "Homepage hero video", description: "Plays muted behind the homepage headline. Landscape or square MP4, 20-40 seconds.", type: "videoAsset", group: "video" }),
     defineField({ name: "awardVideo", title: "Award-winning home video", type: "videoAsset", group: "video" }),
     defineField({ name: "timelapseVideo", title: "Construction time-lapse", type: "videoAsset", group: "video" }),
     defineField({ name: "processVideo", title: "On-site process video", type: "videoAsset", group: "video" }),
