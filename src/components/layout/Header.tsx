@@ -3,13 +3,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mark, Wordmark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 import { useLenis } from "@/components/motion/SmoothScroll";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { settings } from "@/content/site";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { nav } from "./nav";
+
+/** Live Kinloch time, a quiet local touch in the header. */
+function KinlochTime() {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    const f = new Intl.DateTimeFormat("en-NZ", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Pacific/Auckland" });
+    const tick = () => setT(f.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 20_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <p className="label hidden items-center gap-3 text-[0.72rem] text-mist md:flex" aria-label="Local time in Kinloch">
+      <span className="relative flex h-1.5 w-1.5">
+        <span className="absolute inset-0 animate-ping rounded-full bg-glow/60" />
+        <span className="relative h-1.5 w-1.5 rounded-full bg-glow" />
+      </span>
+      Kinloch, NZ <span className="tabular-nums text-paper">{t || "--:--"}</span>
+    </p>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -20,7 +41,6 @@ export function Header() {
   const [preview, setPreview] = useState<string>(nav[0].image);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Hide on the way down, return on the way up.
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
@@ -42,21 +62,31 @@ export function Header() {
     if (open) lenis?.stop();
     else lenis?.start();
     document.documentElement.style.overflow = open ? "hidden" : "";
+    const panels = el.querySelectorAll("[data-menu-panel]");
     if (prefersReducedMotion()) {
-      gsap.set(el, { autoAlpha: open ? 1 : 0, clipPath: "inset(0 0 0% 0)" });
+      gsap.set(el, { autoAlpha: open ? 1 : 0 });
+      gsap.set(panels, { yPercent: 0 });
       return;
     }
     if (open) {
       gsap.set(el, { autoAlpha: 1 });
-      gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1, ease: "expo.inOut" });
-      gsap.fromTo(
-        el.querySelectorAll("[data-menu-item]"),
-        { yPercent: 110 },
-        { yPercent: 0, duration: 1.1, stagger: 0.06, delay: 0.35, ease: "expo.out" }
-      );
-      gsap.fromTo(el.querySelectorAll("[data-menu-fade]"), { opacity: 0 }, { opacity: 1, duration: 1, delay: 0.6 });
+      // Two timber "boards" slide in from opposite edges, then the links rise.
+      gsap.fromTo(panels, { yPercent: (i) => (i ? 100 : -100) }, { yPercent: 0, duration: 1, ease: "expo.inOut", stagger: 0.06 });
+      gsap.fromTo(el.querySelectorAll("[data-menu-item]"), { yPercent: 120 }, { yPercent: 0, duration: 1.2, stagger: 0.05, delay: 0.45, ease: "expo.out" });
+      gsap.fromTo(el.querySelectorAll("[data-menu-fade]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.7, stagger: 0.08 });
+      gsap.fromTo("[data-menu-gable]", { clipPath: "polygon(50% 100%, 50% 100%, 50% 100%, 50% 100%, 50% 100%)" }, {
+        clipPath: "polygon(50% 0%, 100% 30%, 100% 100%, 0% 100%, 0% 30%)",
+        duration: 1.4,
+        delay: 0.5,
+        ease: "expo.inOut",
+      });
     } else {
-      gsap.to(el, { clipPath: "inset(0 0 100% 0)", duration: 0.8, ease: "expo.inOut", onComplete: () => gsap.set(el, { autoAlpha: 0 }) });
+      gsap.to(panels, {
+        yPercent: (i) => (i ? 100 : -100),
+        duration: 0.8,
+        ease: "expo.inOut",
+        onComplete: () => gsap.set(el, { autoAlpha: 0 }),
+      });
     }
   }, [open, lenis]);
 
@@ -69,97 +99,114 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,backdrop-filter] duration-700 ease-[var(--ease-out-expo)] ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-700 ease-[var(--ease-out-expo)] ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${solid && !open ? "bg-ink/70 backdrop-blur-md" : "bg-transparent"}`}
+        } ${solid && !open ? "bg-ink/60 backdrop-blur-md" : "bg-transparent"}`}
       >
-        <div className="flex h-[var(--header-h)] items-center justify-between px-gutter">
-          <Link href="/" className="group flex items-center gap-3 text-paper" aria-label="Maker Build home">
+        <div className="grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center px-gutter">
+          <Link href="/" className="group flex w-fit items-center gap-3 text-paper" aria-label="Maker Build home">
             <Mark className="h-7 w-auto transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-0.5" />
             <Wordmark className="hidden h-[0.8rem] w-auto sm:block" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-            {nav.slice(0, 5).map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className={`label ulink pb-1 text-[0.82rem] transition-colors ${
-                  pathname.startsWith(n.href) ? "text-paper" : "text-mist hover:text-paper"
-                }`}
-              >
-                {n.label}
-              </Link>
-            ))}
-            <Link
-              href="/contact"
-              className="label group flex items-center gap-3 border border-paper/30 px-5 py-3 text-[0.82rem] text-paper transition-colors duration-500 hover:border-paper hover:bg-paper hover:text-ink"
-            >
-              Start a project
-              <Icon name="arrow" size={16} className="transition-transform duration-500 group-hover:translate-x-1" />
-            </Link>
-          </nav>
+          <KinlochTime />
 
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="label flex items-center gap-3 text-paper lg:hidden"
+            className="group col-start-3 flex items-center gap-4 justify-self-end text-paper"
             aria-expanded={open}
             aria-controls="site-menu"
           >
-            <span>{open ? "Close" : "Menu"}</span>
-            <Icon name={open ? "close" : "menu"} size={22} />
+            <span className="label relative h-4 overflow-hidden text-[0.82rem]">
+              <span className={`block transition-transform duration-700 ease-[var(--ease-out-expo)] ${open ? "-translate-y-full" : ""}`}>Menu</span>
+              <span className={`absolute inset-x-0 top-full block transition-transform duration-700 ease-[var(--ease-out-expo)] ${open ? "-translate-y-full" : ""}`}>
+                Close
+              </span>
+            </span>
+            {/* Two peaks from the logo that fold into a cross. */}
+            <svg viewBox="0 0 32 20" className="h-5 w-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" aria-hidden>
+              <path
+                className="transition-[d] duration-700 ease-[var(--ease-out-expo)]"
+                d={open ? "M7 2 L25 18 L25 18" : "M1 18 L10 3 L19 18"}
+                style={{ d: `path("${open ? "M7 2 L25 18 L25 18" : "M1 18 L10 3 L19 18"}")` } as CSSProperties}
+              />
+              <path
+                className="transition-[d] duration-700 ease-[var(--ease-out-expo)]"
+                d={open ? "M7 18 L25 2 L25 2" : "M13 18 L22 3 L31 18"}
+                style={{ d: `path("${open ? "M7 18 L25 2 L25 2" : "M13 18 L22 3 L31 18"}")` } as CSSProperties}
+              />
+            </svg>
           </button>
         </div>
       </header>
 
-      <div
-        id="site-menu"
-        ref={menuRef}
-        className="woodgrain invisible fixed inset-0 z-40 flex opacity-0 lg:hidden"
-        style={{ clipPath: "inset(0 0 100% 0)" }}
-        aria-hidden={!open}
-      >
-        <div className="relative hidden w-2/5 overflow-hidden md:block" data-menu-fade>
-          <Image key={preview} src={preview} alt="" fill sizes="40vw" className="object-cover opacity-70" />
-        </div>
-        <div className="gridlines flex flex-1 flex-col justify-between px-gutter pb-10 pt-[calc(var(--header-h)+4vh)]">
-          <nav aria-label="Mobile">
-            <ul className="space-y-1">
-              {nav.map((n, i) => (
-                <li key={n.href} className="overflow-hidden">
-                  <Link
-                    href={n.href}
-                    data-menu-item
-                    tabIndex={open ? 0 : -1}
-                    onMouseEnter={() => setPreview(n.image)}
-                    className="display flex items-baseline gap-4 text-[clamp(2.6rem,11vw,5rem)] text-paper"
-                  >
-                    <span className="label text-[0.7rem] text-stone">0{i + 1}</span>
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div data-menu-fade className="grid gap-6 text-mist sm:grid-cols-2">
-            <div className="space-y-1">
-              <p className="label text-stone">Talk to us</p>
-              <a href={`tel:${settings.phoneHref}`} className="block text-lg text-paper" tabIndex={open ? 0 : -1}>
-                {settings.phone}
-              </a>
-              <a href={`mailto:${settings.email}`} className="block text-lg text-paper" tabIndex={open ? 0 : -1}>
-                {settings.email}
-              </a>
+      <div id="site-menu" ref={menuRef} className="invisible fixed inset-0 z-40 opacity-0" aria-hidden={!open}>
+        <div data-menu-panel className="woodgrain absolute inset-y-0 left-0 w-full lg:w-[62%]" />
+        <div data-menu-panel className="absolute inset-y-0 right-0 hidden w-[38%] bg-char lg:block" />
+
+        <div className="relative grid h-full lg:grid-cols-[62%_38%]">
+          <div className="flex flex-col justify-between px-gutter pb-8 pt-[calc(var(--header-h)+5vh)]">
+            <nav aria-label="Main">
+              <ul>
+                {nav.map((n, i) => {
+                  const active = pathname.startsWith(n.href);
+                  return (
+                    <li key={n.href} className="overflow-hidden">
+                      <Link
+                        href={n.href}
+                        data-menu-item
+                        tabIndex={open ? 0 : -1}
+                        onMouseEnter={() => setPreview(n.image)}
+                        onFocus={() => setPreview(n.image)}
+                        className="group flex items-baseline gap-5 py-1"
+                      >
+                        <span className="label w-8 text-[0.7rem] text-stone">0{i + 1}</span>
+                        <span
+                          className={`display text-[clamp(3rem,8.5vw,7.5rem)] leading-[0.92] transition-[letter-spacing,color] duration-700 ease-[var(--ease-out-expo)] group-hover:tracking-[0.02em] ${
+                            active ? "concrete-text" : "hover-concrete text-paper"
+                          }`}
+                        >
+                          {n.label}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div data-menu-fade className="grid gap-6 pt-10 text-mist sm:grid-cols-3">
+              <div>
+                <p className="label mb-2 text-stone">Call</p>
+                <a href={`tel:${settings.phoneHref}`} className="ulink text-lg text-paper" tabIndex={open ? 0 : -1}>
+                  {settings.phone}
+                </a>
+              </div>
+              <div>
+                <p className="label mb-2 text-stone">Email</p>
+                <a href={`mailto:${settings.email}`} className="ulink text-lg text-paper" tabIndex={open ? 0 : -1}>
+                  {settings.email}
+                </a>
+              </div>
+              <div className="flex items-end gap-4">
+                <a href={settings.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="text-paper" tabIndex={open ? 0 : -1}>
+                  <Icon name="facebook" size={24} />
+                </a>
+                <a href={settings.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="text-paper" tabIndex={open ? 0 : -1}>
+                  <Icon name="instagram" size={24} />
+                </a>
+              </div>
             </div>
-            <div className="flex items-end gap-4 sm:justify-end">
-              <a href={settings.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="text-paper" tabIndex={open ? 0 : -1}>
-                <Icon name="facebook" size={26} />
-              </a>
-              <a href={settings.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="text-paper" tabIndex={open ? 0 : -1}>
-                <Icon name="instagram" size={26} />
-              </a>
+          </div>
+
+          {/* Preview framed in a gable, the shape of the homes we build. */}
+          <div className="relative hidden items-center justify-center p-[6vh] lg:flex">
+            <div data-menu-gable className="relative aspect-[4/5] w-full max-w-[30rem] overflow-hidden">
+              <Image key={preview} src={preview} alt="" fill sizes="30vw" className="animate-[menuimg_1.2s_var(--ease-out-expo)] object-cover" />
             </div>
+            <p data-menu-fade className="label absolute bottom-8 left-0 right-0 text-center text-stone">
+              Award-winning builders / Kinloch + Taupō
+            </p>
           </div>
         </div>
       </div>

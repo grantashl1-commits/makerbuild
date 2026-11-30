@@ -5,8 +5,7 @@ import { Marquee } from "@/components/motion/Scroll";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ArrowLink, Eyebrow } from "@/components/ui/bits";
 import { Fill, Picture } from "@/components/ui/Picture";
-import { Video } from "@/components/ui/Video";
-import { img } from "@/content/site";
+import { WatchableVideo } from "@/components/ui/Video";
 import { getCopy, getPhotoSet, getSettings, getTeam, getVideos } from "@/lib/cms";
 
 export const metadata: Metadata = {
@@ -27,8 +26,16 @@ export default async function AboutPage() {
       <PageHeader
         eyebrow="About Maker Build"
         title={copy.about.title}
-        media={img("/media/team/group-1.jpg", "The Maker Build crew sitting on the hill above Lake Taupō")}
       />
+
+      {/* Whole crew, shown uncropped at the photo's own proportions. */}
+      <section className="px-gutter">
+        <Reveal>
+          <figure className="relative overflow-hidden bg-ash" style={{ aspectRatio: `${copy.about.teamBanner.width ?? 1608} / ${copy.about.teamBanner.height ?? 866}` }}>
+            <Fill media={copy.about.teamBanner} sizes="100vw" priority />
+          </figure>
+        </Reveal>
+      </section>
 
       {/* Story */}
       <section className="gridlines px-gutter py-24 md:py-36">
@@ -46,18 +53,16 @@ export default async function AboutPage() {
               ))}
             </Reveal>
           </div>
-          <Reveal className="grid grid-cols-2 gap-4 md:col-span-5 md:col-start-8" stagger={0.15}>
-            {owners.map((m, i) => (
-              <figure key={m.name} data-reveal className={i === 1 ? "mt-16" : ""}>
-                <div className="relative aspect-[3/4] overflow-hidden bg-ash">
-                  <Fill media={m.photo} sizes="(min-width: 768px) 22vw, 50vw" />
-                </div>
-                <figcaption className="mt-4">
-                  <p className="text-lg text-paper">{m.name}</p>
-                  <p className="label mt-1 text-stone">{m.role}</p>
-                </figcaption>
-              </figure>
-            ))}
+          <Reveal className="md:col-span-5 md:col-start-8">
+            <figure data-reveal>
+              <div className="relative aspect-square overflow-hidden bg-ash">
+                <Fill media={copy.about.familyPhoto} sizes="(min-width: 768px) 40vw, 100vw" />
+              </div>
+              <figcaption className="mt-4 flex items-baseline justify-between gap-4">
+                <p className="text-lg text-paper">{copy.about.familyCaption}</p>
+                <p className="label text-stone">{owners.map((o) => o.name.split(" ")[0]).join(" + ")} / Owners</p>
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>
@@ -68,7 +73,7 @@ export default async function AboutPage() {
           <div className="md:col-span-7">
             <Eyebrow className="mb-5">Meet our team</Eyebrow>
             <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-              The crew taking your build to <span className="serif-accent">the next level</span>
+              The crew behind <span className="concrete-text">every build</span>
             </SplitReveal>
           </div>
         </div>
@@ -111,7 +116,7 @@ export default async function AboutPage() {
             <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
               <Eyebrow className="mb-5">Off the tools</Eyebrow>
               <SplitReveal className="display text-[clamp(2.4rem,4.6vw,4.6rem)] text-paper">
-                Summer Olympics, <span className="serif-accent">event one</span>
+                Summer Olympics, <span className="concrete-text">event one</span>
               </SplitReveal>
               <Reveal className="mt-6">
                 <p className="text-lg text-mist">
@@ -131,8 +136,8 @@ export default async function AboutPage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 md:col-span-8 md:grid-cols-3 md:gap-4">
-            <div className="relative col-span-1 row-span-2 aspect-[9/16] overflow-hidden bg-ash" data-cursor="Watch">
-              <Video src={videos.skydive.src} poster={videos.skydive.poster} label={videos.skydive.caption} />
+            <div className="relative col-span-1 row-span-2 aspect-[9/16] overflow-hidden bg-ash">
+              <WatchableVideo src={videos.skydive.src} poster={videos.skydive.poster} label={videos.skydive.caption} />
             </div>
             {offTools.slice(0, 8).map((m) => (
               <Reveal key={m.src}>
@@ -152,7 +157,7 @@ export default async function AboutPage() {
             <div className="md:col-span-5">
               <p className="label mb-5 text-cedar">Community</p>
               <SplitReveal className="display text-[clamp(2.4rem,4.6vw,4.6rem)]">
-                Proud to back <span className="serif-accent">Kinloch</span>
+                Proud to back <span className="concrete-text-dark">Kinloch</span>
               </SplitReveal>
               <Reveal className="mt-6">
                 <p className="text-lg leading-relaxed text-ink/70">

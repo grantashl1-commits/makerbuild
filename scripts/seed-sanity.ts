@@ -40,7 +40,8 @@ docs.push({ _id: "siteSettings", _type: "siteSettings", ...site.settings,
   heroVideo: video(site.videos.hero), awardVideo: video(site.videos.awardHome), timelapseVideo: video(site.videos.timelapseA),
   processVideo: video(site.videos.onSite), teamVideo: video(site.videos.skydive) });
 
-docs.push({ _id: "pageCopy", _type: "pageCopy", home: site.copy.home, about: site.copy.about });
+docs.push({ _id: "pageCopy", _type: "pageCopy", home: site.copy.home,
+  about: { ...site.copy.about, teamBanner: image(site.copy.about.teamBanner), familyPhoto: image(site.copy.about.familyPhoto) } });
 
 site.awards.forEach((a) =>
   docs.push({ _id: a.id, _type: "award", year: a.year, programme: a.programme, region: a.region, level: a.level, category: a.category,

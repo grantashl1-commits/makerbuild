@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Palette drawn from Lacebark at dusk: charcoal cladding, cedar, the warm
-   glow of a lit gable, and the lake-stone greys of Kinloch. */
+/* Palette: charred timber (the logo board) and board-formed concrete.
+   Accents are concrete greys rather than a colour, so the photography of
+   the homes carries the warmth. */
 @theme {
   --color-ink: #0e0e0d;
   --color-char: #161614;
@@ -11,12 +12,14 @@
   --color-mist: #b9b3a8;
   --color-bone: #ebe6dd;
   --color-paper: #f5f2ec;
-  --color-cedar: #a86a42;
-  --color-cedar-deep: #7b4a2c;
-  --color-glow: #e0ad6c;
+  /* Concrete tones (token names kept so components don't change). */
+  --color-cedar: #8e8a83;
+  --color-cedar-deep: #5f5c57;
+  --color-glow: #d4d0c8;
 
-  --font-sans: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  /* Barlow Condensed echoes the logo's condensed wordmark; Barlow (same
+     family) keeps body copy calm and readable. */
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
   --font-cond: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -76,17 +79,30 @@ body {
 }
 
 @utility display {
-  font-family: var(--font-sans);
-  font-weight: 300;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  font-family: var(--font-cond);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.88;
 }
 
-@utility serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+/* Words filled with board-formed concrete. */
+@utility concrete-text {
+  background-image: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22)), url("/media/brand/concrete.jpg");
+  background-size: auto, 1200px auto;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility concrete-text-dark {
+  background-image: linear-gradient(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.38)), url("/media/brand/concrete.jpg");
+  background-size: auto, 1200px auto;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility px-gutter {
@@ -246,4 +262,31 @@ select.field option {
 /* Fallback when the app failed to start: no intro, everything visible. */
 .no-app [data-preloader] {
   display: none;
+}
+
+/* Menu links fill with concrete on hover. */
+.group:hover .hover-concrete,
+.group:focus-visible .hover-concrete {
+  background-image: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22)), url("/media/brand/concrete.jpg");
+  background-size: auto, 1200px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes menuimg {
+  from { transform: scale(1.18); }
+  to { transform: scale(1); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.concrete-wordmark {
+  background-image: linear-gradient(rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.25)), url("/media/brand/concrete.jpg");
+  background-size: cover;
+  background-position: center 40%;
+  -webkit-mask: url("/media/brand/wordmark.svg") center / contain no-repeat;
+  mask: url("/media/brand/wordmark.svg") center / contain no-repeat;
 }

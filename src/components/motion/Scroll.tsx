@@ -152,7 +152,7 @@ export function HorizontalRail({ children, header, className = "" }: { children:
   );
   return (
     <section ref={ref} className={`relative overflow-hidden lg:h-svh ${className}`}>
-      <div className="flex h-full flex-col justify-center gap-10 py-20 lg:py-0">
+      <div className="flex h-full flex-col justify-center gap-8 py-20 lg:py-0 lg:pt-[var(--header-h)]">
         {header}
         <div
           data-rail-track

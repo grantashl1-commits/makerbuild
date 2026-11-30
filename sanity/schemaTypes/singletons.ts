@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { imageField } from "./shared";
 
 export const siteSettings = defineType({
   name: "siteSettings",
@@ -64,6 +65,9 @@ export const pageCopy = defineType({
       fields: [
         defineField({ name: "title", type: "string" }),
         defineField({ name: "story", title: "Story paragraphs", type: "array", of: [{ type: "text", rows: 4 }] }),
+        imageField("teamBanner", "Team banner photo", { description: "Shown full width at the top of the About page, uncropped." }),
+        imageField("familyPhoto", "Family photo"),
+        defineField({ name: "familyCaption", title: "Family photo caption", type: "string" }),
       ],
     }),
   ],

@@ -85,10 +85,15 @@ export async function getPhotoSet(key: PhotoSetKey): Promise<Media[]> {
 }
 
 export async function getCopy() {
-  const r = await query<typeof local.copy>(`*[_type=="pageCopy"][0]{ home, about }`);
+  const r = await query<Partial<typeof local.copy>>(
+    `*[_type=="pageCopy"][0]{ home, about{ title, story, familyCaption, ${image("teamBanner")}, ${image("familyPhoto")} } }`
+  );
   return {
     home: { ...local.copy.home, ...(r?.home ?? {}) },
-    about: { ...local.copy.about, ...(r?.about ?? {}) },
+    about: {
+      ...local.copy.about,
+      ...Object.fromEntries(Object.entries(r?.about ?? {}).filter(([, v]) => v != null && !(typeof v === "object" && !Array.isArray(v) && !(v as { src?: string }).src))),
+    } as typeof local.copy.about,
   };
 }
 

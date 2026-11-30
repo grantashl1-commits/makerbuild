@@ -7,7 +7,7 @@ export default function NotFound() {
       <Mark className="mb-10 h-12 w-auto text-cedar" />
       <p className="label mb-6 text-glow">404</p>
       <h1 className="display max-w-[14ch] text-[clamp(3rem,8vw,8rem)] text-paper">
-        This page is still <span className="serif-accent">on the boards.</span>
+        This page is still <span className="concrete-text">on the boards.</span>
       </h1>
       <div className="mt-12">
         <ArrowLink href="/">Back to home</ArrowLink>
