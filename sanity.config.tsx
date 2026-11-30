@@ -18,11 +18,6 @@ const structure: StructureResolver = (S) =>
   S.list()
     .title("Maker Build")
     .items([
-      S.listItem()
-        .title("Enquiries")
-        .id("enquiries")
-        .child(S.documentTypeList("enquiry").title("Website enquiries").defaultOrdering([{ field: "receivedAt", direction: "desc" }])),
-      S.divider(),
       S.listItem().title("Site settings").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
       S.listItem().title("Page text").id("pageCopy").child(S.document().schemaType("pageCopy").documentId("pageCopy")),
       S.divider(),

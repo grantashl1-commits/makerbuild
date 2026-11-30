@@ -38,7 +38,7 @@ Check https://www.sanity.io/pricing before signing up, as limits change.
 
    Published changes then appear on the live site within a few seconds
    (otherwise within 60 seconds).
-7. **Members** → invite Aaron and Kyly as *Editors*.
+7. **Members** → invite Aaron and Kyly as *Administrators* (the Free plan only has Administrator and Viewer roles).
 
 Until step 4 is done the site simply renders the bundled content in
 `src/content/site.ts`, and `/studio` shows a "not connected yet" note.
