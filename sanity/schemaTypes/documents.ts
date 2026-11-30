@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { MATERIALS, SUBURBS } from "../../src/content/types";
 import { imageField, imageMember, orderField } from "./shared";
 
 export const project = defineType({
@@ -16,6 +17,34 @@ export const project = defineType({
     defineField({ name: "location", type: "string", group: "main", validation: (r) => r.required() }),
     defineField({ name: "year", type: "string", group: "main" }),
     defineField({ name: "type", title: "Project type", type: "string", group: "main", initialValue: "New build" }),
+    defineField({
+      name: "category",
+      title: "Filter category",
+      type: "string",
+      group: "main",
+      initialValue: "new-build",
+      options: { list: [{ title: "New build", value: "new-build" }, { title: "Renovation / alteration / addition", value: "renovation" }], layout: "radio" },
+    }),
+    defineField({
+      name: "suburb",
+      title: "Suburb (for the map)",
+      description: "Suburb only. Never enter a street address: the map is public.",
+      type: "string",
+      group: "main",
+      options: { list: [...SUBURBS] },
+    }),
+    defineField({ name: "sizeM2", title: "Size (m²)", type: "number", group: "main" }),
+    defineField({
+      name: "materials",
+      title: "Material palette",
+      description: "Shown as real texture swatches on the project page.",
+      type: "array",
+      group: "main",
+      of: [{ type: "string" }],
+      options: { list: [...MATERIALS] },
+    }),
+    defineField({ name: "quote", title: "Client quote", type: "text", rows: 3, group: "main" }),
+    defineField({ name: "quoteAuthor", title: "Quote author", type: "string", group: "main" }),
     defineField({
       name: "status",
       type: "string",

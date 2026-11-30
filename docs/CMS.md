@@ -52,6 +52,7 @@ Go to `/studio` and sign in.
 | Phone, email, socials, homepage videos  | Site settings                 |
 | Homepage headline, banner, about story  | Page text                     |
 | Add a new home / update photos          | Projects → + / pick a project |
+| Project filters, map pin, m², materials, client quote | Projects → (pick one) → Main |
 | Award results                           | Awards (then link on project) |
 | Testimonials                            | Testimonials                  |
 | Team members, roles, bios + headshots   | Team (drag order with "Sort order") |
@@ -74,3 +75,12 @@ feed is connected, refreshing hourly. Easiest: create a free feed at
 behold.so for @maker_build_nz and set `BEHOLD_FEED_URL` in the hosting
 environment variables. (Alternatively `INSTAGRAM_ACCESS_TOKEN`, but Meta
 tokens expire every 60 days.) Until then it shows the bundled photos.
+
+## Projects showcase fields
+
+Each project has optional fields that power the projects page:
+- **Filter category**: New build, or Renovation / alteration / addition.
+- **Suburb**: places the home on the Lake Taupō map. Suburb only, never a street address (the map is public).
+- **Size (m²)**: counts up on the full-screen scroll and shows on the drawing.
+- **Material palette**: shown as real texture swatches (Cedar, Linea Oblique, Brick, Concrete, Timber).
+- **Client quote**: shown as a feature quote on that home's page.

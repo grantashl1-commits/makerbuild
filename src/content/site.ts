@@ -123,6 +123,10 @@ export const awards: Award[] = [
 export const projects: Project[] = [
   {
     slug: "lacebark",
+    category: "new-build",
+    suburb: "Kinloch",
+    sizeM2: 330,
+    materials: ["Cedar", "Linea Oblique"],
     name: "Lacebark",
     location: "Kinloch, Taupō",
     year: "2020",
@@ -171,6 +175,8 @@ export const projects: Project[] = [
   },
   {
     slug: "the-fairways",
+    category: "new-build",
+    suburb: "Kinloch",
     name: "The Fairways Showhome",
     location: "The Fairways, Kinloch",
     year: "2021",
@@ -226,6 +232,9 @@ export const projects: Project[] = [
   },
   {
     slug: "courtyard-lake-house",
+    category: "new-build",
+    suburb: "Kinloch",
+    materials: ["Brick", "Timber"],
     name: "Courtyard Lake House",
     location: "Kinloch, Lake Taupō",
     year: "2025",
@@ -261,6 +270,8 @@ export const projects: Project[] = [
   },
   {
     slug: "acacia-bay",
+    category: "new-build",
+    suburb: "Acacia Bay",
     name: "Acacia Bay",
     location: "Acacia Bay, Taupō",
     year: "2024",
@@ -292,6 +303,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lakeside",
+    category: "new-build",
     name: "Lakeside Residence",
     location: "Lake Taupō",
     type: "New build",
@@ -334,6 +346,8 @@ export const projects: Project[] = [
   },
   {
     slug: "karaka-place",
+    category: "new-build",
+    suburb: "Kinloch",
     name: "Karaka Place",
     location: "Kinloch",
     year: "2019",
@@ -355,6 +369,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pergola-pool",
+    category: "renovation",
     name: "Pergola + Pool",
     location: "Taupō district",
     type: "Outdoor living",

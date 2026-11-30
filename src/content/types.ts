@@ -32,8 +32,22 @@ export type GalleryRow =
   | { layout: "offset"; images: [Media, Media] }
   | { layout: "trio"; images: [Media, Media, Media] };
 
+export const SUBURBS = ["Kinloch", "Acacia Bay", "Taupō", "Wharewaka", "Rainbow Point", "Tūrangi"] as const;
+export type Suburb = (typeof SUBURBS)[number];
+
+export const MATERIALS = ["Cedar", "Linea Oblique", "Brick", "Concrete", "Timber"] as const;
+export type Material = (typeof MATERIALS)[number];
+
 export type Project = {
   slug: string;
+  /** Drives the projects filters. */
+  category: "new-build" | "renovation";
+  /** Suburb-level only (never an exact address) for the projects map. */
+  suburb?: Suburb;
+  sizeM2?: number;
+  materials?: Material[];
+  quote?: string;
+  quoteAuthor?: string;
   name: string;
   location: string;
   year?: string;

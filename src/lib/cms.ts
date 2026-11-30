@@ -34,7 +34,8 @@ const image = (f: string) =>
 const video = (f: string) => `${f}{ "src": file.asset->url, "poster": poster.asset->url, caption }`;
 
 const projectFields = `
-  "slug": slug.current, name, location, year, type, status, featured, summary, body,
+  "slug": slug.current, name, location, year, type, "category": coalesce(category, "new-build"), suburb, sizeM2, materials, quote, quoteAuthor,
+  status, featured, summary, body,
   facts[]{label, value},
   ${image("hero")}, ${image("cover")}, ${video("heroVideo")}, ${video("video")},
   gallery[]{ layout, ${image("images[]")} },
