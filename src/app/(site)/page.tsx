@@ -3,6 +3,7 @@ import { Icon } from "@/components/icons";
 import { Reveal, ScrubWords, SplitReveal } from "@/components/motion/Reveal";
 import { HorizontalRail, Marquee, ZoomScene } from "@/components/motion/Scroll";
 import { HomeHero } from "@/components/sections/HomeHero";
+import { BuildStory } from "@/components/sections/BuildStory";
 import { ProcessStory } from "@/components/sections/ProcessStory";
 import { ArrowLink, AwardTag, Eyebrow, ProjectCard } from "@/components/ui/bits";
 import { Fill } from "@/components/ui/Picture";
@@ -227,6 +228,9 @@ export default async function Home() {
         </div>
         <ProcessStory steps={process} />
       </section>
+
+      {/* The build, drawn: set-out to moving in */}
+      <BuildStory />
 
       {/* Testimonial */}
       {quote ? (

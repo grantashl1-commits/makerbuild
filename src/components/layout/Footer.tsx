@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ratio } from "@/components/brand";
+import { WORD_JOST } from "@/components/brand-line";
 import { WORDMARK } from "@/components/brand-paths";
 import { Icon } from "@/components/icons";
 import { SplitReveal } from "@/components/motion/Reveal";
@@ -75,20 +77,29 @@ export function Footer() {
             alt={trustBadges.alt}
             width={trustBadges.width ?? 1048}
             height={trustBadges.height ?? 255}
-            className="w-full max-w-[18rem] opacity-80 mix-blend-screen invert grayscale"
+            className="trust-badges w-full max-w-[18rem] opacity-80 mix-blend-screen invert grayscale"
             sizes="18rem"
           />
         </div>
       </div>
 
       <div className="relative px-gutter pb-8">
-        {/* The wordmark cast in board-formed concrete. */}
+        {/* The wordmark cast in the palette's material (concrete, or navy plaster on bone). */}
         <div
           role="img"
           aria-label="Maker Build"
-          className="concrete-wordmark w-full"
+          className="original-only concrete-wordmark w-full"
           style={{ aspectRatio: `${WORDMARK.viewBox.split(" ")[2]} / ${WORDMARK.viewBox.split(" ")[3]}` }}
         />
+        <div className="navy-only">
+          <div role="img" aria-label="Maker Build" className="concrete-wordmark w-full" style={{ aspectRatio: `${ratio(WORD_JOST)}` }} />
+          {/* Datum line: the level everything is measured from. */}
+          <div className="mt-5 flex items-center gap-4 text-stone" aria-hidden>
+            <span className="label text-[0.62rem]">&plusmn;0.00</span>
+            <span className="h-px flex-1 bg-paper/25" />
+            <span className="label text-[0.62rem]">Kinloch, Taup&#333;</span>
+          </div>
+        </div>
         <div className="mt-6 flex flex-col justify-between gap-2 border-t border-line pt-6 text-sm text-stone sm:flex-row">
           <p>&copy; {new Date().getFullYear()} Maker Build. Award-winning builders, Kinloch + Taupō.</p>
           <p>Family owned. Locally built.</p>

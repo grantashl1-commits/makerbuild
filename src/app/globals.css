@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
-/* Palette: charred timber (the logo board) and board-formed concrete.
-   Accents are concrete greys rather than a colour, so the photography of
-   the homes carries the warmth. */
+/* Palette (preview branch): faded navy + bone.
+   - Surfaces: a faded, softened navy (like a well-worn navy, not corporate).
+   - Type and the mark on bone: the client's navy, #011B34.
+   - Where the charred timber was: raw bone plaster with navy type.
+   Compare with the client's deep navy (?palette=deep) or the original
+   charred-timber palette (?palette=original). Token names are unchanged so
+   no component needed to change. */
 @theme {
-  --color-ink: #0e0e0d;
-  --color-char: #161614;
-  --color-ash: #23221f;
-  --color-line: #34322e;
-  --color-stone: #8d877d;
-  --color-mist: #b9b3a8;
-  --color-bone: #ebe6dd;
-  --color-paper: #f5f2ec;
-  /* Concrete tones (token names kept so components don't change). */
-  --color-cedar: #8e8a83;
-  --color-cedar-deep: #5f5c57;
-  --color-glow: #d4d0c8;
+  --color-ink: #243248;
+  --color-char: #29384f;
+  --color-ash: #314157;
+  --color-line: #435370;
+  --color-stone: #aeb5be;
+  --color-mist: #cbc3b5;
+  --color-bone: #ece5d8;
+  --color-paper: #f5f0e7;
+  --color-cedar: #8095ae;
+  --color-cedar-deep: #4e6784;
+  --color-glow: #e2d6c0;
+  --color-navy: #011b34;
 
   /* Barlow Condensed echoes the logo's condensed wordmark; Barlow (same
      family) keeps body copy calm and readable. */
@@ -30,6 +34,116 @@
   --gutter: clamp(1rem, 3.2vw, 3rem);
   --header-h: 84px;
   color-scheme: dark;
+
+  /* Materials. Bone: raw sand-float plaster lit by low light. Navy panels:
+     standing seam, like the vertical cladding on their homes. */
+  --tex-surface: radial-gradient(120% 90% at 12% 0%, rgb(255 252 245 / 0.55), rgb(255 252 245 / 0) 60%),
+    radial-gradient(90% 80% at 100% 100%, rgb(120 105 85 / 0.12), rgb(120 105 85 / 0) 70%),
+    url("/media/brand/navy/plaster-bone.jpg");
+  --tex-surface-size: 100% 100%, 100% 100%, 1024px auto;
+  --tex-surface-bg: #e9e1d3;
+  --tex-panel: linear-gradient(90deg, rgb(36 50 72 / 0.05), rgb(36 50 72 / 0.4)), url("/media/brand/navy/seam-faded.jpg");
+  --tex-panel-size: auto, cover;
+  --tex-fill: url("/media/brand/navy/plaster-bone.jpg");
+  --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.1));
+  --tex-fill-size: 700px auto;
+  --tex-fill-dark: linear-gradient(rgb(1 27 52 / 0.15), rgb(1 27 52 / 0.15)), url("/media/brand/navy/plaster-navy.jpg");
+  --tex-mark: url("/media/brand/navy/mark-line-bold.svg");
+  --tex-wordmark: url("/media/brand/navy/wordmark-jost.svg");
+  --grid-line: rgb(255 255 255 / 0.05);
+  /* Soft photo grade: blacks lift to navy, whites warm to bone (see layout). */
+  --photo-grade: url("#grade-faded");
+}
+
+/* The client's specified navy as the surface colour, for comparison. */
+:root[data-palette="deep"] {
+  --color-ink: #011b34;
+  --color-char: #03203d;
+  --color-ash: #0b2c4d;
+  --color-line: #1d3b5c;
+  --color-stone: #969da6;
+  --color-cedar: #7489a3;
+  --tex-panel: linear-gradient(90deg, rgb(1 27 52 / 0.1), rgb(1 27 52 / 0.45)), url("/media/brand/navy/seam-navy.jpg");
+  --photo-grade: url("#grade-deep");
+}
+
+/* The original palette. */
+:root[data-palette="original"] {
+  --color-ink: #0e0e0d;
+  --color-char: #161614;
+  --color-ash: #23221f;
+  --color-line: #34322e;
+  --color-stone: #8d877d;
+  --color-mist: #b9b3a8;
+  --color-bone: #ebe6dd;
+  --color-paper: #f5f2ec;
+  --color-cedar: #8e8a83;
+  --color-cedar-deep: #5f5c57;
+  --color-glow: #d4d0c8;
+  --tex-surface: linear-gradient(rgb(14 14 13 / 0.3), rgb(14 14 13 / 0.45)), url("/media/brand/woodgrain.jpg");
+  --tex-surface-size: auto, 1084px auto;
+  --tex-surface-bg: #161614;
+  --tex-panel: linear-gradient(rgb(14 14 13 / 0.86), rgb(14 14 13 / 0.92)), url("/media/brand/concrete.jpg");
+  --tex-panel-size: cover;
+  --tex-fill: url("/media/brand/concrete.jpg");
+  --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22));
+  --tex-fill-size: 1200px auto;
+  --tex-fill-dark: linear-gradient(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.38)), url("/media/brand/concrete.jpg");
+  --tex-mark: url("/media/brand/mark.svg");
+  --tex-wordmark: url("/media/brand/wordmark.svg");
+  --photo-grade: none;
+}
+
+/* Bone sections (where the charred timber was): the tokens flip, so every
+   component inside reads navy on bone without any markup changes. */
+:root:not([data-palette="original"]) :is(.woodgrain, .on-bone) {
+  --color-ink: #ece5d8;
+  --color-char: #e4dccd;
+  --color-ash: #dad0bf;
+  --color-line: #c4b9a6;
+  --color-stone: #55626f;
+  --color-mist: #2e4155;
+  --color-bone: #011b34;
+  --color-paper: #011b34;
+  --color-glow: #33547a;
+  --color-cedar: #4e6784;
+  --color-cedar-deep: #2e4155;
+  --tex-fill: url("/media/brand/navy/plaster-navy.jpg");
+  --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0));
+  --tex-fill-size: 900px auto;
+  --grid-line: rgb(1 27 52 / 0.07);
+  color-scheme: light;
+}
+@media (max-width: 1023.98px) {
+  :root:not([data-palette="original"]) .on-bone-mobile {
+    --color-ink: #ece5d8;
+    --color-char: #e4dccd;
+    --color-ash: #dad0bf;
+    --color-line: #c4b9a6;
+    --color-stone: #55626f;
+    --color-mist: #2e4155;
+    --color-bone: #011b34;
+    --color-paper: #011b34;
+    --color-glow: #33547a;
+    --color-cedar: #4e6784;
+    --color-cedar-deep: #2e4155;
+    --tex-fill: url("/media/brand/navy/plaster-navy.jpg");
+    --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0));
+    --tex-fill-size: 900px auto;
+    --grid-line: rgb(1 27 52 / 0.07);
+    color-scheme: light;
+  }
+}
+/* Flat light sections: navy type, darker accent. */
+:root:not([data-palette="original"]) section.bg-paper {
+  --color-ink: #011b34;
+  --color-cedar: #4e6784;
+}
+
+/* Show the matching logo for the active palette. */
+:root[data-palette="original"] .navy-only,
+:root:not([data-palette="original"]) .original-only {
+  display: none !important;
 }
 
 html {
@@ -88,8 +202,8 @@ body {
 
 /* Words filled with board-formed concrete. */
 @utility concrete-text {
-  background-image: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22)), url("/media/brand/concrete.jpg");
-  background-size: auto, 1200px auto;
+  background-image: var(--tex-fill-tint), var(--tex-fill);
+  background-size: auto, var(--tex-fill-size);
   background-position: center;
   -webkit-background-clip: text;
   background-clip: text;
@@ -97,8 +211,8 @@ body {
 }
 
 @utility concrete-text-dark {
-  background-image: linear-gradient(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.38)), url("/media/brand/concrete.jpg");
-  background-size: auto, 1200px auto;
+  background-image: var(--tex-fill-dark);
+  background-size: auto, var(--tex-fill-size);
   background-position: center;
   -webkit-background-clip: text;
   background-clip: text;
@@ -115,16 +229,16 @@ body {
   background-image: linear-gradient(
     to right,
     transparent calc(25% - 0.5px),
-    rgb(255 255 255 / 0.05) calc(25% - 0.5px),
-    rgb(255 255 255 / 0.05) calc(25% + 0.5px),
+    var(--grid-line) calc(25% - 0.5px),
+    var(--grid-line) calc(25% + 0.5px),
     transparent calc(25% + 0.5px),
     transparent calc(50% - 0.5px),
-    rgb(255 255 255 / 0.05) calc(50% - 0.5px),
-    rgb(255 255 255 / 0.05) calc(50% + 0.5px),
+    var(--grid-line) calc(50% - 0.5px),
+    var(--grid-line) calc(50% + 0.5px),
     transparent calc(50% + 0.5px),
     transparent calc(75% - 0.5px),
-    rgb(255 255 255 / 0.05) calc(75% - 0.5px),
-    rgb(255 255 255 / 0.05) calc(75% + 0.5px),
+    var(--grid-line) calc(75% - 0.5px),
+    var(--grid-line) calc(75% + 0.5px),
     transparent calc(75% + 0.5px)
   );
 }
@@ -147,18 +261,20 @@ body {
   );
 }
 
-/* Board-formed concrete, used very lightly as a material cue. */
+/* Feature panels. Navy palettes: standing seam. Original: board-formed concrete. */
 @utility concrete {
-  background-image: linear-gradient(rgb(14 14 13 / 0.86), rgb(14 14 13 / 0.92)), url("/media/brand/concrete.jpg");
-  background-size: cover;
+  background-color: var(--color-char);
+  background-image: var(--tex-panel);
+  background-size: var(--tex-panel-size);
   background-position: center;
 }
 
-/* Charred-timber grain, sampled from the board behind the Maker Build logo. */
+/* Brand surface. Navy palettes: raw bone plaster. Original: charred timber,
+   sampled from the board behind the Maker Build logo. */
 @utility woodgrain {
-  background-color: var(--color-char);
-  background-image: linear-gradient(rgb(14 14 13 / 0.3), rgb(14 14 13 / 0.45)), url("/media/brand/woodgrain.jpg");
-  background-size: auto, 1084px auto;
+  background-color: var(--tex-surface-bg);
+  background-image: var(--tex-surface);
+  background-size: var(--tex-surface-size);
   background-repeat: repeat;
 }
 
@@ -267,8 +383,8 @@ select.field option {
 /* Menu links fill with concrete on hover. */
 .group:hover .hover-concrete,
 .group:focus-visible .hover-concrete {
-  background-image: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22)), url("/media/brand/concrete.jpg");
-  background-size: auto, 1200px auto;
+  background-image: var(--tex-fill-tint), var(--tex-fill);
+  background-size: auto, var(--tex-fill-size);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -284,17 +400,38 @@ select.field option {
 }
 
 .concrete-wordmark {
-  background-image: linear-gradient(rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.25)), url("/media/brand/concrete.jpg");
+  background-image: var(--tex-fill-tint), var(--tex-fill);
   background-size: cover;
   background-position: center 40%;
-  -webkit-mask: url("/media/brand/wordmark.svg") center / contain no-repeat;
-  mask: url("/media/brand/wordmark.svg") center / contain no-repeat;
+  -webkit-mask: var(--tex-wordmark) center / contain no-repeat;
+  mask: var(--tex-wordmark) center / contain no-repeat;
 }
 
 .concrete-mark {
-  background-image: linear-gradient(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1)), url("/media/brand/concrete.jpg");
+  background-image: var(--tex-fill-tint), var(--tex-fill);
   background-size: cover;
   background-position: center;
-  -webkit-mask: url("/media/brand/mark.svg") center / contain no-repeat;
-  mask: url("/media/brand/mark.svg") center / contain no-repeat;
+  -webkit-mask: var(--tex-mark) center / contain no-repeat;
+  mask: var(--tex-mark) center / contain no-repeat;
+}
+
+/* ---------- Palette switcher (preview only) ---------- */
+.palette-switch button[aria-pressed="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Soft photo grade (navy palettes): lifted navy blacks, bone highlights,
+   a touch less saturation. Defined as an SVG colour matrix in the layout. */
+main img,
+main video,
+[data-graded] {
+  filter: var(--photo-grade);
+}
+
+/* White accreditation logos read dark on the bone surfaces. */
+:root:not([data-palette="original"]) .woodgrain .trust-badges {
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
 }

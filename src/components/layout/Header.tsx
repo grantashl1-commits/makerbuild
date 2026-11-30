@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Mark, Wordmark } from "@/components/brand";
+import { Mark, MarkLine, Shape, Wordmark } from "@/components/brand";
+import { WORD_JOST } from "@/components/brand-line";
 import { Icon } from "@/components/icons";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { settings } from "@/content/site";
@@ -12,7 +13,7 @@ import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { nav } from "./nav";
 
 /** Live Kinloch time, a quiet local touch in the header. */
-function KinlochTime() {
+function KinlochTime({ className = "" }: { className?: string }) {
   const [t, setT] = useState("");
   useEffect(() => {
     const f = new Intl.DateTimeFormat("en-NZ", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Pacific/Auckland" });
@@ -22,7 +23,7 @@ function KinlochTime() {
     return () => window.clearInterval(id);
   }, []);
   return (
-    <p className="label hidden items-center gap-3 text-[0.72rem] text-mist md:flex" aria-label="Local time in Kinloch">
+    <p className={`label hidden items-center gap-3 text-[0.72rem] text-mist md:flex ${className}`} aria-label="Local time in Kinloch">
       <span className="relative flex h-1.5 w-1.5">
         <span className="absolute inset-0 animate-ping rounded-full bg-glow/60" />
         <span className="relative h-1.5 w-1.5 rounded-full bg-glow" />
@@ -104,17 +105,19 @@ export function Header() {
         } ${solid && !open ? "bg-ink/60 backdrop-blur-md" : "bg-transparent"}`}
       >
         <div className="grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center px-gutter">
-          <Link href="/" className="group flex w-fit items-center gap-3 text-paper" aria-label="Maker Build home">
-            <Mark className="h-7 w-auto transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-0.5" />
-            <Wordmark className="hidden h-[0.8rem] w-auto sm:block" />
+          <Link href="/" className={`group flex w-fit items-center gap-3 text-paper ${open ? "on-bone" : ""}`} aria-label="Maker Build home">
+            <Mark className="original-only h-7 w-auto transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-0.5" />
+            <Wordmark className="original-only hidden h-[0.8rem] w-auto sm:block" />
+            <MarkLine className="navy-only h-8 w-auto transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-0.5" />
+            <Shape shape={WORD_JOST} className="navy-only ml-1 hidden h-[0.62rem] w-auto sm:block" />
           </Link>
 
-          <KinlochTime />
+          <KinlochTime className={open ? "on-bone" : ""} />
 
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="group col-start-3 flex items-center gap-4 justify-self-end text-paper"
+            className={`group col-start-3 flex items-center gap-4 justify-self-end text-paper ${open ? "on-bone-mobile" : ""}`}
             aria-expanded={open}
             aria-controls="site-menu"
           >
@@ -146,7 +149,7 @@ export function Header() {
         <div data-menu-panel className="absolute inset-y-0 right-0 hidden w-[38%] bg-char lg:block" />
 
         <div className="relative grid h-full lg:grid-cols-[62%_38%]">
-          <div className="flex flex-col justify-between px-gutter pb-8 pt-[calc(var(--header-h)+5vh)]">
+          <div className="on-bone flex flex-col justify-between px-gutter pb-8 pt-[calc(var(--header-h)+5vh)]">
             <nav aria-label="Main">
               <ul>
                 {nav.map((n, i) => {
