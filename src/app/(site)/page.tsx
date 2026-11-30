@@ -220,7 +220,7 @@ export default async function Home() {
       {/* Process: sticky story with the framing timelapse */}
       <section className="woodgrain relative px-gutter py-28 md:py-36">
         <div className="mb-10 max-w-3xl">
-          <Eyebrow className="mb-5">How we build</Eyebrow>
+          <Eyebrow className="mb-5">Tools on / How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
             First chat <span className="concrete-text">to final handover</span>
           </SplitReveal>
@@ -271,7 +271,7 @@ export default async function Home() {
       <section className="px-gutter py-28 md:py-36">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <Eyebrow className="mb-5">Off the tools</Eyebrow>
+            <Eyebrow className="mb-5">Tools off</Eyebrow>
             <SplitReveal className="display max-w-[16ch] text-[clamp(2.4rem,5vw,5rem)] text-paper">
               Follow <span className="concrete-text">the crew</span>
             </SplitReveal>

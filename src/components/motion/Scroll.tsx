@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { ConcreteMark } from "@/components/ui/ConcreteMark";
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /**
@@ -205,9 +206,7 @@ export function Marquee({ items, className = "", speed = 40 }: { items: string[]
       {items.map((t, i) => (
         <span key={i} className="flex items-center">
           <span className="px-[0.45em]">{t}</span>
-          <svg viewBox="0 0 24 24" className="mx-[0.35em] h-[0.42em] w-[0.42em] text-cedar" fill="currentColor" aria-hidden>
-            <path d="M12 3l9.5 17h-19z" />
-          </svg>
+          <ConcreteMark className="mx-[0.5em] h-[0.5em] w-[0.6em]" />
         </span>
       ))}
     </div>

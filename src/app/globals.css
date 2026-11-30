@@ -290,3 +290,11 @@ select.field option {
   -webkit-mask: url("/media/brand/wordmark.svg") center / contain no-repeat;
   mask: url("/media/brand/wordmark.svg") center / contain no-repeat;
 }
+
+.concrete-mark {
+  background-image: linear-gradient(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1)), url("/media/brand/concrete.jpg");
+  background-size: cover;
+  background-position: center;
+  -webkit-mask: url("/media/brand/mark.svg") center / contain no-repeat;
+  mask: url("/media/brand/mark.svg") center / contain no-repeat;
+}

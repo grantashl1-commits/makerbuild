@@ -106,7 +106,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-y border-line py-8" aria-hidden>
-        <Marquee items={["Work hard", "Have fun"]} className="display text-[clamp(2.4rem,6vw,6rem)] text-paper/80" />
+        <Marquee items={["Tools on: hard at work", "Tools off: time to enjoy"]} className="display text-[clamp(2.4rem,6vw,6rem)] text-paper/80" />
       </section>
 
       {/* Off the tools */}
@@ -114,13 +114,13 @@ export default async function AboutPage() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-              <Eyebrow className="mb-5">Off the tools</Eyebrow>
+              <Eyebrow className="mb-5">Tools off</Eyebrow>
               <SplitReveal className="display text-[clamp(2.4rem,4.6vw,4.6rem)] text-paper">
                 Summer Olympics, <span className="concrete-text">event one</span>
               </SplitReveal>
               <Reveal className="mt-6">
                 <p className="text-lg text-mist">
-                  When the crew aren&rsquo;t on site they&rsquo;re jumping out of planes, coaching junior league, or lining up for Kyly&rsquo;s morning tea. Follow along on Facebook and Instagram.
+                  Tools on, we work hard. Tools off, it&rsquo;s time to enjoy it: jumping out of planes, backing the junior league, summers at camp in Connecticut, and Kyly&rsquo;s legendary morning teas. Follow along on Facebook and Instagram.
                 </p>
               </Reveal>
               <Reveal className="mt-8 flex flex-wrap gap-4">

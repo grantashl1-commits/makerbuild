@@ -64,7 +64,7 @@ export default async function ServicesPage() {
 
       <section className="woodgrain relative px-gutter py-28 md:py-36">
         <div className="mb-10 max-w-3xl">
-          <Eyebrow className="mb-5">How we build</Eyebrow>
+          <Eyebrow className="mb-5">Tools on / How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
             Four steps. <span className="concrete-text">No surprises.</span>
           </SplitReveal>
