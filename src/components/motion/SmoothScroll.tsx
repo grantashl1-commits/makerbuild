@@ -33,6 +33,25 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Content that changes height (view switches, filters, late images) moves
+  // everything below it, so re-measure scroll positions when the page resizes.
+  useEffect(() => {
+    let t = 0;
+    let last = document.body.scrollHeight;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - last) < 2) return;
+      last = h;
+      window.clearTimeout(t);
+      t = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(t);
+    };
+  }, []);
+
   // New page: jump to the top and re-measure every trigger once images settle.
   useEffect(() => {
     if (first.current) {

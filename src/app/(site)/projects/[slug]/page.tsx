@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { Reveal, SplitReveal } from "@/components/motion/Reveal";
-import { Gallery } from "@/components/sections/Gallery";
+import { BlueprintFacts } from "@/components/projects/BlueprintFacts";
+import { MaterialPalette } from "@/components/projects/MaterialPalette";
+import { NextProject } from "@/components/projects/NextProject";
+import { HorizontalRail } from "@/components/motion/Scroll";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ArrowLink, AwardTag, Eyebrow } from "@/components/ui/bits";
 import { Fill } from "@/components/ui/Picture";
@@ -35,6 +38,7 @@ export default async function ProjectPage({ params }: Params) {
   const own = awards.filter((a) => project.awardIds.includes(a.id));
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length];
+  const gallery = Array.from(new Map(project.gallery.flatMap((r) => r.images).map((m) => [m.src, m])).values());
 
   return (
     <>
@@ -57,38 +61,75 @@ export default async function ProjectPage({ params }: Params) {
         }
       />
 
-      {/* Facts + story */}
-      <section className="gridlines px-gutter py-24 md:py-36">
-        <div className="grid gap-16 md:grid-cols-12">
-          <Reveal className="md:col-span-4" stagger={0.06}>
-            <dl className="border-b border-line">
-              {project.facts.map((f) => (
-                <div key={f.label} data-reveal className="flex justify-between gap-6 border-t border-line py-4">
-                  <dt className="label text-stone">{f.label}</dt>
-                  <dd className="text-right text-paper">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-          <div className="space-y-8 md:col-span-7 md:col-start-6">
-            {project.body.map((para, i) =>
-              i === 0 ? (
-                <SplitReveal key={i} as="p" className="text-[clamp(1.5rem,2.6vw,2.5rem)] font-light leading-[1.2] tracking-[-0.015em] text-paper">
-                  {para}
-                </SplitReveal>
-              ) : (
-                <Reveal key={i}>
-                  <p className="max-w-2xl text-lg leading-relaxed text-mist">{para}</p>
-                </Reveal>
-              )
-            )}
-          </div>
+      {/* Story */}
+      <section className="gridlines px-gutter py-24 md:py-32">
+        <div className="max-w-5xl space-y-8">
+          {project.body.map((para, i) =>
+            i === 0 ? (
+              <SplitReveal key={i} as="p" className="text-[clamp(1.5rem,2.8vw,2.7rem)] font-light leading-[1.2] tracking-[-0.015em] text-paper">
+                {para}
+              </SplitReveal>
+            ) : (
+              <Reveal key={i}>
+                <p className="max-w-2xl text-lg leading-relaxed text-mist md:ml-[30%]">{para}</p>
+              </Reveal>
+            )
+          )}
         </div>
       </section>
 
-      {project.gallery.length ? (
-        <section className="pb-24 md:pb-36" aria-label={`${project.name} gallery`}>
-          <Gallery rows={project.gallery} />
+      {/* Key facts as a drawing */}
+      <section className="border-t border-line px-gutter py-20 md:py-28">
+        <Eyebrow className="mb-12">The details</Eyebrow>
+        <BlueprintFacts facts={project.facts} sizeM2={project.sizeM2} />
+      </section>
+
+      {project.materials?.length ? (
+        <section className="woodgrain px-gutter py-20 md:py-28">
+          <Eyebrow className="mb-12">Material palette</Eyebrow>
+          <MaterialPalette materials={project.materials} />
+        </section>
+      ) : null}
+
+      {/* Sideways gallery */}
+      {gallery.length ? (
+        <HorizontalRail
+          header={
+            <div className="flex items-end justify-between px-gutter">
+              <div>
+                <Eyebrow className="mb-4">Gallery</Eyebrow>
+                <p className="display text-[clamp(2.2rem,4.5vw,4.5rem)] text-paper">
+                  Inside <span className="concrete-text">{project.name}</span>
+                </p>
+              </div>
+              <p className="label hidden text-stone md:block">{gallery.length} photos</p>
+            </div>
+          }
+        >
+          {gallery.map((m) => (
+            <figure
+              key={m.src}
+              data-rail-card
+              className="relative h-[52svh] shrink-0 snap-start overflow-hidden bg-ash max-lg:h-[60vw] lg:h-[58svh]"
+              style={{ aspectRatio: `${m.width ?? 4} / ${m.height ?? 3}` }}
+            >
+              <div data-rail-media className="absolute inset-0">
+                <Fill media={m} sizes="(min-width: 1024px) 60vw, 90vw" />
+              </div>
+            </figure>
+          ))}
+        </HorizontalRail>
+      ) : null}
+
+      {project.quote ? (
+        <section className="bg-paper px-gutter py-24 text-ink md:py-36">
+          <div className="mx-auto max-w-5xl">
+            <Icon name="quote" size={48} strokeWidth={1} className="mb-8 text-cedar" />
+            <SplitReveal as="blockquote" className="text-[clamp(1.6rem,3vw,3rem)] font-light leading-[1.22]">
+              {project.quote}
+            </SplitReveal>
+            {project.quoteAuthor ? <p className="label mt-10 text-ink/70">{project.quoteAuthor}</p> : null}
+          </div>
         </section>
       ) : null}
 
@@ -129,20 +170,8 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       ) : null}
 
-      {/* Next project */}
-      {next && next.slug !== project.slug ? (
-        <Link href={`/projects/${next.slug}`} className="group relative block h-[80svh] min-h-[480px] overflow-hidden" data-cursor="Next">
-          <Fill media={next.cover} sizes="100vw" className="scale-105 transition-transform duration-[2s] ease-[var(--ease-out-expo)] group-hover:scale-100" />
-          <div className="absolute inset-0 bg-ink/55 transition-colors duration-700 group-hover:bg-ink/35" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-gutter text-center">
-            <p className="label mb-6 text-mist">Next project</p>
-            <p className="display text-[clamp(3rem,10vw,10rem)] text-paper">{next.name}</p>
-            <span className="mt-8 flex h-14 w-14 items-center justify-center rounded-full border border-paper/40 text-paper transition-colors duration-500 group-hover:bg-paper group-hover:text-ink">
-              <Icon name="arrow" size={20} />
-            </span>
-          </div>
-        </Link>
-      ) : null}
+      {/* Next project grows out of a gable */}
+      {next && next.slug !== project.slug ? <NextProject project={next} /> : null}
 
       <div className="px-gutter py-10">
         <ArrowLink href="/projects">All projects</ArrowLink>

@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { Marquee } from "@/components/motion/Scroll";
+import { ProjectScroll } from "@/components/projects/ProjectScroll";
+import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { ProjectCard } from "@/components/ui/bits";
+import { Eyebrow, ProjectCard } from "@/components/ui/bits";
 import { getAwards, getProjects } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Award-winning new homes, renovations and additions by Maker Build across Kinloch and the wider Taupō district.",
+  description: "Award-winning new homes, renovations and additions by Maker Build across Kinloch and the wider Taupō area.",
 };
 
 export default async function ProjectsPage() {
   const [projects, awards] = await Promise.all([getProjects(), getAwards()]);
   const done = projects.filter((p) => p.status === "Completed");
   const next = projects.filter((p) => p.status !== "Completed");
+  // The takeover leads with the strongest photography (featured first).
+  const story = [...done].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 
   return (
     <>
@@ -32,25 +36,25 @@ export default async function ProjectsPage() {
         }
       />
 
-      <section className="gridlines px-gutter pb-28 md:pb-40">
-        <div className="grid gap-x-[clamp(1rem,4vw,4rem)] gap-y-20 md:grid-cols-2">
-          {done.map((p, i) => (
-            <Reveal key={p.slug} className={i % 2 === 1 ? "md:mt-40" : ""}>
-              <ProjectCard
-                project={p}
-                awards={awards}
-                index={i}
-                aspect={i % 3 === 0 ? "aspect-[4/5]" : "aspect-[5/4]"}
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
-            </Reveal>
-          ))}
-        </div>
+      <section className="pb-28 md:pb-36" aria-label="Browse projects">
+        <ProjectsExplorer projects={projects} awards={awards} />
       </section>
 
+      <section className="border-y border-line py-8" aria-hidden>
+        <Marquee items={["Home by home", "Built in Kinloch + Taupō"]} className="display text-[clamp(2.4rem,6vw,6rem)] text-paper/80" />
+      </section>
+
+      <div className="px-gutter pb-6 pt-24">
+        <Eyebrow className="mb-5">Home by home</Eyebrow>
+        <SplitReveal className="display max-w-[16ch] text-[clamp(2.6rem,6vw,6rem)] text-paper">
+          Scroll through <span className="concrete-text">every build</span>
+        </SplitReveal>
+      </div>
+      <ProjectScroll projects={story} awards={awards} />
+
       {next.length ? (
-        <section className="border-t border-line px-gutter py-24">
-          <p className="label mb-12 text-glow">On the boards</p>
+        <section className="relative z-10 border-t border-line bg-ink px-gutter py-24">
+          <Eyebrow className="mb-12">On the boards</Eyebrow>
           <div className="grid gap-10 md:grid-cols-3">
             {next.map((p) => (
               <Reveal key={p.slug}>
@@ -60,10 +64,6 @@ export default async function ProjectsPage() {
           </div>
         </section>
       ) : null}
-
-      <section className="border-y border-line py-8" aria-label="Locations">
-        <Marquee items={["Built in Kinloch", "Serving the wider Taupō area"]} className="display text-[clamp(2.2rem,5vw,5rem)] text-paper/80" speed={30} />
-      </section>
     </>
   );
 }

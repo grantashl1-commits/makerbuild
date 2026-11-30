@@ -51,7 +51,8 @@ site.awards.forEach((a) =>
 site.projects.forEach((p, i) =>
   docs.push({
     _id: `project-${p.slug}`, _type: "project", name: p.name, slug: { _type: "slug", current: p.slug }, location: p.location, year: p.year,
-    type: p.type, status: p.status, featured: Boolean(p.featured), order: (i + 1) * 10, summary: p.summary, body: p.body,
+    type: p.type, category: p.category, suburb: p.suburb, sizeM2: p.sizeM2, materials: p.materials, quote: p.quote, quoteAuthor: p.quoteAuthor,
+    status: p.status, featured: Boolean(p.featured), order: (i + 1) * 10, summary: p.summary, body: p.body,
     facts: p.facts.map((f) => ({ _key: key(), ...f })), hero: image(p.hero), cover: image(p.cover), heroVideo: video(p.heroVideo),
     video: video(p.video), gallery: p.gallery.map(row), todo: p.todo,
     awards: p.awardIds.map((id) => ({ _key: key(), _type: "reference", _ref: id })),
