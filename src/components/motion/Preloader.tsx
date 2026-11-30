@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Mark } from "@/components/brand";
+import { Mark, Shape } from "@/components/brand";
+import { LOCKUP_JOST } from "@/components/brand-line";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 /**
@@ -67,9 +68,10 @@ export function Preloader() {
     <div ref={ref} data-preloader className="woodgrain fixed inset-0 z-[80] flex items-center justify-center">
       <div data-pre-inner className="flex flex-col items-center gap-6">
         <div data-pre-mark>
-          <Mark className="h-16 w-auto text-paper md:h-20" />
+          <Mark className="original-only h-16 w-auto text-paper md:h-20" />
+          <Shape shape={LOCKUP_JOST} className="navy-only w-[min(78vw,26rem)] text-paper" />
         </div>
-        <p data-pre-word className="label text-mist">
+        <p data-pre-word className="original-only label text-mist">
           Maker Build
         </p>
         <div data-pre-line className="h-px w-40 origin-left bg-glow/70" />

@@ -30,14 +30,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0e0d",
+  themeColor: "#1f3045",
 };
 
-// Runs before first paint: flags JS (so reveal states apply without a flash)
+// Runs before first paint: flags JS (so reveal states apply without a flash),
+// applies the chosen palette (preview: ?palette=faded|deep|original, remembered),
 // and skips the intro panel for return visits in the same session.
 // Safety net: if the app hasn't started within 8s (blocked or failed scripts),
 // drop back to the plain, fully visible page instead of leaving the intro up.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('mb-intro')==='1')d.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__mbReady){d.classList.remove('js');d.classList.add('no-app');document.querySelectorAll('[data-preloader]').forEach(function(e){e.remove()})}},8000)})();`;
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('palette');if(q==='original'||q==='deep'||q==='faded')localStorage.setItem('mb-palette',q);var v=localStorage.getItem('mb-palette');if(v==='original'||v==='deep')d.setAttribute('data-palette',v)}catch(e){}try{if(sessionStorage.getItem('mb-intro')==='1')d.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__mbReady){d.classList.remove('js');d.classList.add('no-app');document.querySelectorAll('[data-preloader]').forEach(function(e){e.remove()})}},8000)})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -45,7 +46,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* Photo grade for the navy palettes: blacks lift to navy, whites warm
+            to bone, slightly less saturation. One colour matrix, so it's cheap. */}
+        <svg aria-hidden width="0" height="0" className="absolute">
+          <filter id="grade-faded" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="0.7335 0.1245 0.0126 0 0.0863  0.0332 0.7359 0.0113 0 0.1490  0.0278 0.0937 0.5334 0 0.2275  0 0 0 1 0" />
+          </filter>
+          <filter id="grade-deep" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="0.7977 0.1196 0.0121 0 0.0275  0.0314 0.7776 0.0107 0 0.1098  0.0261 0.0878 0.5684 0 0.2000  0 0 0 1 0" />
+          </filter>
+        </svg>
+        {children}
+      </body>
     </html>
   );
 }

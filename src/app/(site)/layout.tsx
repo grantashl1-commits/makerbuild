@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { PaletteSwitch } from "@/components/layout/PaletteSwitch";
 import { StartBadge } from "@/components/layout/StartBadge";
 import { Cursor } from "@/components/motion/Cursor";
 import { Preloader } from "@/components/motion/Preloader";
@@ -17,6 +18,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <Footer />
       <StartBadge />
+      <PaletteSwitch />
       <Cursor />
       <div className="grain" aria-hidden />
     </SmoothScroll>

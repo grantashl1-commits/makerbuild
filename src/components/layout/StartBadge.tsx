@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mark } from "@/components/brand";
+import { Mark, MarkLine } from "@/components/brand";
 
 /**
  * Signature call to action: the M mark inside a slowly turning ring of
@@ -29,7 +29,8 @@ export function StartBadge() {
         </text>
       </svg>
       <span className="concrete-mark relative h-7 w-9 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-0.5">
-        <Mark className="h-full w-full text-paper" />
+        <Mark className="original-only h-full w-full text-paper" />
+        <MarkLine bold className="navy-only h-full w-full text-paper" />
       </span>
     </Link>
   );

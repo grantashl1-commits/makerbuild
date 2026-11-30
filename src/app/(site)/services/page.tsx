@@ -3,6 +3,7 @@ import { Icon } from "@/components/icons";
 import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Scroll";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { BuildStory } from "@/components/sections/BuildStory";
 import { ProcessStory } from "@/components/sections/ProcessStory";
 import { ArrowLink, Eyebrow } from "@/components/ui/bits";
 import { Fill } from "@/components/ui/Picture";
@@ -71,6 +72,9 @@ export default async function ServicesPage() {
         </div>
         <ProcessStory steps={process} />
       </section>
+
+      {/* The build, drawn: set-out to moving in */}
+      <BuildStory />
 
       {/* Time-lapse */}
       <section className="px-gutter py-24 md:py-36">
