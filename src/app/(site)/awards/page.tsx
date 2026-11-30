@@ -6,7 +6,7 @@ import { Marquee } from "@/components/motion/Scroll";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ArrowLink, Eyebrow } from "@/components/ui/bits";
 import { Fill } from "@/components/ui/Picture";
-import { Video } from "@/components/ui/Video";
+import { Video, WatchableVideo } from "@/components/ui/Video";
 import { getAwards, getPhotoSet, getProjects, getVideos } from "@/lib/cms";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default async function AwardsPage() {
         eyebrow="Awards + recognition"
         title={
           <>
-            Built to an <span className="serif-accent text-glow">award-winning</span> standard.
+            Two entries. <span className="concrete-text">Two Gold awards.</span>
           </>
         }
         intro="Every Maker Build home is built as if it's going in front of the judges. In 2021 two of them did, and both came home with Gold."
@@ -116,7 +116,7 @@ export default async function AwardsPage() {
           <div className="md:col-span-7">
             <Eyebrow className="mb-5">The night</Eyebrow>
             <SplitReveal className="display text-[clamp(2.4rem,5vw,5rem)] text-paper">
-              Suits on, boots off.
+              Suits on. <span className="concrete-text">Boots off.</span>
             </SplitReveal>
           </div>
           <Reveal className="md:col-span-4 md:col-start-9">
@@ -125,7 +125,7 @@ export default async function AwardsPage() {
         </div>
         <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4" stagger={0.06}>
           <div data-reveal className="relative col-span-2 row-span-2 aspect-square overflow-hidden bg-ash md:col-span-3">
-            <Video src={videos.awardHome.src} poster={videos.awardHome.poster} label={videos.awardHome.caption} />
+            <WatchableVideo src={videos.awardHome.src} poster={videos.awardHome.poster} label={videos.awardHome.caption} />
           </div>
           {night.slice(1).map((m) => (
             <figure key={m.src} data-reveal className="relative aspect-square overflow-hidden bg-ash md:col-span-1 [&:nth-child(n+4)]:md:col-span-1">
@@ -143,7 +143,7 @@ export default async function AwardsPage() {
             <SplitReveal className="display max-w-[14ch] text-[clamp(2.4rem,5vw,5rem)]">As featured in</SplitReveal>
           </div>
           <p className="max-w-sm text-ink/70">
-            House of the Year: <span className="serif-accent text-xl">Inspiring Homes</span> and <span className="serif-accent text-xl">UNO</span> magazine.
+            House of the Year: <span className="concrete-text-dark text-xl">Inspiring Homes</span> and <span className="concrete-text-dark text-xl">UNO</span> magazine.
           </p>
         </div>
         <Reveal className="grid grid-cols-2 gap-4 md:grid-cols-4" stagger={0.08}>

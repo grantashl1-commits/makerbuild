@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Reveal, ScrubWords, SplitReveal } from "@/components/motion/Reveal";
-import { HorizontalRail, Marquee, Parallax, ZoomScene } from "@/components/motion/Scroll";
+import { HorizontalRail, Marquee, ZoomScene } from "@/components/motion/Scroll";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { ProcessStory } from "@/components/sections/ProcessStory";
 import { ArrowLink, AwardTag, Eyebrow, ProjectCard } from "@/components/ui/bits";
 import { Fill } from "@/components/ui/Picture";
-import { Video } from "@/components/ui/Video";
+import { WatchableVideo } from "@/components/ui/Video";
 import { process } from "@/content/site";
+import { getSocialFeed } from "@/lib/social";
 import { getAwards, getCopy, getPhotoSet, getProjects, getServices, getSettings, getTestimonials, getVideos } from "@/lib/cms";
 
 export default async function Home() {
-  const [copy, projects, awards, services, testimonials, videos, settings, life, awardNight] = await Promise.all([
+  const [copy, projects, awards, services, testimonials, videos, settings, feed, awardNight] = await Promise.all([
     getCopy(),
     getProjects(),
     getAwards(),
@@ -19,7 +20,7 @@ export default async function Home() {
     getTestimonials(),
     getVideos(),
     getSettings(),
-    getPhotoSet("life"),
+    getSocialFeed(10),
     getPhotoSet("awardNight"),
   ]);
   const home = copy.home;
@@ -60,7 +61,7 @@ export default async function Home() {
           <>
             <Eyebrow>Featured home</Eyebrow>
             <p className="display max-w-[16ch] text-[clamp(2.2rem,5vw,5rem)] text-paper">
-              Homes that belong to <span className="serif-accent">the landscape</span>
+              Designed for the landscape. <span className="concrete-text">Built for a lifetime.</span>
             </p>
           </>
         }
@@ -88,7 +89,7 @@ export default async function Home() {
             <div>
               <Eyebrow className="mb-5">Selected work</Eyebrow>
               <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-                Projects<span className="text-glow">.</span>
+                Our <span className="concrete-text">homes</span>
               </SplitReveal>
             </div>
             <ArrowLink href="/projects" className="hidden md:inline-flex">
@@ -103,7 +104,7 @@ export default async function Home() {
             project={p}
             awards={awards}
             index={i}
-            className="w-[78vw] shrink-0 snap-start sm:w-[52vw] lg:w-[34vw]"
+            className="w-[78vw] shrink-0 snap-start sm:w-[52vw] lg:w-[min(34vw,42svh)]"
             aspect={i % 2 ? "aspect-[4/5] lg:aspect-[5/6]" : "aspect-[4/5] lg:aspect-[4/5]"}
           />
         ))}
@@ -163,9 +164,9 @@ export default async function Home() {
             </Reveal>
 
             <Reveal className="mt-14 grid gap-4 sm:grid-cols-5">
-              <div data-reveal className="relative aspect-square overflow-hidden bg-ash sm:col-span-3" data-cursor="Watch">
-                <Video src={videos.awardHome.src} poster={videos.awardHome.poster} label={videos.awardHome.caption} />
-                <p className="label absolute bottom-4 left-4 bg-ink/70 px-3 py-2 text-[0.66rem] text-bone backdrop-blur-sm">
+              <div data-reveal className="relative aspect-square overflow-hidden bg-ash sm:col-span-3">
+                <WatchableVideo src={videos.awardHome.src} poster={videos.awardHome.poster} label={videos.awardHome.caption} />
+                <p className="label pointer-events-none absolute bottom-4 left-4 bg-ink/70 px-3 py-2 text-[0.66rem] text-bone backdrop-blur-sm">
                   {videos.awardHome.caption}
                 </p>
               </div>
@@ -187,7 +188,7 @@ export default async function Home() {
           <div>
             <Eyebrow className="mb-5">Services</Eyebrow>
             <SplitReveal className="display max-w-[14ch] text-[clamp(2.6rem,6vw,6rem)] text-paper">
-              From blank site to <span className="serif-accent">forever home</span>
+              Build new, <span className="concrete-text">or make it new</span>
             </SplitReveal>
           </div>
           <ArrowLink href="/services">How we work</ArrowLink>
@@ -219,9 +220,9 @@ export default async function Home() {
       {/* Process: sticky story with the framing timelapse */}
       <section className="woodgrain relative px-gutter py-28 md:py-36">
         <div className="mb-10 max-w-3xl">
-          <Eyebrow className="mb-5">How we build</Eyebrow>
+          <Eyebrow className="mb-5">Tools on / How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-            From slab to <span className="serif-accent">handover</span>
+            First chat <span className="concrete-text">to final handover</span>
           </SplitReveal>
         </div>
         <ProcessStory steps={process} />
@@ -233,7 +234,7 @@ export default async function Home() {
           <div className="gridlines-light absolute inset-0" aria-hidden />
           <div className="relative mx-auto max-w-6xl">
             <Icon name="quote" size={56} strokeWidth={1} className="mb-10 text-cedar" />
-            <SplitReveal as="blockquote" className="serif-accent text-[clamp(1.9rem,3.8vw,3.8rem)] leading-[1.12] text-ink">
+            <SplitReveal as="blockquote" className="text-[clamp(1.6rem,3vw,3rem)] font-light leading-[1.22] tracking-[-0.01em] text-ink">
               {quote.quote}
             </SplitReveal>
             <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-6">
@@ -250,15 +251,15 @@ export default async function Home() {
       ) : null}
 
       {/* Team teaser */}
-      <section className="relative">
-        <Parallax className="h-[90svh] min-h-[560px]" amount={10}>
-          <Fill media={{ src: "/media/team/group-2.jpg", alt: "The Maker Build crew sitting together above Lake Taupō" }} sizes="100vw" />
-        </Parallax>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 px-gutter pb-16">
+      <section className="relative pt-10">
+        {/* Whole crew, uncropped: the frame matches the photo's proportions. */}
+        <div className="relative aspect-[1608/866] w-full overflow-hidden bg-ash">
+          <Fill media={copy.about.teamBanner} sizes="100vw" />
+        </div>
+        <div className="px-gutter pb-20 pt-12">
           <Eyebrow className="mb-5">The crew</Eyebrow>
           <SplitReveal className="display max-w-[16ch] text-[clamp(2.6rem,6.5vw,6.5rem)] text-paper">
-            Good people. <span className="serif-accent">Great builds.</span>
+            Family owned. <span className="concrete-text">Crew driven.</span>
           </SplitReveal>
           <Reveal className="pointer-events-auto mt-10">
             <ArrowLink href="/about">Meet the team</ArrowLink>
@@ -270,9 +271,9 @@ export default async function Home() {
       <section className="px-gutter py-28 md:py-36">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <Eyebrow className="mb-5">Off the tools</Eyebrow>
+            <Eyebrow className="mb-5">Tools off</Eyebrow>
             <SplitReveal className="display max-w-[16ch] text-[clamp(2.4rem,5vw,5rem)] text-paper">
-              Follow along with the crew
+              Follow <span className="concrete-text">the crew</span>
             </SplitReveal>
           </div>
           <div className="flex flex-wrap gap-4">
@@ -297,20 +298,30 @@ export default async function Home() {
             </a>
           </div>
         </div>
-        <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" stagger={0.06}>
-          {life.slice(0, 8).map((m, i) => (
-            <a
-              key={m.src}
-              href={i % 2 ? settings.instagram : settings.facebook}
-              target="_blank"
-              rel="noreferrer"
-              data-reveal
-              className={`group relative overflow-hidden bg-ash ${i === 0 || i === 5 ? "md:row-span-2" : ""} aspect-square ${i === 0 || i === 5 ? "md:aspect-auto" : ""}`}
-            >
-              <Fill media={m} sizes="(min-width: 768px) 25vw, 50vw" className="grayscale-[35%] transition-all duration-1000 group-hover:scale-105 group-hover:grayscale-0" />
-              <span className="sr-only">{m.alt}</span>
-            </a>
-          ))}
+        {/* 4 columns: two tall tiles + eight squares = a full 4 x 3 block. */}
+        <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" stagger={0.05}>
+          {feed.items.map((m, i) => {
+            const tall = i === 0 || i === 6;
+            return (
+              <a
+                key={m.id}
+                href={m.href}
+                target="_blank"
+                rel="noreferrer"
+                data-reveal
+                data-cursor="View"
+                className={`group relative aspect-square overflow-hidden bg-ash ${tall ? "md:row-span-2 md:aspect-auto" : ""}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote social CDN images */}
+                <img
+                  src={m.src}
+                  alt={m.alt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover grayscale-[35%] transition-all duration-1000 group-hover:scale-105 group-hover:grayscale-0"
+                />
+              </a>
+            );
+          })}
         </Reveal>
       </section>
     </>

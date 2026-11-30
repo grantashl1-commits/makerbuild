@@ -24,10 +24,10 @@ export default async function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Build new. <span className="serif-accent text-glow">Or make it new.</span>
+            Build new. <span className="concrete-text">Or make it new.</span>
           </>
         }
-        intro="Whether it's a new home from a blank site or a change to the one you're in, you get the same LBP-qualified crew and the same obsession with the finish."
+        intro="A new home from a blank site, or a change to the one you love. Either way you get the same LBP-qualified crew, the same straight answers and the same obsession with the finish."
         video={videos.onSite}
       />
 
@@ -44,7 +44,7 @@ export default async function ServicesPage() {
               </div>
               <SplitReveal className="display text-[clamp(2.4rem,4.8vw,4.8rem)] text-paper">{s.title}</SplitReveal>
               <Reveal className="mt-6 space-y-6">
-                <p className="serif-accent text-2xl text-bone">{s.lede}</p>
+                <p className="font-[family-name:var(--font-cond)] text-2xl uppercase tracking-wide text-bone">{s.lede}</p>
                 <p className="text-lg leading-relaxed text-mist">{s.body}</p>
               </Reveal>
               <Reveal className="mt-10" stagger={0.06}>
@@ -64,9 +64,9 @@ export default async function ServicesPage() {
 
       <section className="woodgrain relative px-gutter py-28 md:py-36">
         <div className="mb-10 max-w-3xl">
-          <Eyebrow className="mb-5">How we build</Eyebrow>
+          <Eyebrow className="mb-5">Tools on / How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-            Four steps. <span className="serif-accent">No surprises.</span>
+            Four steps. <span className="concrete-text">No surprises.</span>
           </SplitReveal>
         </div>
         <ProcessStory steps={process} />

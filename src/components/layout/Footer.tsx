@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Wordmark } from "@/components/brand";
+import { WORDMARK } from "@/components/brand-paths";
 import { Icon } from "@/components/icons";
 import { SplitReveal } from "@/components/motion/Reveal";
 import { settings, trustBadges } from "@/content/site";
@@ -15,7 +15,7 @@ export function Footer() {
       <section className="relative border-b border-line px-gutter pb-20 pt-28 md:pb-28 md:pt-40">
         <p className="label mb-8 text-glow">Start a project</p>
         <SplitReveal className="display max-w-[15ch] text-[clamp(2.75rem,8vw,8.5rem)] text-paper">
-          Let&rsquo;s build something <span className="serif-accent text-glow">worth</span> recommending.
+          Let&rsquo;s build something <span className="concrete-text text-glow">worth</span> recommending.
         </SplitReveal>
         <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
           <Link
@@ -82,7 +82,13 @@ export function Footer() {
       </div>
 
       <div className="relative px-gutter pb-8">
-        <Wordmark className="w-full text-paper/[0.07]" title="" />
+        {/* The wordmark cast in board-formed concrete. */}
+        <div
+          role="img"
+          aria-label="Maker Build"
+          className="concrete-wordmark w-full"
+          style={{ aspectRatio: `${WORDMARK.viewBox.split(" ")[2]} / ${WORDMARK.viewBox.split(" ")[3]}` }}
+        />
         <div className="mt-6 flex flex-col justify-between gap-2 border-t border-line pt-6 text-sm text-stone sm:flex-row">
           <p>&copy; {new Date().getFullYear()} Maker Build. Award-winning builders, Kinloch + Taupō.</p>
           <p>Family owned. Locally built.</p>

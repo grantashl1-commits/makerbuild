@@ -18,7 +18,7 @@ export default async function ContactPage() {
         eyebrow="Contact us"
         title={
           <>
-            We can&rsquo;t wait to <span className="serif-accent text-glow">hear from you.</span>
+            Let&rsquo;s talk about <span className="concrete-text">your build.</span>
           </>
         }
       />
@@ -54,7 +54,7 @@ export default async function ContactPage() {
             </div>
           </Reveal>
           <Reveal className="md:col-span-7 md:col-start-6">
-            <p className="mb-8 text-lg text-mist">Hello, please use the form below in order to get in touch with our team.</p>
+            <p className="mb-8 text-lg text-mist">Tell us a little about your site, your plans and your timing. Kyly or Aaron will come back to you, usually within a working day.</p>
             <ContactForm />
           </Reveal>
         </div>

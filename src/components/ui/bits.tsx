@@ -1,15 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/icons";
+import { ConcreteMark } from "@/components/ui/ConcreteMark";
 import { Fill } from "@/components/ui/Picture";
 import type { Award, Project } from "@/content/types";
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <p className={`label flex items-center gap-3 text-glow ${className}`}>
-      <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="currentColor" aria-hidden>
-        <path d="M12 3l9.5 17h-19z" />
-      </svg>
+      <ConcreteMark className="h-3 w-4" />
       {children}
     </p>
   );

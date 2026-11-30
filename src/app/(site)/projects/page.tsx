@@ -21,10 +21,10 @@ export default async function ProjectsPage() {
         eyebrow="Selected work"
         title={
           <>
-            Projects<span className="text-glow">.</span>
+            Our <span className="concrete-text">homes</span>
           </>
         }
-        intro="New homes, renovations and additions across Kinloch and the wider Taupō district, each one built with the same passion for perfect design and flawless finishes."
+        intro="Architectural new builds, renovations and additions across Kinloch and the wider Taupō area. Each one built by our own crew, with a passion for perfect design and flawless finishes."
         aside={
           <p className="label text-stone">
             {done.length} completed / {next.length} coming soon / {awards.length} awards

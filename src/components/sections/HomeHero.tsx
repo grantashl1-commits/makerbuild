@@ -9,6 +9,10 @@ import { gsap, prefersReducedMotion, SplitText, useGSAP } from "@/lib/gsap";
 
 export function HomeHero({ video, eyebrow, title, sub }: { video: VideoMedia; eyebrow: string; title: string; sub: string }) {
   const ref = useRef<HTMLElement>(null);
+  // "Award-winning homes. Family built." -> second sentence cast in concrete.
+  const cut = title.indexOf(". ");
+  const lead = cut > -1 ? title.slice(0, cut + 1) : title;
+  const rest = cut > -1 ? title.slice(cut + 2) : "";
 
   useGSAP(
     (_c, contextSafe) => {
@@ -63,8 +67,9 @@ export function HomeHero({ video, eyebrow, title, sub }: { video: VideoMedia; ey
         <p data-hero-fade data-reveal className="label mb-6 text-mist">
           {eyebrow}
         </p>
-        <h1 data-split className="display max-w-[13ch] text-[clamp(3rem,9.2vw,10rem)] text-paper">
-          {title}
+        <h1 data-split className="display max-w-[12ch] text-[clamp(3.4rem,10.5vw,12rem)] text-paper">
+          {lead}
+          {rest ? <span className="concrete-text"> {rest}</span> : null}
         </h1>
         <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p data-hero-fade data-reveal className="max-w-md text-lg leading-relaxed text-bone/85">

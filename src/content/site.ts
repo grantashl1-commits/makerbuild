@@ -546,21 +546,25 @@ export const concrete = img("/media/brand/concrete.jpg", "Board-formed concrete 
 /** Editable page copy (headings, intros, banners). */
 export const copy = {
   home: {
-    heroEyebrow: "Kinloch + the wider Taupō district",
-    heroTitle: "Award-winning homes, built in Kinloch.",
-    heroSub: "Your local award-winning Kinloch building company. Family owned, LBP qualified, and obsessed with flawless finishes.",
+    heroEyebrow: "Kinloch / Lake Taupō / New Zealand",
+    heroTitle: "Award-winning homes. Family built.",
+    heroSub:
+      "Maker Build is an award-winning, family-owned building business, based in Kinloch and serving the wider Taupō area.",
     intro:
-      "Maker Build is a family-owned building company led by Aaron and Kyly Haynes. We work alongside local Architectural Designers and Architects to build homes with a passion for perfect design and flawless finishes, and we make sure every experience with Maker Build is one to recommend.",
-    marquee: ["Design + Build", "Renovation + Alteration + Addition"],
-    awardsTitle: "Recognised by Registered Master Builders.",
+      "Aaron and Kyly Haynes run Maker Build the way they'd want their own home built: straight answers, a crew that turns up, and finishes that stand up to close inspection. New architectural homes, renovations or additions, every project gets the same LBP-qualified team and the same obsession with detail.",
+    marquee: ["Award-winning", "Family owned", "Kinloch + Taupō"],
+    awardsTitle: "Two homes entered. Two Gold awards.",
     awardsBody:
-      "In 2021 two Maker Build homes took Gold at the Registered Master Builders House of the Year, Bay of Plenty & Central Plateau, with two category wins, and both were named in the national Top 100.",
+      "In 2021 we entered two homes in the Registered Master Builders House of the Year. Both won Gold, both won their category, and both were named among New Zealand's Top 100 homes.",
   },
   about: {
-    title: "A family business with a lot of heart.",
+    title: "Family owned. Kinloch made.",
+    teamBanner: img("/media/team/crew-panorama.jpg", "The whole Maker Build crew sitting on the hill above Lake Taupō"),
+    familyPhoto: img("/media/team/family.jpg", "Aaron and Kyly Haynes with their two kids"),
+    familyCaption: "Aaron, Kyly and the kids",
     story: [
-      "Maker Build is owned by husband and wife duo Aaron and Kyly Haynes. Aaron runs the tools and the sites; Kyly runs the office, the contracts, the interiors and, most importantly, the coffee runs.",
-      "We're based in Kinloch and build across the wider Taupō area. We're a tight crew of qualified builders and apprentices, and you'll find us at the junior league, the beach library we sponsor, or jumping out of a plane for the team Summer Olympics.",
+      "Maker Build is owned by husband and wife Aaron and Kyly Haynes, joined in 2025 by long-time crew member Andy Todd as a Director. Aaron leads the sites, Kyly runs the office, contracts and interiors, and Andy keeps the crew moving.",
+      "We're based in Kinloch and build across the wider Taupō area. Off the tools you'll find us backing the junior league, keeping the Kinloch Beach Library and Toy Shed stocked, or spending a summer working at a camp in Connecticut.",
     ],
   },
 };

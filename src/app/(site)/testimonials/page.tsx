@@ -20,10 +20,10 @@ export default async function TestimonialsPage() {
         eyebrow="Client stories"
         title={
           <>
-            Every experience, <span className="serif-accent text-glow">one to recommend.</span>
+            Every build, <span className="concrete-text">one to recommend.</span>
           </>
         }
-        intro="That's the standard Aaron sets for every job. Here's what our clients have to say."
+        intro="That's the standard Aaron sets for every job, and the best judges of it are the people we build for."
       />
 
       <section className="px-gutter pb-24 md:pb-36">
@@ -32,7 +32,7 @@ export default async function TestimonialsPage() {
             <article key={i} className="grid gap-12 bg-ink py-16 md:grid-cols-12 md:py-24">
               <div className="md:col-span-8">
                 <Icon name="quote" size={52} strokeWidth={1} className="mb-10 text-cedar" />
-                <SplitReveal as="blockquote" className="serif-accent text-[clamp(1.8rem,3.4vw,3.4rem)] leading-[1.14] text-paper">
+                <SplitReveal as="blockquote" className="text-[clamp(1.6rem,2.8vw,2.8rem)] font-light leading-[1.22] text-paper">
                   {t.quote}
                 </SplitReveal>
                 <Reveal className="mt-10 flex items-center gap-4">

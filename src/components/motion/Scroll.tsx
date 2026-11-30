@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { ConcreteMark } from "@/components/ui/ConcreteMark";
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /**
@@ -152,7 +153,7 @@ export function HorizontalRail({ children, header, className = "" }: { children:
   );
   return (
     <section ref={ref} className={`relative overflow-hidden lg:h-svh ${className}`}>
-      <div className="flex h-full flex-col justify-center gap-10 py-20 lg:py-0">
+      <div className="flex h-full flex-col justify-center gap-8 py-20 lg:py-0 lg:pt-[var(--header-h)]">
         {header}
         <div
           data-rail-track
@@ -205,9 +206,7 @@ export function Marquee({ items, className = "", speed = 40 }: { items: string[]
       {items.map((t, i) => (
         <span key={i} className="flex items-center">
           <span className="px-[0.45em]">{t}</span>
-          <svg viewBox="0 0 24 24" className="mx-[0.35em] h-[0.42em] w-[0.42em] text-cedar" fill="currentColor" aria-hidden>
-            <path d="M12 3l9.5 17h-19z" />
-          </svg>
+          <ConcreteMark className="mx-[0.5em] h-[0.5em] w-[0.6em]" />
         </span>
       ))}
     </div>

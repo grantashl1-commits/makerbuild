@@ -54,7 +54,8 @@ Go to `/studio` and sign in.
 | Add a new home / update photos          | Projects → + / pick a project |
 | Award results                           | Awards (then link on project) |
 | Testimonials                            | Testimonials                  |
-| Team members + bios                     | Team                          |
+| Team members, roles, bios + headshots   | Team (drag order with "Sort order") |
+| About page story, team banner, family photo | Page text → About page   |
 | Social grid, awards night, press photos | Photo sets                    |
 
 Tips
@@ -65,3 +66,11 @@ Tips
   then add exactly that many photos.
 - Videos: MP4, ideally 1080p and under ~20MB. They always play muted.
 - Nothing goes live until you press **Publish**.
+
+## Live Instagram grid
+
+The homepage "Follow the crew" grid shows the latest Instagram posts once a
+feed is connected, refreshing hourly. Easiest: create a free feed at
+behold.so for @maker_build_nz and set `BEHOLD_FEED_URL` in the hosting
+environment variables. (Alternatively `INSTAGRAM_ACCESS_TOKEN`, but Meta
+tokens expire every 60 days.) Until then it shows the bundled photos.

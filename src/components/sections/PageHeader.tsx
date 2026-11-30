@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { onIntroDone } from "@/components/motion/Preloader";
+import { ConcreteMark } from "@/components/ui/ConcreteMark";
 import { Fill } from "@/components/ui/Picture";
 import { Video } from "@/components/ui/Video";
 import type { Media, VideoMedia } from "@/content/types";
@@ -63,9 +64,7 @@ export function PageHeader({
     <section ref={ref} className="relative pt-[calc(var(--header-h)+10vh)]">
       <div className="px-gutter">
         <p data-ph-fade data-reveal className="label mb-8 flex items-center gap-3 text-glow">
-          <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="currentColor" aria-hidden>
-            <path d="M12 3l9.5 17h-19z" />
-          </svg>
+          <ConcreteMark className="h-3 w-4" />
           {eyebrow}
         </p>
         <h1 data-split className="display max-w-[14ch] text-[clamp(3rem,9vw,9.5rem)] text-paper">

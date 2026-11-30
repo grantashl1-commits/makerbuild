@@ -32,7 +32,7 @@ export function ProcessStory({ steps }: { steps: ProcessStep[] }) {
   return (
     <div ref={ref} className="grid gap-10 lg:grid-cols-2 lg:gap-20">
       <div className="relative lg:order-2">
-        <div className="relative aspect-[4/5] overflow-hidden bg-ash lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:aspect-auto lg:h-[calc(100svh-var(--header-h)-4rem)]">
+        <div className="relative aspect-square overflow-hidden bg-ash lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:aspect-auto lg:h-[min(calc(100svh-var(--header-h)-4rem),44vw)]">
           {steps.map((s, i) => (
             <div
               key={s.title}
