@@ -30,7 +30,7 @@ export default async function Home() {
 
   return (
     <>
-      <HomeHero video={videos.hero} eyebrow={home.heroEyebrow} title={home.heroTitle} sub={home.heroSub} />
+      <HomeHero video={videos.homeHero} credit={{ label: "Now showing: The Fairways Showhome, 2021 Gold", href: "/projects/the-fairways" }} eyebrow={home.heroEyebrow} title={home.heroTitle} sub={home.heroSub} />
 
       {/* Intro statement */}
       <section className="gridlines relative px-gutter py-28 md:py-44">

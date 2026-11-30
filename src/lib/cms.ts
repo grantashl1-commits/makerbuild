@@ -102,7 +102,7 @@ export async function getVideos() {
   type V = typeof local.videos;
   const as = (alias: keyof V, field: string) => `"${alias}": ${field}{ "src": file.asset->url, "poster": poster.asset->url, caption }`;
   const r = await query<Partial<V>>(
-    `*[_type=="siteSettings"][0]{ ${as("hero", "heroVideo")}, ${as("awardHome", "awardVideo")}, ${as("timelapseA", "timelapseVideo")}, ${as("onSite", "processVideo")}, ${as("skydive", "teamVideo")} }`
+    `*[_type=="siteSettings"][0]{ ${as("homeHero", "heroVideo")}, ${as("awardHome", "awardVideo")}, ${as("timelapseA", "timelapseVideo")}, ${as("onSite", "processVideo")}, ${as("skydive", "teamVideo")} }`
   );
   const merged = { ...local.videos };
   if (r) for (const k of Object.keys(r) as (keyof V)[]) if (r[k]?.src) merged[k] = { ...local.videos[k], ...r[k]! };

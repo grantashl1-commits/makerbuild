@@ -1,13 +1,26 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { onIntroDone } from "@/components/motion/Preloader";
 import { Video } from "@/components/ui/Video";
 import type { VideoMedia } from "@/content/types";
 import { gsap, prefersReducedMotion, SplitText, useGSAP } from "@/lib/gsap";
 
-export function HomeHero({ video, eyebrow, title, sub }: { video: VideoMedia; eyebrow: string; title: string; sub: string }) {
+export function HomeHero({
+  video,
+  eyebrow,
+  title,
+  sub,
+  credit,
+}: {
+  video: VideoMedia;
+  eyebrow: string;
+  title: string;
+  sub: string;
+  credit?: { label: string; href: string };
+}) {
   const ref = useRef<HTMLElement>(null);
   // "Award-winning homes. Family built." -> second sentence cast in concrete.
   const cut = title.indexOf(". ");
@@ -87,6 +100,17 @@ export function HomeHero({ video, eyebrow, title, sub }: { video: VideoMedia; ey
           </div>
         </div>
       </div>
+
+      {credit ? (
+        <Link
+          href={credit.href}
+          data-hero-fade
+          data-reveal
+          className="label ulink absolute right-[var(--gutter)] top-[calc(var(--header-h)+1rem)] hidden text-[0.68rem] text-mist hover:text-paper md:block"
+        >
+          {credit.label}
+        </Link>
+      ) : null}
 
       <div data-hero-fade data-reveal className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-mist md:flex">
         <span className="label text-[0.65rem]">Scroll</span>

@@ -52,6 +52,7 @@ export const settings: SiteSettings = {
 
 export const videos = {
   hero: v("hero-residence", "Lakeside residence, Lake Taupō"),
+  homeHero: v("hero-fairways", "The Fairways Showhome, Builders Own Home: 2021 House of the Year Gold"),
   awardHome: v("award-home-tour", "Builders Own Home, 2021 House of the Year Gold"),
   timelapseA: v("timelapse-frame-a", "Wall framing going up, Kinloch"),
   timelapseB: v("timelapse-frame-b", "From slab to frame in a day"),
