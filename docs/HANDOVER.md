@@ -40,13 +40,12 @@ The client should own every account, and you should be invited into each one. Th
    - Vercel's free Hobby plan is for non-commercial use, so a business site should be on Pro. Free alternatives that permit commercial sites include Netlify and Cloudflare. The site is standard Next.js and runs on any of them. Check each provider's current terms.
 4. **Sanity**: create the project in a Sanity organisation the client owns, or create it in yours and transfer it to theirs at handover (sanity.io/manage → project settings). Invite Aaron and Kyly as Editors and yourself as Administrator. The free plan covers this.
 5. **Resend**: create the account in the client's name, verify makerbuild.co.nz and add the API key to the hosting environment variables.
-6. **Supabase is not needed.** Enquiries are emailed via Resend and saved in the Studio under **Enquiries** when `SANITY_API_WRITE_TOKEN` is set on the server. Supabase support is still in the code (`supabase/migrations`) in case the client ever wants it, on their own free account.
+6. **Supabase is optional.** Enquiries are emailed via Resend. They are deliberately not stored in Sanity: free datasets are public, so contact details would be readable by anyone. If the client wants an enquiry archive, use Supabase (`supabase/migrations`) on their own free account.
 
 ## Contact form
 
 `POST /api/contact` does three things:
 - emails `CONTACT_TO_EMAIL` via Resend
-- saves the enquiry to Sanity, if a write token is set
 - saves it to Supabase, if configured
 
 With none of these configured it accepts the enquiry and logs it, which suits a demo. `CONTACT_FROM_EMAIL` must be on a domain verified in Resend.
