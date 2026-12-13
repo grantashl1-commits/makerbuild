@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { Marquee } from "@/components/motion/Scroll";
 import { ProjectScroll } from "@/components/projects/ProjectScroll";
-import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
+import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Eyebrow, ProjectCard } from "@/components/ui/bits";
 import { getAwards, getProjects } from "@/lib/cms";
@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
             Our <span className="concrete-text">homes</span>
           </>
         }
-        intro="Architectural new builds, renovations and additions across Kinloch and the wider Taupō area. Each one built by our own crew, with a passion for perfect design and flawless finishes."
+        intro="Architectural new builds, renovations and additions across Kinloch and the wider Taupō area. Each one built by our own team, with a passion for perfect design and flawless finishes."
         aside={
           <p className="label text-stone">
             {done.length} completed / {next.length} coming soon / {awards.length} awards
@@ -37,7 +37,7 @@ export default async function ProjectsPage() {
       />
 
       <section className="pb-28 md:pb-36" aria-label="Browse projects">
-        <ProjectsExplorer projects={projects} awards={awards} />
+        <ProjectsGrid projects={done} awards={awards} />
       </section>
 
       <section className="border-y border-line py-8" aria-hidden>

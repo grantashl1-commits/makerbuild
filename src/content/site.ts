@@ -56,7 +56,7 @@ export const videos = {
   awardHome: v("award-home-tour", "Builders Own Home, 2021 House of the Year Gold"),
   timelapseA: v("timelapse-frame-a", "Wall framing going up, Kinloch"),
   timelapseB: v("timelapse-frame-b", "From slab to frame in a day"),
-  onSite: v("on-site-process", "On site with the crew"),
+  onSite: v("on-site-process", "On site with the Maker Build team"),
   skydive: v("team-skydive", "Team Summer Olympics, event one"),
 };
 
@@ -448,7 +448,7 @@ export const process: ProcessStep[] = [
   },
   {
     title: "Build it properly",
-    body: "Our own LBP-qualified crew run the site, from slab and frame to the last piece of trim, and you're kept in the loop the whole way.",
+    body: "Our own LBP-qualified builders run the site, from slab and frame to the last piece of trim, and you're kept informed at every stage.",
     video: videos.timelapseA,
   },
   {
@@ -461,44 +461,44 @@ export const process: ProcessStep[] = [
 export const team: TeamMember[] = [
   {
     name: "Aaron Haynes",
-    role: "The Big Boss",
-    bio: "Aaron is a LBP qualified builder with a passion for perfect design, flawless finishes and is the first to admit he does not have the legs for builders 'stubbies'. Aaron's focus is on client satisfaction and ensuring every experience with Maker Build is one to recommend!",
+    role: "Owner + Director",
+    bio: "A Licensed Building Practitioner with a passion for considered design and flawless finishes, Aaron leads every Maker Build site. His focus is simple: a home built properly, and a client experience worth recommending.",
     photo: img("/media/team/aaron.jpg", "Aaron Haynes"),
   },
   {
     name: "Kyly Haynes",
-    role: "Admin + Interior Design",
-    bio: "Deliverer to site of all things sweet and caffeinated, Kyly takes keeping the team hydrated and fed seriously. Based in the Maker Build office, Kyly is your contact point for all of the most exciting parts of the business - Building Contracts, Accounts, and Health & Safety.... i know.... settle down.",
+    role: "Owner, Contracts + Interiors",
+    bio: "Kyly runs the Maker Build office and is your main point of contact for building contracts, accounts and health and safety. She also leads our interior design, helping clients bring the finishes, fixtures and colours of their home together.",
     photo: img("/media/team/kyly.jpg", "Kyly Haynes"),
   },
   {
     name: "Andy Todd",
     role: "Director + Site Foreman",
-    bio: "Andy has been with Maker Build since 2018, and in March 2025 became a part owner and Director alongside Aaron. As Aarons 2IC and one of our two Maker Build Site Foreman - Andy has added endless enthusiasm to the team. A talented motocross rider in his spare time - Andy is never late to work, gets burnt on a rainy day, and always has a perfect homemade lunch... thanks mum! (Update.... Andy has moved out of home, so it's store brought every day now.... sad face!)",
+    bio: "Andy joined Maker Build in 2018 and became a part owner and Director alongside Aaron in March 2025. As one of our two Site Foremen, he keeps each build organised, on programme and finished to the Maker Build standard. Away from site, he is a talented motocross rider.",
     photo: img("/media/team/andy.jpg", "Andy Todd"),
   },
   {
     name: "Josh Plumridge",
     role: "Qualified Builder",
-    bio: "A qualified Chef, Josh has retrained in a new career and has smashed out his Qualification in record time! The team is so excited to have Joshie (the best 'Girl Dad' ever), his big smile and impressive eight stacker lunchbox on the team.",
+    bio: "Josh trained and worked as a chef before moving into building, and completed his building qualification in record time. He now works across every stage of our builds as a qualified builder.",
     photo: img("/media/team/josh.jpg", "Josh Plumridge"),
   },
   {
     name: "Cam Reynolds",
     role: "Qualified Builder",
-    bio: "Our favourite washed up ex- scooter pro.... Cam is now a Qualified Builder! He has the best bleached tips in the business and is excited to bring the boyband look into 2024 (the ladies love it apparently!).",
+    bio: "Cam swapped a career as a professional scooter rider for the building trade, and is now a qualified builder with the Maker Build team.",
     photo: img("/media/team/cam.jpg", "Cam Reynolds"),
   },
   {
     name: "James Gurnell",
     role: "Final Year Apprentice",
-    bio: "Adult Apprentice James keeps the team entertained on a daily basis with some of the best travel yarns we have ever heard. The proud owner of a stunning moustache/mullet combination, James has taken to the trade like a total natural and is excited to learn everything there is to know about building!",
+    bio: "James came to building as an adult apprentice after time spent travelling, and is now in the final year of his apprenticeship. He has taken to the trade naturally and is building his skills across every stage of our projects.",
     photo: img("/media/team/james.jpg", "James Gurnell"),
   },
   {
     name: "Coop",
     role: "Apprentice",
-    bio: "The newest member of the crew. Welcome to the Maker Build team Coop!",
+    bio: "Coop is the newest member of the Maker Build team, learning the trade on site in Kinloch.",
     photo: img("/media/team/coop.jpg", "Coop, Maker Build apprentice, on site in Kinloch"),
   },
 ];
@@ -522,8 +522,8 @@ export const life: Media[] = [
   img("/media/life/fb60.jpg", "Junior league team in Maker Build sponsored kits"),
   img("/media/life/fb65.jpg", "The Kinloch Beach Library and Toy Shed, proudly sponsored by Maker Build"),
   img("/media/life/fb12.jpg", "Aaron in a star-spangled vest"),
-  img("/media/life/fb11.jpg", "Saturday mahi on a new Kinloch build"),
-  img("/media/life/fb16.jpg", "The whole crew"),
+  img("/media/life/fb11.jpg", "Setting out a new build in Kinloch"),
+  img("/media/life/fb16.jpg", "The Maker Build team"),
   img("/media/life/fb06.jpg", "Aaron and Andy, now co-directors, March 2025"),
 ];
 
@@ -548,7 +548,7 @@ export const onSite: Media[] = [
   img("/media/process/fb10.jpg", "The Acacia Bay build taking shape, July 2024"),
   img("/media/process/fb07.jpg", "Foundations for the Courtyard Lake House, Kinloch"),
   img("/media/process/fb53.jpg", "The Maker Build vans on site"),
-  img("/media/life/fb13.jpg", "The crew wrapping up 2023"),
+  img("/media/life/fb13.jpg", "The Maker Build team on site, end of 2023"),
   img("/media/process/fb59.jpg", "Te Kowhai build: trusses and steelwork going in, August 2019"),
 ];
 
@@ -567,7 +567,7 @@ export const copy = {
     heroSub:
       "Maker Build is an award-winning, family-owned building business, based in Kinloch and serving the wider Taupō area.",
     intro:
-      "Aaron and Kyly Haynes run Maker Build the way they'd want their own home built: straight answers, a crew that turns up, and finishes that stand up to close inspection. New architectural homes, renovations or additions, every project gets the same LBP-qualified team and the same obsession with detail.",
+      "Aaron and Kyly Haynes run Maker Build the way they'd want their own home built: straight answers, a dedicated team on site, and finishes that stand up to close inspection. New architectural homes, renovations or additions, every project receives the same LBP-qualified builders and the same obsession with detail.",
     marquee: ["Award-winning", "Family owned", "Kinloch + Taupō"],
     awardsTitle: "Two homes entered. Two Gold awards.",
     awardsBody:
@@ -575,12 +575,12 @@ export const copy = {
   },
   about: {
     title: "Family owned. Kinloch made.",
-    teamBanner: img("/media/team/crew-panorama.jpg", "The whole Maker Build crew sitting on the hill above Lake Taupō"),
+    teamBanner: img("/media/team/crew-panorama.jpg", "The Maker Build team on the hill above Lake Taupō"),
     familyPhoto: img("/media/team/family.jpg", "Aaron and Kyly Haynes with their two kids"),
     familyCaption: "Aaron, Kyly and the kids",
     story: [
-      "Maker Build is owned by husband and wife Aaron and Kyly Haynes, joined in 2025 by long-time crew member Andy Todd as a Director. Aaron leads the sites, Kyly runs the office, contracts and interiors, and Andy keeps the crew moving.",
-      "We're based in Kinloch and build across the wider Taupō area. Off the tools you'll find us backing the junior league, keeping the Kinloch Beach Library and Toy Shed stocked, or spending a summer working at a camp in Connecticut.",
+      "Maker Build is owned by husband and wife Aaron and Kyly Haynes, joined in 2025 by long-time team member Andy Todd as a Director. Aaron leads the sites, Kyly runs the office, contracts and interiors, and Andy runs the build programme as Site Foreman.",
+      "We're based in Kinloch and build across the wider Taupō area, and we're proud to support the community we build in, from the Kinloch Beach Library and Toy Shed to the local junior league team.",
     ],
   },
 };

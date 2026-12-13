@@ -68,19 +68,11 @@ Tips
 - Videos: MP4, ideally 1080p and under ~20MB. They always play muted.
 - Nothing goes live until you press **Publish**.
 
-## Live Instagram grid
-
-The homepage "Follow the crew" grid shows the latest Instagram posts once a
-feed is connected, refreshing hourly. Easiest: create a free feed at
-behold.so for @maker_build_nz and set `BEHOLD_FEED_URL` in the hosting
-environment variables. (Alternatively `INSTAGRAM_ACCESS_TOKEN`, but Meta
-tokens expire every 60 days.) Until then it shows the bundled photos.
-
 ## Projects showcase fields
 
 Each project has optional fields that power the projects page:
 - **Filter category**: New build, or Renovation / alteration / addition.
-- **Suburb**: places the home on the Lake Taupō map. Suburb only, never a street address (the map is public).
+- **Suburb**: shown as the home's location label. Suburb only, never a street address.
 - **Size (m²)**: counts up on the full-screen scroll and shows on the drawing.
 - **Material palette**: shown as real texture swatches (Cedar, Linea Oblique, Brick, Concrete, Timber).
 - **Client quote**: shown as a feature quote on that home's page.

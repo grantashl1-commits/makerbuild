@@ -28,7 +28,7 @@ export default async function ServicesPage() {
             Build new. <span className="concrete-text">Or make it new.</span>
           </>
         }
-        intro="A new home from a blank site, or a change to the one you love. Either way you get the same LBP-qualified crew, the same straight answers and the same obsession with the finish."
+        intro="A new home from a blank site, or a change to the one you love. Either way you get the same LBP-qualified team, the same straight answers and the same obsession with the finish."
         video={videos.onSite}
       />
 
@@ -65,7 +65,7 @@ export default async function ServicesPage() {
 
       <section className="woodgrain relative px-gutter py-28 md:py-36">
         <div className="mb-10 max-w-3xl">
-          <Eyebrow className="mb-5">Tools on / How we build</Eyebrow>
+          <Eyebrow className="mb-5">How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
             Four steps. <span className="concrete-text">No surprises.</span>
           </SplitReveal>

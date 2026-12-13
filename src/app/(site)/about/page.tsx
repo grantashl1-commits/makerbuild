@@ -5,21 +5,21 @@ import { Marquee } from "@/components/motion/Scroll";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ArrowLink, Eyebrow } from "@/components/ui/bits";
 import { Fill, Picture } from "@/components/ui/Picture";
-import { WatchableVideo } from "@/components/ui/Video";
-import { getCopy, getPhotoSet, getSettings, getTeam, getVideos } from "@/lib/cms";
+import { getCopy, getPhotoSet, getSettings, getTeam } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Meet Aaron, Kyly and the Maker Build crew: a family-owned, award-winning building company in Kinloch.",
+  description: "Meet Aaron, Kyly and the Maker Build team: a family-owned, award-winning building company in Kinloch.",
 };
 
 export default async function AboutPage() {
-  const [copy, team, life, videos, settings] = await Promise.all([getCopy(), getTeam(), getPhotoSet("life"), getVideos(), getSettings()]);
+  const [copy, team, life, onSite, settings] = await Promise.all([getCopy(), getTeam(), getPhotoSet("life"), getPhotoSet("onSite"), getSettings()]);
   const owners = team.slice(0, 2);
-  const crew = team;
   const library = life.find((m) => m.src.includes("fb65"));
   const league = life.find((m) => m.src.includes("fb60"));
-  const offTools = life.filter((m) => m !== library && m !== league);
+  // On-site and leadership photos only; the rest of the set stays in the library.
+  const pick = (set: typeof life, id: string) => set.find((m) => m.src.includes(id));
+  const people = [pick(life, "fb11"), pick(life, "fb06"), pick(onSite, "fb53")].filter((m): m is (typeof life)[number] => Boolean(m));
 
   return (
     <>
@@ -28,7 +28,7 @@ export default async function AboutPage() {
         title={copy.about.title}
       />
 
-      {/* Whole crew, shown uncropped at the photo's own proportions. */}
+      {/* Whole team, shown uncropped at the photo's own proportions. */}
       <section className="px-gutter">
         <Reveal>
           <figure className="relative overflow-hidden bg-ash" style={{ aspectRatio: `${copy.about.teamBanner.width ?? 1608} / ${copy.about.teamBanner.height ?? 866}` }}>
@@ -73,12 +73,12 @@ export default async function AboutPage() {
           <div className="md:col-span-7">
             <Eyebrow className="mb-5">Meet our team</Eyebrow>
             <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-              The crew behind <span className="concrete-text">every build</span>
+              The team behind <span className="concrete-text">every build</span>
             </SplitReveal>
           </div>
         </div>
         <div className="grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {crew.map((m) => (
+          {team.map((m) => (
             <Reveal key={m.name}>
               <article className="group">
                 <div className="relative aspect-[4/5] overflow-hidden bg-ash">
@@ -106,47 +106,35 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-y border-line py-8" aria-hidden>
-        <Marquee items={["Tools on: hard at work", "Tools off: time to enjoy"]} className="display text-[clamp(2.4rem,6vw,6rem)] text-paper/80" />
+        <Marquee items={["Licensed Building Practitioners", "Registered Master Builders", "House of the Year Gold"]} className="display text-[clamp(2.4rem,6vw,6rem)] text-paper/80" />
       </section>
 
-      {/* Off the tools */}
+      {/* Our people */}
       <section className="px-gutter py-24 md:py-36">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-              <Eyebrow className="mb-5">Tools off</Eyebrow>
+              <Eyebrow className="mb-5">Our people</Eyebrow>
               <SplitReveal className="display text-[clamp(2.4rem,4.6vw,4.6rem)] text-paper">
-                Summer Olympics, <span className="concrete-text">event one</span>
+                Good people <span className="concrete-text">build better homes</span>
               </SplitReveal>
               <Reveal className="mt-6">
-                <p className="text-lg text-mist">
-                  Tools on, we work hard. Tools off, it&rsquo;s time to enjoy it: jumping out of planes, backing the junior league, summers at camp in Connecticut, and Kyly&rsquo;s legendary morning teas. Follow along on Facebook and Instagram.
+                <p className="text-lg leading-relaxed text-mist">
+                  Every Maker Build home is built by our own team, led on site by its directors. We bring apprentices through the trade alongside qualified builders, hold every build to the same standard, and are still here after you move in.
                 </p>
               </Reveal>
-              <Reveal className="mt-8 flex flex-wrap gap-4">
-                <a href={settings.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-3 border border-line px-5 py-4 text-paper hover:border-paper">
-                  <Icon name="facebook" size={20} />
-                  <span className="label">Facebook</span>
-                </a>
-                <a href={settings.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-3 border border-line px-5 py-4 text-paper hover:border-paper">
-                  <Icon name="instagram" size={20} />
-                  <span className="label">Instagram</span>
-                </a>
-              </Reveal>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 md:col-span-8 md:grid-cols-3 md:gap-4">
-            <div className="relative col-span-1 row-span-2 aspect-[9/16] overflow-hidden bg-ash">
-              <WatchableVideo src={videos.skydive.src} poster={videos.skydive.poster} label={videos.skydive.caption} />
-            </div>
-            {offTools.slice(0, 8).map((m) => (
-              <Reveal key={m.src}>
-                <figure className="relative aspect-square overflow-hidden bg-ash">
-                  <Fill media={m} sizes="(min-width: 768px) 22vw, 50vw" />
-                </figure>
-              </Reveal>
+          <Reveal className="grid grid-cols-2 gap-3 md:col-span-8 md:gap-4" stagger={0.1}>
+            {people.map((m, i) => (
+              <figure key={m.src} data-reveal className={i === 2 ? "col-span-2" : ""}>
+                <div className={`relative overflow-hidden bg-ash ${i === 2 ? "aspect-[2/1]" : "aspect-[4/5]"}`}>
+                  <Fill media={m} sizes={i === 2 ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 30vw, 50vw"} />
+                </div>
+                <figcaption className="mt-3 text-sm text-stone">{m.alt}</figcaption>
+              </figure>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -183,11 +171,11 @@ export default async function AboutPage() {
           <div className="md:col-span-7">
             <Eyebrow className="mb-5">Join our team</Eyebrow>
             <SplitReveal className="display text-[clamp(2.4rem,5vw,5rem)] text-paper">
-              Qualified builder or keen apprentice?
+              Qualified builder or aspiring apprentice?
             </SplitReveal>
           </div>
           <Reveal className="space-y-6 md:col-span-4 md:col-start-9">
-            <p className="text-lg text-mist">We&rsquo;re always keen to hear from good people who take pride in their work. Flick us an email with a bit about you.</p>
+            <p className="text-lg text-mist">We&rsquo;re always interested in hearing from skilled people who take pride in their work. Email us with a little about yourself and your experience.</p>
             <a href={`mailto:${settings.email}?subject=Joining%20the%20Maker%20Build%20team`} className="label ulink inline-flex items-center gap-3 text-paper">
               <Icon name="mail" size={18} /> {settings.email}
             </a>

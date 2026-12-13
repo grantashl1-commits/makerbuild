@@ -42,7 +42,7 @@ export type Project = {
   slug: string;
   /** Drives the projects filters. */
   category: "new-build" | "renovation";
-  /** Suburb-level only (never an exact address) for the projects map. */
+  /** Suburb-level only (never an exact address); shown as the location label. */
   suburb?: Suburb;
   sizeM2?: number;
   materials?: Material[];

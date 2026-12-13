@@ -75,8 +75,8 @@ export function Header() {
       gsap.fromTo(panels, { yPercent: (i) => (i ? 100 : -100) }, { yPercent: 0, duration: 1, ease: "expo.inOut", stagger: 0.06 });
       gsap.fromTo(el.querySelectorAll("[data-menu-item]"), { yPercent: 120 }, { yPercent: 0, duration: 1.2, stagger: 0.05, delay: 0.45, ease: "expo.out" });
       gsap.fromTo(el.querySelectorAll("[data-menu-fade]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.7, stagger: 0.08 });
-      gsap.fromTo("[data-menu-gable]", { clipPath: "polygon(50% 100%, 50% 100%, 50% 100%, 50% 100%, 50% 100%)" }, {
-        clipPath: "polygon(50% 0%, 100% 30%, 100% 100%, 0% 100%, 0% 30%)",
+      gsap.fromTo("[data-menu-frame]", { clipPath: "inset(100% 0% 0% 0%)" }, {
+        clipPath: "inset(0% 0% 0% 0%)",
         duration: 1.4,
         delay: 0.5,
         ease: "expo.inOut",
@@ -121,9 +121,10 @@ export function Header() {
             aria-expanded={open}
             aria-controls="site-menu"
           >
-            <span className="label relative h-4 overflow-hidden text-[0.82rem]">
-              <span className={`block transition-transform duration-700 ease-[var(--ease-out-expo)] ${open ? "-translate-y-full" : ""}`}>Menu</span>
-              <span className={`absolute inset-x-0 top-full block transition-transform duration-700 ease-[var(--ease-out-expo)] ${open ? "-translate-y-full" : ""}`}>
+            {/* Both words share one grid cell, so the box fits the longer one. */}
+            <span className="label relative grid h-4 justify-items-end overflow-hidden text-[0.82rem]">
+              <span className={`col-start-1 row-start-1 transition-transform duration-700 ease-[var(--ease-out-expo)] ${open ? "-translate-y-full" : ""}`}>Menu</span>
+              <span className={`col-start-1 row-start-1 transition-transform duration-700 ease-[var(--ease-out-expo)] ${open ? "translate-y-0" : "translate-y-full"}`}>
                 Close
               </span>
             </span>
@@ -202,9 +203,9 @@ export function Header() {
             </div>
           </div>
 
-          {/* Preview framed in a gable, the shape of the homes we build. */}
+          {/* Preview of the hovered page, revealed from the base up in a plain frame. */}
           <div className="relative hidden items-center justify-center p-[6vh] lg:flex">
-            <div data-menu-gable className="relative aspect-[4/5] w-full max-w-[30rem] overflow-hidden">
+            <div data-menu-frame className="relative aspect-[4/5] w-full max-w-[30rem] overflow-hidden">
               <Image key={preview} src={preview} alt="" fill sizes="30vw" className="animate-[menuimg_1.2s_var(--ease-out-expo)] object-cover" />
             </div>
             <p data-menu-fade className="label absolute bottom-8 left-0 right-0 text-center text-stone">

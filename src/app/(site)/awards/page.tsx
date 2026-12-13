@@ -114,13 +114,13 @@ export default async function AwardsPage() {
       <section className="px-gutter py-24 md:py-36">
         <div className="mb-14 grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <Eyebrow className="mb-5">The night</Eyebrow>
+            <Eyebrow className="mb-5">Awards night</Eyebrow>
             <SplitReveal className="display text-[clamp(2.4rem,5vw,5rem)] text-paper">
-              Suits on. <span className="concrete-text">Boots off.</span>
+              A night for <span className="concrete-text">the whole team</span>
             </SplitReveal>
           </div>
           <Reveal className="md:col-span-4 md:col-start-9">
-            <p className="text-lg text-mist">The whole crew scrubbed up for the 2021 House of the Year awards in the Bay of Plenty & Central Plateau region.</p>
+            <p className="text-lg text-mist">The team at the 2021 Registered Master Builders House of the Year awards for the Bay of Plenty &amp; Central Plateau region, where both homes we entered won Gold.</p>
           </Reveal>
         </div>
         <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4" stagger={0.06}>

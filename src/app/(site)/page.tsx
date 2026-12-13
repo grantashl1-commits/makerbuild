@@ -9,19 +9,16 @@ import { ArrowLink, AwardTag, Eyebrow, ProjectCard } from "@/components/ui/bits"
 import { Fill } from "@/components/ui/Picture";
 import { WatchableVideo } from "@/components/ui/Video";
 import { process } from "@/content/site";
-import { getSocialFeed } from "@/lib/social";
-import { getAwards, getCopy, getPhotoSet, getProjects, getServices, getSettings, getTestimonials, getVideos } from "@/lib/cms";
+import { getAwards, getCopy, getPhotoSet, getProjects, getServices, getTestimonials, getVideos } from "@/lib/cms";
 
 export default async function Home() {
-  const [copy, projects, awards, services, testimonials, videos, settings, feed, awardNight] = await Promise.all([
+  const [copy, projects, awards, services, testimonials, videos, awardNight] = await Promise.all([
     getCopy(),
     getProjects(),
     getAwards(),
     getServices(),
     getTestimonials(),
     getVideos(),
-    getSettings(),
-    getSocialFeed(10),
     getPhotoSet("awardNight"),
   ]);
   const home = copy.home;
@@ -221,7 +218,7 @@ export default async function Home() {
       {/* Process: sticky story with the framing timelapse */}
       <section className="woodgrain relative px-gutter py-28 md:py-36">
         <div className="mb-10 max-w-3xl">
-          <Eyebrow className="mb-5">Tools on / How we build</Eyebrow>
+          <Eyebrow className="mb-5">How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
             First chat <span className="concrete-text">to final handover</span>
           </SplitReveal>
@@ -256,77 +253,19 @@ export default async function Home() {
 
       {/* Team teaser */}
       <section className="relative pt-10">
-        {/* Whole crew, uncropped: the frame matches the photo's proportions. */}
+        {/* Whole team, uncropped: the frame matches the photo's proportions. */}
         <div className="relative aspect-[1608/866] w-full overflow-hidden bg-ash">
           <Fill media={copy.about.teamBanner} sizes="100vw" />
         </div>
-        <div className="px-gutter pb-20 pt-12">
-          <Eyebrow className="mb-5">The crew</Eyebrow>
+        <div className="px-gutter pb-28 pt-12 md:pb-36">
+          <Eyebrow className="mb-5">Our team</Eyebrow>
           <SplitReveal className="display max-w-[16ch] text-[clamp(2.6rem,6.5vw,6.5rem)] text-paper">
-            Family owned. <span className="concrete-text">Crew driven.</span>
+            Family owned. <span className="concrete-text">Detail driven.</span>
           </SplitReveal>
           <Reveal className="pointer-events-auto mt-10">
             <ArrowLink href="/about">Meet the team</ArrowLink>
           </Reveal>
         </div>
-      </section>
-
-      {/* Off the tools / social */}
-      <section className="px-gutter py-28 md:py-36">
-        <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <Eyebrow className="mb-5">Tools off</Eyebrow>
-            <SplitReveal className="display max-w-[16ch] text-[clamp(2.4rem,5vw,5rem)] text-paper">
-              Follow <span className="concrete-text">the crew</span>
-            </SplitReveal>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href={settings.facebook}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center gap-3 border border-line px-5 py-4 text-paper transition-colors duration-500 hover:border-paper"
-            >
-              <Icon name="facebook" size={20} />
-              <span className="label">Facebook</span>
-              <span className="text-sm text-stone">{settings.facebookFollowers}</span>
-            </a>
-            <a
-              href={settings.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center gap-3 border border-line px-5 py-4 text-paper transition-colors duration-500 hover:border-paper"
-            >
-              <Icon name="instagram" size={20} />
-              <span className="label">{settings.instagramHandle}</span>
-            </a>
-          </div>
-        </div>
-        {/* 4 columns: two tall tiles + eight squares = a full 4 x 3 block. */}
-        <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" stagger={0.05}>
-          {feed.items.map((m, i) => {
-            const tall = i === 0 || i === 6;
-            return (
-              <a
-                key={m.id}
-                href={m.href}
-                target="_blank"
-                rel="noreferrer"
-                data-reveal
-                data-cursor="View"
-                className={`group relative aspect-square overflow-hidden bg-ash ${tall ? "md:row-span-2 md:aspect-auto" : ""}`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- remote social CDN images */}
-                <img
-                  src={m.src}
-                  alt={m.alt}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover grayscale-[35%] transition-all duration-1000 group-hover:scale-105 group-hover:grayscale-0"
-                />
-              </a>
-            );
-          })}
-        </Reveal>
       </section>
     </>
   );
