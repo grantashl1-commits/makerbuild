@@ -28,8 +28,8 @@ export const project = defineType({
     }),
     defineField({
       name: "suburb",
-      title: "Suburb (for the map)",
-      description: "Suburb only. Never enter a street address: the map is public.",
+      title: "Suburb",
+      description: "Shown as the home's location label. Suburb only, never a street address.",
       type: "string",
       group: "main",
       options: { list: [...SUBURBS] },
@@ -37,8 +37,8 @@ export const project = defineType({
     defineField({ name: "sizeM2", title: "Size (m²)", type: "number", group: "main" }),
     defineField({
       name: "materials",
-      title: "Material palette",
-      description: "Shown as real texture swatches on the project page.",
+      title: "Main materials",
+      description: "For your reference only; not shown on the site. To show products and finishes, use the Spec sheet tab.",
       type: "array",
       group: "main",
       of: [{ type: "string" }],

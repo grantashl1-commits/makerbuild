@@ -76,11 +76,11 @@ export function HomeHero({
       <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/10 to-ink/85" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink/50 to-transparent" />
 
-      <div data-hero-copy className="relative flex h-full flex-col justify-end px-gutter pb-[11svh]">
+      <div data-hero-copy className="relative flex h-full flex-col justify-end px-gutter pb-[11svh] pt-[calc(var(--header-h)+1.5rem)]">
         <p data-hero-fade data-reveal className="label mb-6 text-mist">
           {eyebrow}
         </p>
-        <h1 data-split className="display max-w-[12ch] text-[clamp(3.4rem,10.5vw,12rem)] text-paper">
+        <h1 data-split className="display max-w-[12ch] text-[clamp(3.4rem,min(10.5vw,14svh),12rem)] text-paper">
           {lead}
           {rest ? <span className="concrete-text"> {rest}</span> : null}
         </h1>

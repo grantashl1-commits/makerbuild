@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { BlueprintFacts } from "@/components/projects/BlueprintFacts";
-import { MaterialPalette } from "@/components/projects/MaterialPalette";
 import { NextProject } from "@/components/projects/NextProject";
 import { SpecSheet } from "@/components/projects/SpecSheet";
 import { HorizontalRail } from "@/components/motion/Scroll";
@@ -88,13 +87,6 @@ export default async function ProjectPage({ params }: Params) {
         <Eyebrow className="mb-12">The details</Eyebrow>
         <BlueprintFacts facts={project.facts} sizeM2={project.sizeM2} />
       </section>
-
-      {project.materials?.length ? (
-        <section className="woodgrain px-gutter py-20 md:py-28">
-          <Eyebrow className="mb-12">Material palette</Eyebrow>
-          <MaterialPalette materials={project.materials} />
-        </section>
-      ) : null}
 
       {/* Sideways gallery */}
       {gallery.length ? (

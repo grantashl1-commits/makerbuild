@@ -33,12 +33,18 @@ export const viewport: Viewport = {
   themeColor: "#1f3045",
 };
 
+// The palette comparison (?palette=faded|deep|original, remembered) is for
+// preview builds only; the live site is always the faded navy palette.
+const paletteChoice = process.env.VERCEL_ENV === "production"
+  ? ""
+  : `try{var q=new URLSearchParams(location.search).get('palette');if(q==='original'||q==='deep'||q==='faded')localStorage.setItem('mb-palette',q);var v=localStorage.getItem('mb-palette');if(v==='original'||v==='deep')d.setAttribute('data-palette',v)}catch(e){}`;
+
 // Runs before first paint: flags JS (so reveal states apply without a flash),
-// applies the chosen palette (preview: ?palette=faded|deep|original, remembered),
+// applies the preview palette choice,
 // and skips the intro panel for return visits in the same session.
 // Safety net: if the app hasn't started within 8s (blocked or failed scripts),
 // drop back to the plain, fully visible page instead of leaving the intro up.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('palette');if(q==='original'||q==='deep'||q==='faded')localStorage.setItem('mb-palette',q);var v=localStorage.getItem('mb-palette');if(v==='original'||v==='deep')d.setAttribute('data-palette',v)}catch(e){}try{if(sessionStorage.getItem('mb-intro')==='1')d.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__mbReady){d.classList.remove('js');d.classList.add('no-app');document.querySelectorAll('[data-preloader]').forEach(function(e){e.remove()})}},8000)})();`;
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');${paletteChoice}try{if(sessionStorage.getItem('mb-intro')==='1')d.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__mbReady){d.classList.remove('js');d.classList.add('no-app');document.querySelectorAll('[data-preloader]').forEach(function(e){e.remove()})}},8000)})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -52,7 +52,7 @@ Go to `/studio` and sign in.
 | Phone, email, socials, homepage videos  | Site settings                 |
 | Homepage headline, banner, about story  | Page text                     |
 | Add a new home / update photos          | Projects → + / pick a project |
-| Project filters, map pin, m², materials, client quote | Projects → (pick one) → Main |
+| Project filters, location, m², client quote | Projects → (pick one) → Main |
 | Award results                           | Awards (then link on project) |
 | Testimonials                            | Testimonials                  |
 | Team members, roles, bios + headshots   | Team (drag order with "Sort order") |
@@ -74,6 +74,5 @@ Each project has optional fields that power the projects page:
 - **Filter category**: New build, or Renovation / alteration / addition.
 - **Suburb**: shown as the home's location label. Suburb only, never a street address.
 - **Size (m²)**: counts up on the full-screen scroll and shows on the drawing.
-- **Material palette**: shown as real texture swatches (Cedar, Linea Oblique, Brick, Concrete, Timber).
 - **Client quote**: shown as a feature quote on that home's page.
 - **Spec sheet** (its own tab): counts, areas and every selection, show-home style. Hidden until **Show the spec sheet** is on; see [SPEC-SHEET.md](SPEC-SHEET.md) for what to collect.

@@ -34,8 +34,8 @@ export default async function ServicesPage() {
 
       {services.map((s, i) => (
         <section key={s.slug} id={s.slug} className="scroll-mt-24 border-t border-line px-gutter py-24 md:py-36">
-          <div className={`grid gap-12 md:grid-cols-12 md:items-center ${i % 2 ? "md:[direction:rtl]" : ""}`}>
-            <Parallax className="aspect-[4/5] bg-ash md:col-span-6 md:[direction:ltr]" amount={8}>
+          <div className={`grid gap-12 md:grid-cols-12 md:items-stretch ${i % 2 ? "md:[direction:rtl]" : ""}`}>
+            <Parallax className="aspect-[4/5] bg-ash md:col-span-6 md:aspect-auto md:min-h-[28rem] md:[direction:ltr]" amount={8}>
               <Fill media={s.image} sizes="(min-width: 768px) 50vw, 100vw" />
             </Parallax>
             <div className="md:col-span-5 md:col-start-8 md:[direction:ltr]">

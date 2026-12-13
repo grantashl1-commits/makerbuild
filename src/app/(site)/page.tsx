@@ -103,7 +103,7 @@ export default async function Home() {
             awards={awards}
             index={i}
             className="w-[78vw] shrink-0 snap-start sm:w-[52vw] lg:w-[min(34vw,42svh)]"
-            aspect={i % 2 ? "aspect-[4/5] lg:aspect-[5/6]" : "aspect-[4/5] lg:aspect-[4/5]"}
+            aspect="aspect-[4/5]"
           />
         ))}
         <Link
@@ -162,7 +162,7 @@ export default async function Home() {
             </Reveal>
 
             <Reveal className="mt-14 grid gap-4 sm:grid-cols-5">
-              <div data-reveal className="relative aspect-square overflow-hidden bg-ash sm:col-span-3">
+              <div data-reveal className="relative aspect-square overflow-hidden bg-ash sm:col-span-3 sm:aspect-auto sm:h-full">
                 <WatchableVideo src={videos.awardHome.src} poster={videos.awardHome.poster} label={videos.awardHome.caption} />
                 <p className="label pointer-events-none absolute bottom-4 left-4 bg-ink/70 px-3 py-2 text-[0.66rem] text-bone backdrop-blur-sm">
                   {videos.awardHome.caption}
@@ -215,7 +215,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Process: sticky story with the framing timelapse */}
+      {/* Process: each step with its photo or film */}
       <section className="woodgrain relative px-gutter py-28 md:py-36">
         <div className="mb-10 max-w-3xl">
           <Eyebrow className="mb-5">How we build</Eyebrow>

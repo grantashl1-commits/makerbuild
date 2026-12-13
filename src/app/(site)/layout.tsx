@@ -7,6 +7,9 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Preloader } from "@/components/motion/Preloader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
+// The palette comparison control is for preview builds; the live site is faded navy.
+const showPaletteSwitch = process.env.VERCEL_ENV !== "production";
+
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <SmoothScroll>
@@ -18,7 +21,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <Footer />
       <StartBadge />
-      <PaletteSwitch />
+      {showPaletteSwitch ? <PaletteSwitch /> : null}
       <Cursor />
       <div className="grain" aria-hidden />
     </SmoothScroll>

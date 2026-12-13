@@ -71,11 +71,12 @@ const paths = {
       <path d="M16 7.5h-2.5v13.5M10 12h6.5" />
     </>
   ),
+  // Social marks keep their real shapes so they are recognised at a glance.
   instagram: (
     <>
-      <path d="M3 3h18v18H3z" />
-      <path d="M12 8l4 7H8z" />
-      <path d="M17 6.5h.01" strokeWidth="2.2" />
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.2 6.8h.01" strokeWidth="2.4" strokeLinecap="round" />
     </>
   ),
   sound: <path d="M3.5 9.5h4l5-4.5v14l-5-4.5h-4zM16 9l2.5 3-2.5 3M19.5 6.5L22 12l-2.5 5.5" />,

@@ -21,4 +21,3 @@ in a scratch folder and unpack each into a folder named like `fontsource-jost-5.
 (the script reads `files/*-latin-*-normal.woff2` and the `latin-ext` files for the macron in Taupō).
 The fonts are not loaded by the site; the logo is outlined to paths.
 
-`materials.py <out-dir> <concrete.jpg> <walnut.jpg>` renders the 1200px material palette swatches used on project pages (cedar, Linea Oblique, brick, concrete, timber) into `public/media/materials/`.
