@@ -6,10 +6,10 @@ const TEXTURE: Record<Material, { src: string; note: string }> = {
   "Linea Oblique": { src: "/media/materials/linea-oblique.jpg", note: "Vertical weatherboard" },
   Brick: { src: "/media/materials/brick.jpg", note: "Clay brick veneer" },
   Concrete: { src: "/media/materials/concrete.jpg", note: "Board-formed concrete" },
-  Timber: { src: "/media/brand/woodgrain.jpg", note: "Natural timber" },
+  Timber: { src: "/media/materials/timber.jpg", note: "Natural timber" },
 };
 
-/** Real texture swatches for the materials a home is built from. */
+/** Texture swatches for the materials a home is built from (1200px renders, see scripts/brand/materials.py). */
 export function MaterialPalette({ materials }: { materials: Material[] }) {
   return (
     <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" stagger={0.08}>

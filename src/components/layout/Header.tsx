@@ -147,7 +147,7 @@ export function Header() {
 
       <div id="site-menu" ref={menuRef} className="invisible fixed inset-0 z-40 opacity-0" aria-hidden={!open}>
         <div data-menu-panel className="woodgrain absolute inset-y-0 left-0 w-full lg:w-[62%]" />
-        <div data-menu-panel className="absolute inset-y-0 right-0 hidden w-[38%] bg-char lg:block" />
+        <div data-menu-panel className="walnut absolute inset-y-0 right-0 hidden w-[38%] lg:block" />
 
         <div className="relative grid h-full lg:grid-cols-[62%_38%]">
           <div className="on-bone flex flex-col justify-between px-gutter pb-8 pt-[calc(var(--header-h)+5vh)]">

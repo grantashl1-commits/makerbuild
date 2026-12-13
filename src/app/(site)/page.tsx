@@ -116,7 +116,7 @@ export default async function Home() {
       </HorizontalRail>
 
       {/* Awards */}
-      <section className="concrete relative overflow-hidden px-gutter py-28 md:py-40">
+      <section className="walnut relative overflow-hidden px-gutter py-28 md:py-40">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow className="mb-8">Awards</Eyebrow>

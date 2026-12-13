@@ -17,6 +17,8 @@ const swatches = [
   { name: "Bone", hex: "#ECE5D8", use: "Type on navy; the plaster surface", dark: false },
   { name: "Paper", hex: "#F5F0E7", use: "Flat light sections, buttons", dark: false },
   { name: "Stone", hex: "#AEB5BE", use: "Secondary text on navy", dark: false },
+  { name: "Aged brass", hex: "#D4B27A", use: "Accent: labels, awards, progress lines. #6F5228 on bone.", dark: false },
+  { name: "Walnut", hex: "#5A3E2B", use: "Timber feature panels", dark: true },
 ];
 
 const typefaces = [
@@ -149,29 +151,41 @@ export default function BrandBoard() {
 
       {/* Materials */}
       <section className="border-t border-line px-gutter py-24 md:py-32">
-        <p className="label mb-12 text-glow">Materials</p>
-        <div className="grid gap-8 md:grid-cols-3">
+        <p className="label mb-4 text-glow">Materials</p>
+        <h2 className="display mb-6 text-[clamp(2.2rem,5vw,4.5rem)] text-paper">From their own home</h2>
+        <p className="mb-12 max-w-xl text-mist">
+          The textures come from the house Aaron and Kyly built for themselves: the navy tiled bathroom, the walnut-lined snug, brass tapware and
+          lighting, and soft plaster walls.
+        </p>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <figure>
-            <div className="woodgrain aspect-[4/3]" />
+            <div className="woodgrain aspect-[4/5]" />
             <figcaption className="mt-4">
               <p className="label text-paper">Raw bone plaster</p>
-              <p className="mt-2 text-sm leading-relaxed text-stone">Where the charred timber was. A sand-float finish lit by low light, with navy type.</p>
+              <p className="mt-2 text-sm leading-relaxed text-stone">The light surface, where the charred timber was. A sand-float finish with navy type.</p>
             </figcaption>
           </figure>
           <figure>
-            <div className="concrete aspect-[4/3]" />
+            <div className="concrete aspect-[4/5]" />
             <figcaption className="mt-4">
-              <p className="label text-paper">Standing seam</p>
-              <p className="mt-2 text-sm leading-relaxed text-stone">Feature panels, from the vertical cladding and seam roofs on their homes.</p>
+              <p className="label text-paper">Navy finger tile</p>
+              <p className="mt-2 text-sm leading-relaxed text-stone">Feature panels. Glazed tile in vertical stack bond, after their bathroom.</p>
             </figcaption>
           </figure>
           <figure>
-            <div className="woodgrain flex aspect-[4/3] items-center justify-center">
-              <p className="display concrete-text text-[clamp(3rem,7vw,6rem)]">Built</p>
+            <div className="walnut aspect-[4/5]" />
+            <figcaption className="mt-4">
+              <p className="label text-paper">Walnut panelling</p>
+              <p className="mt-2 text-sm leading-relaxed text-stone">The timber feature, after the walnut snug. Used sparingly: awards, the menu.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <div className="flex aspect-[4/5] items-end bg-[linear-gradient(135deg,#8a6a3c_0%,#d4b27a_38%,#f0dcb0_50%,#b8935a_64%,#7a5a2c_100%)] p-5">
+              <p className="display text-[clamp(2.5rem,5vw,4rem)] leading-none text-[#3b2a14]">Brass</p>
             </div>
             <figcaption className="mt-4">
-              <p className="label text-paper">Navy plaster type</p>
-              <p className="mt-2 text-sm leading-relaxed text-stone">Accent words carry the same plaster, in navy on bone and in bone on navy.</p>
+              <p className="label text-paper">Aged brass</p>
+              <p className="mt-2 text-sm leading-relaxed text-stone">The accent colour: labels, award tags, progress lines. Never large areas.</p>
             </figcaption>
           </figure>
         </div>

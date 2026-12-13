@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
-/* Palette (preview branch): faded navy + bone.
+/* Palette (preview branch): faded navy + bone, with the materials of
+   Maker Build's own home.
    - Surfaces: a faded, softened navy (like a well-worn navy, not corporate).
    - Type and the mark on bone: the client's navy, #011B34.
    - Where the charred timber was: raw bone plaster with navy type.
+   - Feature panels: glazed navy finger tile (their bathroom).
+   - Timber feature: walnut groove panelling (their snug).
+   - Accent: aged brass (their tapware and lighting).
    Compare with the client's deep navy (?palette=deep) or the original
    charred-timber palette (?palette=original). Token names are unchanged so
    no component needed to change. */
@@ -18,7 +22,7 @@
   --color-paper: #f5f0e7;
   --color-cedar: #8095ae;
   --color-cedar-deep: #4e6784;
-  --color-glow: #e2d6c0;
+  --color-glow: #d4b27a; /* aged brass */
   --color-navy: #011b34;
 
   /* Barlow Condensed echoes the logo's condensed wordmark; Barlow (same
@@ -36,14 +40,17 @@
   color-scheme: dark;
 
   /* Materials. Bone: raw sand-float plaster lit by low light. Navy panels:
-     standing seam, like the vertical cladding on their homes. */
+     glazed finger tile in vertical stack bond. Timber: walnut panelling. */
   --tex-surface: radial-gradient(120% 90% at 12% 0%, rgb(255 252 245 / 0.55), rgb(255 252 245 / 0) 60%),
     radial-gradient(90% 80% at 100% 100%, rgb(120 105 85 / 0.12), rgb(120 105 85 / 0) 70%),
     url("/media/brand/navy/plaster-bone.jpg");
   --tex-surface-size: 100% 100%, 100% 100%, 1024px auto;
   --tex-surface-bg: #e9e1d3;
-  --tex-panel: linear-gradient(90deg, rgb(36 50 72 / 0.05), rgb(36 50 72 / 0.4)), url("/media/brand/navy/seam-faded.jpg");
-  --tex-panel-size: auto, cover;
+  --tex-panel: linear-gradient(90deg, rgb(36 50 72 / 0), rgb(36 50 72 / 0.35)), url("/media/brand/navy/tile-faded.jpg");
+  --tex-panel-size: auto, 768px auto;
+  --tex-timber: linear-gradient(90deg, rgb(26 17 11 / 0.32), rgb(26 17 11 / 0.55)), url("/media/brand/navy/walnut.jpg");
+  --tex-timber-size: auto, 768px auto;
+  --tex-timber-bg: #46301f;
   --tex-fill: url("/media/brand/navy/plaster-bone.jpg");
   --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.1));
   --tex-fill-size: 700px auto;
@@ -63,7 +70,7 @@
   --color-line: #1d3b5c;
   --color-stone: #969da6;
   --color-cedar: #7489a3;
-  --tex-panel: linear-gradient(90deg, rgb(1 27 52 / 0.1), rgb(1 27 52 / 0.45)), url("/media/brand/navy/seam-navy.jpg");
+  --tex-panel: linear-gradient(90deg, rgb(1 27 52 / 0), rgb(1 27 52 / 0.4)), url("/media/brand/navy/tile-navy.jpg");
   --photo-grade: url("#grade-deep");
 }
 
@@ -85,6 +92,9 @@
   --tex-surface-bg: #161614;
   --tex-panel: linear-gradient(rgb(14 14 13 / 0.86), rgb(14 14 13 / 0.92)), url("/media/brand/concrete.jpg");
   --tex-panel-size: cover;
+  --tex-timber: linear-gradient(rgb(14 14 13 / 0.3), rgb(14 14 13 / 0.45)), url("/media/brand/woodgrain.jpg");
+  --tex-timber-size: auto, 1084px auto;
+  --tex-timber-bg: #161614;
   --tex-fill: url("/media/brand/concrete.jpg");
   --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22));
   --tex-fill-size: 1200px auto;
@@ -105,7 +115,7 @@
   --color-mist: #2e4155;
   --color-bone: #011b34;
   --color-paper: #011b34;
-  --color-glow: #33547a;
+  --color-glow: #6f5228; /* brass, deepened for bone */
   --color-cedar: #4e6784;
   --color-cedar-deep: #2e4155;
   --tex-fill: url("/media/brand/navy/plaster-navy.jpg");
@@ -124,7 +134,7 @@
     --color-mist: #2e4155;
     --color-bone: #011b34;
     --color-paper: #011b34;
-    --color-glow: #33547a;
+    --color-glow: #6f5228;
     --color-cedar: #4e6784;
     --color-cedar-deep: #2e4155;
     --tex-fill: url("/media/brand/navy/plaster-navy.jpg");
@@ -133,6 +143,13 @@
     --grid-line: rgb(1 27 52 / 0.07);
     color-scheme: light;
   }
+}
+/* Walnut panels: rules and secondary text warm up to sit with the timber. */
+:root:not([data-palette="original"]) .walnut {
+  --color-line: #7a5c43;
+  --color-stone: #d2c4b2;
+  --color-ash: #3a281b;
+  --color-char: #3a281b;
 }
 /* Flat light sections: navy type, darker accent. */
 :root:not([data-palette="original"]) section.bg-paper {
@@ -261,12 +278,20 @@ body {
   );
 }
 
-/* Feature panels. Navy palettes: standing seam. Original: board-formed concrete. */
+/* Feature panels. Navy palettes: glazed navy finger tile. Original: board-formed concrete. */
 @utility concrete {
   background-color: var(--color-char);
   background-image: var(--tex-panel);
   background-size: var(--tex-panel-size);
-  background-position: center;
+  background-position: top left;
+}
+
+/* Timber feature. Navy palettes: walnut groove panelling. Original: charred timber. */
+@utility walnut {
+  background-color: var(--tex-timber-bg);
+  background-image: var(--tex-timber);
+  background-size: var(--tex-timber-size);
+  background-position: top left;
 }
 
 /* Brand surface. Navy palettes: raw bone plaster. Original: charred timber,

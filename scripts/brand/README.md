@@ -12,10 +12,13 @@ pip install numpy pillow fonttools brotli shapely
 | Script | Makes |
 | --- | --- |
 | `plaster.py <out-dir>` | `plaster-bone.jpg` (raw bone plaster surface) and `plaster-navy.jpg` (navy plaster for accent words). Seamless tiles, lit by low raking light. |
-| `seam.py <out-dir>` | `seam-faded.jpg` and `seam-navy.jpg`, the standing-seam panels. |
+| `tile.py <out-dir>` | `tile-faded.jpg` and `tile-navy.jpg`, glazed navy finger tile in vertical stack bond (after the bathroom in Maker Build's own home). |
+| `walnut.py <out-dir>` | `walnut.jpg`, walnut vertical-groove panelling (after the snug in their home). |
 | `logogen.py <repo-root> <fonts-dir>` | The line mark, the wordmark in Jost, Tenor Sans and Barlow (with the collar-tie A), the lockups as SVG files, and `src/components/brand-line.ts`. |
 
 For `logogen.py`, get the fonts with `npm pack @fontsource/jost @fontsource/tenor-sans @fontsource/barlow`
 in a scratch folder and unpack each into a folder named like `fontsource-jost-5.3.0`
 (the script reads `files/*-latin-*-normal.woff2` and the `latin-ext` files for the macron in Taupō).
 The fonts are not loaded by the site; the logo is outlined to paths.
+
+`materials.py <out-dir> <concrete.jpg> <walnut.jpg>` renders the 1200px material palette swatches used on project pages (cedar, Linea Oblique, brick, concrete, timber) into `public/media/materials/`.
