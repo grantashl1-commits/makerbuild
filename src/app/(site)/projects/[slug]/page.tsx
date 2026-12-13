@@ -6,11 +6,13 @@ import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { BlueprintFacts } from "@/components/projects/BlueprintFacts";
 import { MaterialPalette } from "@/components/projects/MaterialPalette";
 import { NextProject } from "@/components/projects/NextProject";
+import { SpecSheet } from "@/components/projects/SpecSheet";
 import { HorizontalRail } from "@/components/motion/Scroll";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ArrowLink, AwardTag, Eyebrow } from "@/components/ui/bits";
 import { Fill } from "@/components/ui/Picture";
 import { Video } from "@/components/ui/Video";
+import { draftSpec } from "@/content/spec";
 import { getAwards, getProject, getProjects } from "@/lib/cms";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -39,6 +41,9 @@ export default async function ProjectPage({ params }: Params) {
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length];
   const gallery = Array.from(new Map(project.gallery.flatMap((r) => r.images).map((m) => [m.src, m])).values());
+  // The spec sheet shows once Maker Build has entered one. Preview builds show
+  // the layout with its gaps, so it can be reviewed before the details arrive.
+  const spec = project.spec ?? (process.env.VERCEL_ENV === "production" ? undefined : draftSpec(project));
 
   return (
     <>
@@ -120,6 +125,8 @@ export default async function ProjectPage({ params }: Params) {
           ))}
         </HorizontalRail>
       ) : null}
+
+      {spec ? <SpecSheet name={project.name} spec={spec} draft={!project.spec} /> : null}
 
       {project.quote ? (
         <section className="bg-paper px-gutter py-24 text-ink md:py-36">

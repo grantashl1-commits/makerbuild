@@ -82,6 +82,14 @@ const paths = {
   muted: <path d="M3.5 9.5h4l5-4.5v14l-5-4.5h-4zM16 9.5l5 5M21 9.5l-5 5" />,
   expand: <path d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15" />,
   check: <path d="M4 12.5l5 5L20.5 6" />,
+  // Spec sheet counts. Bed: headboard, mattress and pillow in side view.
+  bed: <path d="M2.5 5.5v14M2.5 15.5h19v4M9 11.5h12.5v4M4.8 15.5v-3h2.8v3" />,
+  // Bath: a tub on square feet, with the tap rising from its rim.
+  bath: <path d="M2.5 11.5h19M4 11.5v5l2 2.5h12l2-2.5v-5M6.5 11.5v-7h4v2.2M7 19.8l-1 1.7M17 19.8l1 1.7" />,
+  // Living: a low sofa with square arms.
+  living: <path d="M5 12V7.5h14V12M2.5 10.5h3.5v4h12v-4h3.5v7.5h-19zM4.5 18v2.5M19.5 18v2.5" />,
+  // Garaging: a gable with a sectional door.
+  garage: <path d="M2.5 20.5v-11L12 3.5l9.5 6v11M6.5 20.5v-8.5h11v8.5M6.5 14.8h11M6.5 17.6h11" />,
 } as const;
 
 export type IconName = keyof typeof paths;

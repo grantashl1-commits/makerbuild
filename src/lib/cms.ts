@@ -40,6 +40,10 @@ const projectFields = `
   ${image("hero")}, ${image("cover")}, ${video("heroVideo")}, ${video("video")},
   gallery[]{ layout, ${image("images[]")} },
   "awardIds": awards[]->_id,
+  "spec": select(showSpec == true => spec{
+    bedrooms, bathrooms, living, garaging, areas[]{label, m2}, ${image("floorPlan")},
+    groups[]{title, items[]{item, product, supplier}}
+  }),
   todo
 `;
 

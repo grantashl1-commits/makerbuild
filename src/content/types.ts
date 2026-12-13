@@ -38,6 +38,23 @@ export type Suburb = (typeof SUBURBS)[number];
 export const MATERIALS = ["Cedar", "Linea Oblique", "Brick", "Concrete", "Timber"] as const;
 export type Material = (typeof MATERIALS)[number];
 
+/** One line on a spec sheet, e.g. "Benchtops" / "20 mm stone in a honed finish" / "Supplied by ...". */
+export type SpecItem = { item: string; product?: string; supplier?: string };
+export type SpecGroup = { title: string; items: SpecItem[] };
+/**
+ * Show-home style spec sheet: the selections behind a finished home.
+ * Only published once the homeowners are happy for them to be shown.
+ */
+export type ProjectSpec = {
+  bedrooms?: number;
+  bathrooms?: number;
+  living?: number;
+  garaging?: number;
+  areas?: { label: string; m2?: number }[];
+  floorPlan?: Media;
+  groups?: SpecGroup[];
+};
+
 export type Project = {
   slug: string;
   /** Drives the projects filters. */
@@ -63,6 +80,7 @@ export type Project = {
   video?: VideoMedia;
   awardIds: string[];
   featured?: boolean;
+  spec?: ProjectSpec;
   /** Internal note shown nowhere on the site: what still needs client confirmation. */
   todo?: string;
 };
