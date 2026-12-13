@@ -40,17 +40,19 @@
   color-scheme: dark;
 
   /* Materials. Bone: raw sand-float plaster lit by low light. Navy panels:
-     glazed finger tile in vertical stack bond. Timber: walnut panelling. */
+     glazed finger tile in vertical stack bond. Timber: walnut panelling.
+     Tile and walnut sit under a solid veil of their own colour, so a panel
+     reads as a flat colour and the material only shows on a closer look. */
   --tex-surface: radial-gradient(120% 90% at 12% 0%, rgb(255 252 245 / 0.55), rgb(255 252 245 / 0) 60%),
     radial-gradient(90% 80% at 100% 100%, rgb(120 105 85 / 0.12), rgb(120 105 85 / 0) 70%),
     url("/media/brand/navy/plaster-bone.jpg");
   --tex-surface-size: 100% 100%, 100% 100%, 1024px auto;
   --tex-surface-bg: #e9e1d3;
-  --tex-panel: linear-gradient(90deg, rgb(36 50 72 / 0), rgb(36 50 72 / 0.35)), url("/media/brand/navy/tile-faded.jpg");
+  --tex-panel: linear-gradient(rgb(41 56 79 / 0.8), rgb(41 56 79 / 0.8)), url("/media/brand/navy/tile-faded.jpg");
   --tex-panel-size: auto, 768px auto;
-  --tex-timber: linear-gradient(90deg, rgb(26 17 11 / 0.32), rgb(26 17 11 / 0.55)), url("/media/brand/navy/walnut.jpg");
-  --tex-timber-size: auto, 768px auto;
-  --tex-timber-bg: #46301f;
+  --tex-timber: linear-gradient(rgb(44 30 21 / 0.84), rgb(44 30 21 / 0.84)), url("/media/brand/navy/walnut.jpg");
+  --tex-timber-size: auto, 1024px auto;
+  --tex-timber-bg: #35251b;
   --tex-fill: url("/media/brand/navy/plaster-bone.jpg");
   --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.1));
   --tex-fill-size: 700px auto;
@@ -70,7 +72,7 @@
   --color-line: #1d3b5c;
   --color-stone: #969da6;
   --color-cedar: #7489a3;
-  --tex-panel: linear-gradient(90deg, rgb(1 27 52 / 0), rgb(1 27 52 / 0.4)), url("/media/brand/navy/tile-navy.jpg");
+  --tex-panel: linear-gradient(rgb(3 32 61 / 0.8), rgb(3 32 61 / 0.8)), url("/media/brand/navy/tile-navy.jpg");
   --photo-grade: url("#grade-deep");
 }
 

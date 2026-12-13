@@ -169,14 +169,14 @@ export default function BrandBoard() {
             <div className="concrete aspect-[4/5]" />
             <figcaption className="mt-4">
               <p className="label text-paper">Navy finger tile</p>
-              <p className="mt-2 text-sm leading-relaxed text-stone">Feature panels. Glazed tile in vertical stack bond, after their bathroom.</p>
+              <p className="mt-2 text-sm leading-relaxed text-stone">Feature panels, after their bathroom. Kept under a solid navy veil, so it reads as colour first and tile only up close.</p>
             </figcaption>
           </figure>
           <figure>
             <div className="walnut aspect-[4/5]" />
             <figcaption className="mt-4">
               <p className="label text-paper">Walnut panelling</p>
-              <p className="mt-2 text-sm leading-relaxed text-stone">The timber feature, after the walnut snug. Used sparingly: awards, the menu.</p>
+              <p className="mt-2 text-sm leading-relaxed text-stone">After the walnut snug. A deep walnut tone with the grain barely showing. Used sparingly: awards, the menu.</p>
             </figcaption>
           </figure>
           <figure>
