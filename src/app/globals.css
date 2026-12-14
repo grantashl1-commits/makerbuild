@@ -7,7 +7,9 @@
    - Where the charred timber was: raw bone plaster with navy type.
    - Feature panels: glazed navy finger tile (their bathroom).
    - Timber feature: walnut groove panelling (their snug).
-   - Accent: aged brass (their tapware and lighting).
+   - Accent: bronze (their brass tapware, aged). Accent words take a soft
+     satin sheen; small text stays one solid bronze so it reads cleanly.
+   - Awards panel: navy with the mark repeated faintly, like a monogram print.
    Compare with the client's deep navy (?palette=deep) or the original
    charred-timber palette (?palette=original). Token names are unchanged so
    no component needed to change. */
@@ -22,7 +24,7 @@
   --color-paper: #f5f0e7;
   --color-cedar: #8095ae;
   --color-cedar-deep: #4e6784;
-  --color-glow: #d4b27a; /* aged brass */
+  --color-glow: #cfa676; /* bronze */
   --color-navy: #011b34;
 
   /* Barlow Condensed echoes the logo's condensed wordmark; Barlow (same
@@ -60,6 +62,19 @@
   --tex-mark: url("/media/brand/navy/mark-line-bold.svg");
   --tex-wordmark: url("/media/brand/navy/wordmark-jost.svg");
   --grid-line: rgb(255 255 255 / 0.05);
+
+  /* Bronze. A satin sheen, not a mirror: the highlight is a pale champagne,
+     the ends a soft bronze, so it never turns gold or orange. Accent words
+     only. The deep version is for bone, where it needs to read darker. */
+  --bronze-satin: linear-gradient(100deg, #a87e55 0%, #c99d6f 30%, #e7d2b0 48%, #d9b88d 57%, #bb8e60 78%, #a67a50 100%);
+  --bronze-satin-deep: linear-gradient(100deg, #5b3a1f 0%, #75502e 30%, #9a7046 48%, #84603b 58%, #6c4a2b 80%, #5b3a1f 100%);
+  --text-fill: var(--bronze-satin);
+  --text-fill-size: 100% 100%;
+  /* Monogram panel: navy, a faint warm light from the top left, and the
+     mark repeated at about 5% in bronze. */
+  --monogram-bg: #1f2b3f;
+  --monogram: radial-gradient(90% 70% at 15% 0%, rgb(207 166 118 / 0.07), rgb(207 166 118 / 0) 70%), url("/media/brand/navy/mark-pattern.svg");
+  --monogram-size: 100% 100%, 88px 60px;
   /* Soft photo grade: blacks lift to navy, whites warm to bone (see layout). */
   --photo-grade: url("#grade-faded");
 }
@@ -73,6 +88,7 @@
   --color-stone: #969da6;
   --color-cedar: #7489a3;
   --tex-panel: linear-gradient(rgb(3 32 61 / 0.8), rgb(3 32 61 / 0.8)), url("/media/brand/navy/tile-navy.jpg");
+  --monogram-bg: #021a33;
   --photo-grade: url("#grade-deep");
 }
 
@@ -103,6 +119,11 @@
   --tex-fill-dark: linear-gradient(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.38)), url("/media/brand/concrete.jpg");
   --tex-mark: url("/media/brand/mark.svg");
   --tex-wordmark: url("/media/brand/wordmark.svg");
+  --text-fill: var(--tex-fill-tint), var(--tex-fill);
+  --text-fill-size: auto, var(--tex-fill-size);
+  --monogram-bg: var(--tex-timber-bg);
+  --monogram: var(--tex-timber);
+  --monogram-size: var(--tex-timber-size);
   --photo-grade: none;
 }
 
@@ -117,13 +138,14 @@
   --color-mist: #2e4155;
   --color-bone: #011b34;
   --color-paper: #011b34;
-  --color-glow: #6f5228; /* brass, deepened for bone */
+  --color-glow: #6c4a2b; /* bronze, deepened for bone */
   --color-cedar: #4e6784;
   --color-cedar-deep: #2e4155;
   --tex-fill: url("/media/brand/navy/plaster-navy.jpg");
   --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0));
   --tex-fill-size: 900px auto;
   --grid-line: rgb(1 27 52 / 0.07);
+  --text-fill: var(--bronze-satin-deep);
   color-scheme: light;
 }
 @media (max-width: 1023.98px) {
@@ -136,13 +158,14 @@
     --color-mist: #2e4155;
     --color-bone: #011b34;
     --color-paper: #011b34;
-    --color-glow: #6f5228;
+    --color-glow: #6c4a2b;
     --color-cedar: #4e6784;
     --color-cedar-deep: #2e4155;
     --tex-fill: url("/media/brand/navy/plaster-navy.jpg");
     --tex-fill-tint: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0));
     --tex-fill-size: 900px auto;
     --grid-line: rgb(1 27 52 / 0.07);
+    --text-fill: var(--bronze-satin-deep);
     color-scheme: light;
   }
 }
@@ -219,14 +242,16 @@ body {
   line-height: 0.88;
 }
 
-/* Words filled with board-formed concrete. */
+/* Accent words. Navy palettes: bronze satin. Original: board-formed concrete. */
 @utility concrete-text {
-  background-image: var(--tex-fill-tint), var(--tex-fill);
-  background-size: auto, var(--tex-fill-size);
+  background-image: var(--text-fill);
+  background-size: var(--text-fill-size);
   background-position: center;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Wins over any text colour class on the same element. */
+  -webkit-text-fill-color: transparent;
 }
 
 @utility concrete-text-dark {
@@ -293,6 +318,25 @@ body {
   background-color: var(--tex-timber-bg);
   background-image: var(--tex-timber);
   background-size: var(--tex-timber-size);
+  background-position: top left;
+}
+
+/* High-contrast modes drop backgrounds, so sheen text falls back to plain text. */
+@media (forced-colors: active) {
+  .concrete-text,
+  .concrete-text-dark,
+  .hover-concrete {
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
+/* Monogram panel. Navy palettes: navy with the mark repeated faintly in
+   bronze. Original: charred timber. */
+@utility monogram {
+  background-color: var(--monogram-bg);
+  background-image: var(--monogram);
+  background-size: var(--monogram-size);
   background-position: top left;
 }
 
@@ -410,8 +454,8 @@ select.field option {
 /* Menu links fill with concrete on hover. */
 .group:hover .hover-concrete,
 .group:focus-visible .hover-concrete {
-  background-image: var(--tex-fill-tint), var(--tex-fill);
-  background-size: auto, var(--tex-fill-size);
+  background-image: var(--text-fill);
+  background-size: var(--text-fill-size);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

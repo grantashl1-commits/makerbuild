@@ -116,12 +116,12 @@ export default async function Home() {
       </HorizontalRail>
 
       {/* Awards */}
-      <section className="walnut relative overflow-hidden px-gutter py-28 md:py-40">
+      <section className="monogram relative overflow-hidden px-gutter py-28 md:py-40">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow className="mb-8">Awards</Eyebrow>
             <Reveal>
-              <p className="display text-[clamp(7rem,20vw,17rem)] leading-[0.8] text-paper" data-reveal>
+              <p className="display concrete-text w-fit text-[clamp(7rem,20vw,17rem)] leading-[0.8] text-paper" data-reveal>
                 {awards.length}
               </p>
               <p className="label mt-4 text-mist" data-reveal>
