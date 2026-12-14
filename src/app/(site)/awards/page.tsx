@@ -12,7 +12,7 @@ import { getAwards, getPhotoSet, getProjects, getVideos } from "@/lib/cms";
 export const metadata: Metadata = {
   title: "Awards",
   description:
-    "Maker Build homes have won Gold at the Registered Master Builders House of the Year, with category wins and a place in the national Top 100.",
+    "Two Maker Build homes won Gold at the 2021 Registered Master Builders House of the Year, each with a category win and a place in the national Top 100.",
 };
 
 export default async function AwardsPage() {
@@ -34,10 +34,10 @@ export default async function AwardsPage() {
         eyebrow="Awards + recognition"
         title={
           <>
-            Two entries. <span className="concrete-text">Two Gold awards.</span>
+            Recognition, <span className="concrete-text">earned on site.</span>
           </>
         }
-        intro="Every Maker Build home is built as if it's going in front of the judges. In 2021 two of them did, and both came home with Gold."
+        intro="We build every home as though it will be judged. In 2021, two were: both won Gold at the Registered Master Builders House of the Year, both won their category, and both were named in the national Top 100."
         media={night[0]}
       />
 
@@ -120,7 +120,7 @@ export default async function AwardsPage() {
             </SplitReveal>
           </div>
           <Reveal className="md:col-span-4 md:col-start-9">
-            <p className="text-lg text-mist">The team at the 2021 Registered Master Builders House of the Year awards for the Bay of Plenty &amp; Central Plateau region, where both homes we entered won Gold.</p>
+            <p className="text-lg text-mist">The team at the 2021 Registered Master Builders House of the Year awards for the Bay of Plenty &amp; Central Plateau region. Each award belongs to everyone who worked on those two builds, so we celebrated them together.</p>
           </Reveal>
         </div>
         <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4" stagger={0.06}>

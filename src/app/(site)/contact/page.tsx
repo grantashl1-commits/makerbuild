@@ -7,7 +7,7 @@ import { getSettings } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Maker Build about your new home, renovation or addition in Kinloch and the wider Taupō area.",
+  description: "Talk to Maker Build about a new home, renovation or addition in Kinloch and the wider Taupō area.",
 };
 
 export default async function ContactPage() {
@@ -35,7 +35,7 @@ export default async function ContactPage() {
               </a>
             </div>
             <div data-reveal>
-              <p className="label mb-3 text-stone">Where to find us</p>
+              <p className="label mb-3 text-stone">Address + area</p>
               <p className="flex items-center gap-3 text-xl text-paper">
                 <Icon name="pin" size={20} /> {settings.postal}
               </p>
@@ -54,7 +54,7 @@ export default async function ContactPage() {
             </div>
           </Reveal>
           <Reveal className="md:col-span-7 md:col-start-6">
-            <p className="mb-8 text-lg text-mist">Tell us a little about your site, your plans and your timing. Kyly or Aaron will come back to you, usually within a working day.</p>
+            <p className="mb-8 text-lg text-mist">Share a few details about your site, your plans and your timing. Kyly or Aaron will reply personally, usually within a working day.</p>
             <ContactForm />
           </Reveal>
         </div>

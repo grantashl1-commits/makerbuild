@@ -9,7 +9,7 @@ import { getCopy, getPhotoSet, getSettings, getTeam } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Meet Aaron, Kyly and the Maker Build team: a family-owned, award-winning building company in Kinloch.",
+  description: "Meet Aaron, Kyly and the Maker Build team: family-owned, award-winning builders based in Kinloch and building across the wider Taupō area.",
 };
 
 export default async function AboutPage() {
@@ -116,11 +116,11 @@ export default async function AboutPage() {
             <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
               <Eyebrow className="mb-5">Our people</Eyebrow>
               <SplitReveal className="display text-[clamp(2.4rem,4.6vw,4.6rem)] text-paper">
-                Good people <span className="concrete-text">build better homes</span>
+                Led on site <span className="concrete-text">by the owners</span>
               </SplitReveal>
               <Reveal className="mt-6">
                 <p className="text-lg leading-relaxed text-mist">
-                  Every Maker Build home is built by our own team, led on site by its directors. We bring apprentices through the trade alongside qualified builders, hold every build to the same standard, and are still here after you move in.
+                  Every Maker Build home is built by our own team and led on site by its directors. Apprentices learn the trade alongside our qualified builders, so skills and standards are passed on in person, and every build is held to the same standard.
                 </p>
               </Reveal>
             </div>
@@ -145,11 +145,11 @@ export default async function AboutPage() {
             <div className="md:col-span-5">
               <p className="label mb-5 text-cedar">Community</p>
               <SplitReveal className="display text-[clamp(2.4rem,4.6vw,4.6rem)]">
-                Proud to back <span className="concrete-text-dark">Kinloch</span>
+                Invested in <span className="concrete-text-dark">Kinloch</span>
               </SplitReveal>
               <Reveal className="mt-6">
                 <p className="text-lg leading-relaxed text-ink/70">
-                  From the Kinloch Beach Library and Toy Shed to the local junior league team, we love supporting the place we live and build.
+                  Kinloch is where we live as well as where we build. We support it where we can, from the Kinloch Beach Library and Toy Shed to the local junior league team.
                 </p>
               </Reveal>
             </div>
@@ -175,14 +175,14 @@ export default async function AboutPage() {
             </SplitReveal>
           </div>
           <Reveal className="space-y-6 md:col-span-4 md:col-start-9">
-            <p className="text-lg text-mist">We&rsquo;re always interested in hearing from skilled people who take pride in their work. Email us with a little about yourself and your experience.</p>
+            <p className="text-lg text-mist">We are always glad to hear from capable people who take pride in their work, whether you are a qualified builder or ready to start an apprenticeship. Email us with a little about yourself and your experience.</p>
             <a href={`mailto:${settings.email}?subject=Joining%20the%20Maker%20Build%20team`} className="label ulink inline-flex items-center gap-3 text-paper">
               <Icon name="mail" size={18} /> {settings.email}
             </a>
           </Reveal>
         </div>
         <Reveal className="mt-14">
-          <ArrowLink href="/projects">See what we build</ArrowLink>
+          <ArrowLink href="/projects">See our work</ArrowLink>
         </Reveal>
       </section>
     </>

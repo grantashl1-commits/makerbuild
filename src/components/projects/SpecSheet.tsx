@@ -40,7 +40,7 @@ export function SpecSheet({ name, spec, draft = false }: { name: string; spec: P
             What went into <span className="concrete-text">{name}</span>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-mist">
-            The selections behind this home, from the cladding to the tapware. If something here catches your eye, ask us about it.
+            The selections behind this home, from the cladding through to the tapware, set out so you can see exactly what went into it.
           </p>
         </div>
 
@@ -103,8 +103,8 @@ export function SpecSheet({ name, spec, draft = false }: { name: string; spec: P
       ) : null}
 
       <div className="mt-16 flex flex-col gap-8 border-t border-line pt-10 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-xl text-lg leading-relaxed text-mist">Planning your own build? We can tell you more about any selection in this home.</p>
-        <ArrowLink href="/contact">Ask about this home</ArrowLink>
+        <p className="max-w-xl text-lg leading-relaxed text-mist">Planning your own build? We can tell you more about any product or finish in this home.</p>
+        <ArrowLink href="/contact">Ask about selections</ArrowLink>
       </div>
     </section>
   );

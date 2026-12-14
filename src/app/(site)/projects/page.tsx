@@ -9,7 +9,7 @@ import { getAwards, getProjects } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Award-winning new homes, renovations and additions by Maker Build across Kinloch and the wider Taupō area.",
+  description: "Award-winning new homes, renovations and outdoor living built by Maker Build across Kinloch and the wider Taupō area.",
 };
 
 export default async function ProjectsPage() {
@@ -25,10 +25,10 @@ export default async function ProjectsPage() {
         eyebrow="Selected work"
         title={
           <>
-            Our <span className="concrete-text">homes</span>
+            The <span className="concrete-text">work</span>
           </>
         }
-        intro="Architectural new builds, renovations and additions across Kinloch and the wider Taupō area. Each one built by our own team, with a passion for perfect design and flawless finishes."
+        intro="Architectural new builds, renovations and outdoor rooms across Kinloch and the wider Taupō area, each one built by our own team and finished to the same standard."
         aside={
           <p className="label text-stone">
             {done.length} completed / {next.length} coming soon / {awards.length} awards
@@ -47,7 +47,7 @@ export default async function ProjectsPage() {
       <div className="px-gutter pb-6 pt-24">
         <Eyebrow className="mb-5">Home by home</Eyebrow>
         <SplitReveal className="display max-w-[16ch] text-[clamp(2.6rem,6vw,6rem)] text-paper">
-          Scroll through <span className="concrete-text">every build</span>
+          Every build, <span className="concrete-text">up close</span>
         </SplitReveal>
       </div>
       <ProjectScroll projects={story} awards={awards} />
