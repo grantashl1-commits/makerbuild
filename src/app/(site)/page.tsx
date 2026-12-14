@@ -59,7 +59,7 @@ export default async function Home() {
           <>
             <Eyebrow>Featured home</Eyebrow>
             <p className="display max-w-[16ch] text-[clamp(2.2rem,5vw,5rem)] text-paper">
-              Turned to the view. <span className="concrete-text">Built to the last detail.</span>
+              Architecturally designed. <span className="concrete-text">Built in Kinloch.</span>
             </p>
           </>
         }
@@ -186,7 +186,7 @@ export default async function Home() {
           <div>
             <Eyebrow className="mb-5">Services</Eyebrow>
             <SplitReveal className="display max-w-[14ch] text-[clamp(2.6rem,6vw,6rem)] text-paper">
-              Build new, <span className="concrete-text">or build on</span>
+              Build new, <span className="concrete-text">or make it new</span>
             </SplitReveal>
           </div>
           <ArrowLink href="/services">How we work</ArrowLink>

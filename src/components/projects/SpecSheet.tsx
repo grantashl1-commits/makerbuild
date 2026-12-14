@@ -40,7 +40,7 @@ export function SpecSheet({ name, spec, draft = false }: { name: string; spec: P
             What went into <span className="concrete-text">{name}</span>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-mist">
-            The selections behind this home, from the cladding through to the tapware, set out so you can see exactly what went into it.
+            The selections behind this home, from the cladding through to the tapware.
           </p>
         </div>
 

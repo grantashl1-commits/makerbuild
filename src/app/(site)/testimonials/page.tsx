@@ -64,7 +64,7 @@ export default async function TestimonialsPage() {
           </div>
           <Reveal className="flex flex-col gap-6 md:col-span-4 md:col-start-9">
             <a href={settings.facebook} target="_blank" rel="noreferrer" className="label ulink inline-flex w-fit items-center gap-3 text-paper">
-              <Icon name="facebook" size={18} /> Leave a review
+              <Icon name="facebook" size={18} /> Review on Facebook
             </a>
             <ArrowLink href="/contact">Start your project</ArrowLink>
           </Reveal>

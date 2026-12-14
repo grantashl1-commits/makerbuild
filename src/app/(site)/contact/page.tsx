@@ -54,7 +54,7 @@ export default async function ContactPage() {
             </div>
           </Reveal>
           <Reveal className="md:col-span-7 md:col-start-6">
-            <p className="mb-8 text-lg text-mist">Share a few details about your site, your plans and your timing. Kyly or Aaron will reply personally, usually within a working day.</p>
+            <p className="mb-8 text-lg text-mist">Share a few details about your site, your plans and your timing. Kyly or Aaron will come back to you, usually within a working day.</p>
             <ContactForm />
           </Reveal>
         </div>

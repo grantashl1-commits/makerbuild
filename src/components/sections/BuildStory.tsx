@@ -22,10 +22,10 @@ export const buildStages = [
   { title: "Roof on, closed in", text: "Roofing, windows and doors go on. Once the house is closed in, the interior stays dry." },
   { title: "Wiring and plumbing", text: "Electricians and plumbers rough in while the walls are still open." },
   { title: "Insulation and gib", text: "Insulation goes in, then gib board lines the walls and ceilings." },
-  { title: "Paint and finishing", text: "Plastering, paint, the fireplace and the finishing joinery. This is where the detail shows." },
+  { title: "Paint and finishing", text: "Plastering, paint, the fireplace and the finishing joinery." },
   { title: "Furnished", text: "Your furniture and lighting go in, and the house starts to feel like yours." },
   { title: "Landscaped", text: "Deck, lawn, planting and trees tie the house to the site." },
-  { title: "Moving in", text: "The keys are handed over, the lights come on, and it is home." },
+  { title: "Moving in", text: "The keys are handed over, the lights come on, and it's home." },
 ];
 
 /* ---------- Geometry (1 m = 40 units) ---------- */

@@ -34,8 +34,8 @@ export function ContactForm() {
     return (
       <div className="flex min-h-[420px] flex-col justify-center border border-line p-10" role="status">
         <Icon name="check" size={40} className="mb-8 text-glow" />
-        <p className="display text-[clamp(2rem,3.5vw,3.5rem)] text-paper">Thank you, we have it.</p>
-        <p className="mt-4 max-w-md text-lg text-mist">Kyly or Aaron will be in touch, usually within a working day, to talk through your project.</p>
+        <p className="display text-[clamp(2rem,3.5vw,3.5rem)] text-paper">Thanks, we&rsquo;ve got it.</p>
+        <p className="mt-4 max-w-md text-lg text-mist">Kyly or Aaron will read it and be in touch.</p>
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function ContactForm() {
       </label>
       <label className="block sm:col-span-2">
         <span className="label text-stone">Message *</span>
-        <textarea name="message" required rows={5} className="field resize-y" placeholder="Your site, plans, budget and timing" />
+        <textarea name="message" required rows={5} className="field resize-y" placeholder="Tell us about your site, plans and timing" />
       </label>
       {/* Honeypot: real people never see or fill this in. */}
       <label className="hidden" aria-hidden>

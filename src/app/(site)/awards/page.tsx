@@ -37,7 +37,7 @@ export default async function AwardsPage() {
             Recognition, <span className="concrete-text">earned on site.</span>
           </>
         }
-        intro="We build every home as though it will be judged. In 2021, two were: both won Gold at the Registered Master Builders House of the Year, both won their category, and both were named in the national Top 100."
+        intro="We build every home as though it will be judged. In 2021, two were, and both came home with Gold."
         media={night[0]}
       />
 
@@ -120,7 +120,7 @@ export default async function AwardsPage() {
             </SplitReveal>
           </div>
           <Reveal className="md:col-span-4 md:col-start-9">
-            <p className="text-lg text-mist">The team at the 2021 Registered Master Builders House of the Year awards for the Bay of Plenty &amp; Central Plateau region. Each award belongs to everyone who worked on those two builds, so we celebrated them together.</p>
+            <p className="text-lg text-mist">The team at the 2021 Registered Master Builders House of the Year awards for the Bay of Plenty &amp; Central Plateau region. Each award belongs to everyone who worked on those two builds.</p>
           </Reveal>
         </div>
         <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4" stagger={0.06}>
