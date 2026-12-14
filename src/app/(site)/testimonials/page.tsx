@@ -8,7 +8,7 @@ import { getSettings, getTestimonials } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Testimonials",
-  description: "What Maker Build clients say about building with Aaron, Kyly and the team.",
+  description: "What clients say about building with Aaron, Kyly and the Maker Build team.",
 };
 
 export default async function TestimonialsPage() {
@@ -23,7 +23,7 @@ export default async function TestimonialsPage() {
             Every build, <span className="concrete-text">one to recommend.</span>
           </>
         }
-        intro="That's the standard Aaron sets for every job, and the best judges of it are the people we build for."
+        intro="That is the standard Aaron sets for every job, and the people we build for are best placed to judge it."
       />
 
       <section className="px-gutter pb-24 md:pb-36">
@@ -60,11 +60,11 @@ export default async function TestimonialsPage() {
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <Eyebrow className="mb-5">Built with us?</Eyebrow>
-            <SplitReveal className="display text-[clamp(2.4rem,5vw,5rem)] text-paper">We&rsquo;d love to hear how it went.</SplitReveal>
+            <SplitReveal className="display text-[clamp(2.4rem,5vw,5rem)] text-paper">Tell us how your build went.</SplitReveal>
           </div>
           <Reveal className="flex flex-col gap-6 md:col-span-4 md:col-start-9">
             <a href={settings.facebook} target="_blank" rel="noreferrer" className="label ulink inline-flex w-fit items-center gap-3 text-paper">
-              <Icon name="facebook" size={18} /> Leave a review on Facebook
+              <Icon name="facebook" size={18} /> Review on Facebook
             </a>
             <ArrowLink href="/contact">Start your project</ArrowLink>
           </Reveal>

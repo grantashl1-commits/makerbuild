@@ -36,9 +36,9 @@ const v = (name: string, caption?: string): VideoMedia => ({
 
 export const settings: SiteSettings = {
   name: "Maker Build",
-  tagline: "Your local award-winning Kinloch building company.",
+  tagline: "Award-winning, family-owned builders in Kinloch.",
   description:
-    "Award-winning, family-owned building business based in Kinloch and serving the wider Taupō area. Design + build, renovations, alterations and additions.",
+    "Award-winning, family-owned builders based in Kinloch, serving the wider Taupō area. Design and build new homes, renovations, alterations and additions.",
   email: "info@makerbuild.co.nz",
   phone: "027 812 4902",
   phoneHref: "+64278124902",
@@ -135,11 +135,11 @@ export const projects: Project[] = [
     status: "Completed",
     featured: true,
     summary:
-      "A 330m² pavilion-style home on the edge of Kinloch Village, framed around views of Lake Taupō and Mount Ruapehu.",
+      "A 330 m² home of three gabled pavilions on the edge of Kinloch Village, sited to frame views across Lake Taupō to Mount Ruapehu.",
     body: [
-      "Lacebark is a series of gabled pavilions laid out along the land, each one turned to catch the light and the long views across Lake Taupō to Mount Ruapehu.",
-      "Designed by Project Zero Architecture and finished in September 2020, it's clad in cedar and Linea Oblique vertical weatherboards. Cedar warms the entry and living pavilions, while dark vertical cladding keeps the forms crisp against the landscape. Inside, full-height gable glazing, a central fireplace and generous living spaces open straight onto the lawn.",
-      "At the 2021 Registered Master Builders House of the Year it won a Gold Award and the New Home $1M – $1.5M category, and was named in the national Top 100. It was also featured in House of the Year: Inspiring Homes as 'The wide view yonder'.",
+      "The pavilions are laid along the land, each one turned to take in the light and the long view across the lake.",
+      "Designed by Project Zero Architecture and completed in September 2020, it is clad in cedar and Linea Oblique vertical weatherboards. Cedar brings warmth to the entry and living pavilions, while the dark vertical cladding keeps each form crisp against the landscape. Inside, full-height glazing fills the gable ends, a central fireplace anchors the living pavilion, and the living spaces open straight onto the lawn.",
+      "At the 2021 Registered Master Builders House of the Year, Lacebark won a Gold Award and the New Home $1M – $1.5M category, and was named in the national Top 100. It also appears in House of the Year: Inspiring Homes as 'The wide view yonder'.",
     ],
     facts: [
       { label: "Location", value: "Kinloch, Taupō" },
@@ -185,11 +185,11 @@ export const projects: Project[] = [
     status: "Completed",
     featured: true,
     summary:
-      "Our own showhome on The Fairways, Kinloch, which won Gold and the Builders Own Home category in the 2021 House of the Year.",
+      "Our own showhome on The Fairways in Kinloch, awarded Gold and the Builders Own Home category at the 2021 House of the Year.",
     body: [
-      "Built on The Fairways subdivision, wrapped around New Zealand's only Jack Nicklaus-designed golf course, this is the home we built to show what Maker Build is about.",
-      "Crisp white forms sit against dark and cedar cladding, with decks stepping out onto the landscape. Inside there's a calm material palette of timber, matte black and soft stone, with joinery by Palazzo Kitchens, a butler's pantry, and a hard-working laundry and mudroom.",
-      "In July 2021 it took a Gold Award and the regional Builders Own Home category at the Registered Master Builders House of the Year, and was named in the national Top 100.",
+      "Set on The Fairways, the subdivision wrapped around New Zealand's only Jack Nicklaus-designed golf course, this is the home we built to show what Maker Build is about.",
+      "Crisp white forms sit against dark and cedar cladding, and decks step out onto the landscape. Inside, the palette keeps to timber, matte black and soft stone, with kitchen joinery by Palazzo Kitchens, a butler's pantry, and a laundry and mudroom planned for everyday use.",
+      "In July 2021 it won a Gold Award and the regional Builders Own Home category at the Registered Master Builders House of the Year, and was named in the national Top 100.",
     ],
     facts: [
       { label: "Location", value: "The Fairways, Kinloch" },
@@ -243,10 +243,10 @@ export const projects: Project[] = [
     status: "Completed",
     featured: true,
     summary:
-      "An architectural home in Kinloch designed with Mount Maunganui-based Object Office Architects, built in brick and timber around a sheltered courtyard.",
+      "An architectural home in Kinloch, designed with Mount Maunganui practice Object Office Architects, built in brick and timber around a sheltered courtyard.",
     body: [
-      "Designed in collaboration with Object Office Architects, the Courtyard Lake House pairs solid brick forms with warm timber, arranged around a courtyard that shelters outdoor living from the wind.",
-      "Work started on site in Kinloch in autumn 2025, with the foundations going in above the lake. We'll be sharing more of the finished home very soon.",
+      "Designed with Object Office Architects, the Courtyard Lake House pairs solid brick forms with warm timber, arranged around a courtyard that keeps outdoor living out of the wind.",
+      "Work began on site in Kinloch in March 2025, with the foundations set above the lake. More of the finished home will be shown here soon.",
     ],
     facts: [
       { label: "Location", value: "Kinloch, Lake Taupō" },
@@ -279,10 +279,10 @@ export const projects: Project[] = [
     type: "New build",
     status: "Completed",
     summary:
-      "A low, dark-clad home with cedar accents in Acacia Bay, built from the ground up and handed over just in time for Christmas 2024.",
+      "A low, dark-clad home with cedar accents, built from the ground up in Acacia Bay and handed over in time for Christmas 2024.",
     body: [
-      "This Acacia Bay home started as a render in September 2023 and was handed over to its owners in December 2024.",
-      "Long, low forms in dark cladding with cedar accents sit quietly into the hillside, with a generous garage and entry wing.",
+      "This home began as a render in September 2023, was framed up in July 2024, and was handed over to its owners in December 2024.",
+      "Long, low forms in dark cladding, picked out in cedar, sit quietly into the hillside, with a generous garage and entry wing.",
     ],
     facts: [
       { label: "Location", value: "Acacia Bay, Taupō" },
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     summary:
       "A two-storey family home in dark standing-seam cladding, wrapped around a sheltered pool courtyard above the lake.",
     body: [
-      "Sharp gabled forms in dark metal cladding wrap around a private pool courtyard, shutting out the street and opening up to the lake.",
+      "Sharp gabled forms in dark metal cladding wrap a private pool courtyard, closed to the street and open to the lake.",
       "Inside, the palette turns warm: timber batten screens, tactile tiling and soft natural light, with a gallery stair that ties the two levels together.",
     ],
     facts: [
@@ -354,9 +354,9 @@ export const projects: Project[] = [
     year: "2019",
     type: "New build",
     status: "Completed",
-    summary: "A Kinloch home in brick and dark vertical cladding, closed in just eight weeks after the floor went down.",
+    summary: "A Kinloch home in brick and dark vertical cladding, closed in eight weeks after the floor went down.",
     body: [
-      "Karaka Place was looking sharp only eight weeks after the floor went down, with the team making the most of a beautiful autumn in 2019.",
+      "Eight weeks after the floor went down, Karaka Place was already showing its finished form, with the team making the most of a fine autumn in 2019.",
     ],
     facts: [
       { label: "Location", value: "Kinloch" },
@@ -378,8 +378,8 @@ export const projects: Project[] = [
     summary:
       "An outdoor room built for long Taupō summers: a black pergola, an outdoor fireplace lounge and a pool wrapped in hardwood decking.",
     body: [
-      "Outdoor living treated as another room of the house, with a black pergola framing a garden walk to an outdoor fireplace lounge.",
-      "Hardwood decking wraps the pool and leads straight back to the living spaces, built to the same finish standard as the interiors.",
+      "Outdoor living treated as another room of the house, with a black pergola framing a garden walk through to an outdoor fireplace lounge.",
+      "Hardwood decking wraps the pool and leads straight back to the living spaces, finished to the same standard as the interiors.",
     ],
     facts: [
       { label: "Scope", value: "Landscape structures + outdoor living" },
@@ -406,13 +406,13 @@ export const services: Service[] = [
   {
     slug: "design-build",
     title: "Design + Build",
-    lede: "Your dream home, from a blank site to handing over the keys.",
+    lede: "A new home, from bare land to handover.",
     body:
-      "We work closely with local Architectural Designers & Architects to design and build your dream home from scratch. Already have plans? We can bring these to reality. We encourage our clients to be as involved as they choose in the process.",
+      "We work alongside local architectural designers and architects to design and build your home from scratch. Already have plans? We will build from them. Either way, you can be as involved as you choose.",
     points: [
-      "Introductions to trusted local designers + architects",
-      "Pricing and buildability input while plans are drawn",
-      "Build-ready plans brought to life",
+      "Introductions to local designers + architects we trust",
+      "Pricing and buildability advice while plans are drawn",
+      "Your own plans, taken through to a finished home",
       "Be as involved as you like, start to finish",
     ],
     image: img("/media/projects/lacebark/03.jpg", "Living pavilion with full-height glazing"),
@@ -421,13 +421,13 @@ export const services: Service[] = [
   {
     slug: "renovation",
     title: "Renovation + Alteration + Addition",
-    lede: "Change the home you have into the home you want.",
+    lede: "Your existing home, extended, altered or reworked throughout.",
     body:
-      "We can help you with any change you want to make to your existing property. Whether you want to add-on, alter or change your home completely, our team can help you with this.",
+      "We take on any change to your existing home, from a single room to the whole house, built by the same team as our new homes.",
     points: [
       "Additions and extensions",
       "Kitchen, bathroom + interior alterations",
-      "Whole-home transformations",
+      "Whole-home renovations",
       "Outdoor living, decks + pergolas",
     ],
     image: img("/media/projects/pergola/01.jpg", "Black pergola and outdoor lounge"),
@@ -437,23 +437,23 @@ export const services: Service[] = [
 
 export const process: ProcessStep[] = [
   {
-    title: "Talk it through",
-    body: "Tell us about the site, the brief and the budget. We'll be straight with you about what's possible and what it will take.",
+    title: "Brief and budget",
+    body: "We start with your site, your brief and your budget, and give you a straight answer on what is achievable and what it will take to build.",
     image: img("/media/team/group-2.jpg", "The Maker Build team by the lake"),
   },
   {
-    title: "Design with the right people",
-    body: "We bring in local Architectural Designers & Architects, or work from your plans, adding buildability and pricing input as the design comes together.",
+    title: "Design with the build in mind",
+    body: "We bring in a local architect or architectural designer, or work from your existing plans, and give early pricing and buildability advice while the plans are still on paper.",
     image: img("/media/projects/courtyard-lake-house/render.jpg", "Architectural design for the Courtyard Lake House"),
   },
   {
-    title: "Build it properly",
-    body: "Our own LBP-qualified builders run the site, from slab and frame to the last piece of trim, and you're kept informed at every stage.",
+    title: "Our own team on site",
+    body: "Our qualified builders run your site, from slab and frame through to the last length of trim, and you are kept informed at every stage of the programme.",
     video: videos.timelapseA,
   },
   {
-    title: "Hand over something to be proud of",
-    body: "Flawless finishes, a thorough walk-through and a team that's still around after you move in. Every Maker Build experience should be one to recommend.",
+    title: "Handover, and after you move in",
+    body: "We walk through the completed home with you, finish by finish, before the keys change hands, and the team is still around once you have moved in. Every project should be one you would recommend.",
     image: img("/media/projects/lacebark/02.jpg", "Finished home glowing at dusk"),
   },
 ];
@@ -462,13 +462,13 @@ export const team: TeamMember[] = [
   {
     name: "Aaron Haynes",
     role: "Owner + Director",
-    bio: "A Licensed Building Practitioner with a passion for considered design and flawless finishes, Aaron leads every Maker Build site. His focus is simple: a home built properly, and a client experience worth recommending.",
+    bio: "Aaron is a Licensed Building Practitioner and leads our sites. He cares about good design and is exacting about the finish. His focus is simple: a home built properly, and a client glad to recommend the experience.",
     photo: img("/media/team/aaron.jpg", "Aaron Haynes"),
   },
   {
     name: "Kyly Haynes",
     role: "Owner, Contracts + Interiors",
-    bio: "Kyly runs the Maker Build office and is your main point of contact for building contracts, accounts and health and safety. She also leads our interior design, helping clients bring the finishes, fixtures and colours of their home together.",
+    bio: "Kyly runs the Maker Build office and is your main contact for building contracts, accounts, and health and safety. She also leads our interior design, helping you bring the finishes, fixtures and colours of your home together.",
     photo: img("/media/team/kyly.jpg", "Kyly Haynes"),
   },
   {
@@ -480,25 +480,25 @@ export const team: TeamMember[] = [
   {
     name: "Josh Plumridge",
     role: "Qualified Builder",
-    bio: "Josh trained and worked as a chef before moving into building, and completed his building qualification in record time. He now works across every stage of our builds as a qualified builder.",
+    bio: "Josh trained and worked as a chef before coming to building, completed his qualification in record time, and now works across every stage of our builds as a qualified builder.",
     photo: img("/media/team/josh.jpg", "Josh Plumridge"),
   },
   {
     name: "Cam Reynolds",
     role: "Qualified Builder",
-    bio: "Cam swapped a career as a professional scooter rider for the building trade, and is now a qualified builder with the Maker Build team.",
+    bio: "Cam left a career as a professional scooter rider for the building trade, and is now a qualified builder on the Maker Build team.",
     photo: img("/media/team/cam.jpg", "Cam Reynolds"),
   },
   {
     name: "James Gurnell",
     role: "Final Year Apprentice",
-    bio: "James came to building as an adult apprentice after time spent travelling, and is now in the final year of his apprenticeship. He has taken to the trade naturally and is building his skills across every stage of our projects.",
+    bio: "James came to building as an adult apprentice after time spent travelling. Now in the final year of his apprenticeship, he has taken to the trade naturally and is gaining experience across every stage of our builds.",
     photo: img("/media/team/james.jpg", "James Gurnell"),
   },
   {
     name: "Coop",
     role: "Apprentice",
-    bio: "Coop is the newest member of the Maker Build team, learning the trade on site in Kinloch.",
+    bio: "Coop is the newest member of the team, learning the trade on our Kinloch sites.",
     photo: img("/media/team/coop.jpg", "Coop, Maker Build apprentice, on site in Kinloch"),
   },
 ];
@@ -519,12 +519,12 @@ export const life: Media[] = [
   img("/media/life/fb21.jpg", "Team dinner"),
   img("/media/life/fb15.jpg", "Three of the crew at summer camp in Connecticut, 2023"),
   img("/media/life/fb58.jpg", "Morning tea delivered to site"),
-  img("/media/life/fb60.jpg", "Junior league team in Maker Build sponsored kits"),
-  img("/media/life/fb65.jpg", "The Kinloch Beach Library and Toy Shed, proudly sponsored by Maker Build"),
+  img("/media/life/fb60.jpg", "The local junior league team in Maker Build sponsored kits"),
+  img("/media/life/fb65.jpg", "The Kinloch Beach Library and Toy Shed, sponsored by Maker Build"),
   img("/media/life/fb12.jpg", "Aaron in a star-spangled vest"),
   img("/media/life/fb11.jpg", "Setting out a new build in Kinloch"),
   img("/media/life/fb16.jpg", "The Maker Build team"),
-  img("/media/life/fb06.jpg", "Aaron and Andy, now co-directors, March 2025"),
+  img("/media/life/fb06.jpg", "Aaron and Andy, co-directors since March 2025"),
 ];
 
 export const awardNight: Media[] = [
@@ -537,10 +537,10 @@ export const awardNight: Media[] = [
 ];
 
 export const press: Media[] = [
-  img("/media/press/fb22.jpg", "As featured in UNO magazine"),
+  img("/media/press/fb22.jpg", "The UNO magazine feature, beside the issue it ran in"),
   img("/media/press/fb24.jpg", "'Family first' feature spread in UNO magazine"),
   img("/media/press/fb20.jpg", "'The wide view yonder' in House of the Year: Inspiring Homes"),
-  img("/media/press/fb23.jpg", "Feature spread with the team photo"),
+  img("/media/press/fb23.jpg", "Inside the feature, with the team photo"),
 ];
 
 export const onSite: Media[] = [
@@ -565,22 +565,22 @@ export const copy = {
     heroEyebrow: "Kinloch / Lake Taupō / New Zealand",
     heroTitle: "Award-winning homes. Family built.",
     heroSub:
-      "Maker Build is an award-winning, family-owned building business, based in Kinloch and serving the wider Taupō area.",
+      "Maker Build is family owned and based in Kinloch. We build new homes, renovations and additions across the wider Taupō area.",
     intro:
-      "Aaron and Kyly Haynes run Maker Build the way they'd want their own home built: straight answers, a dedicated team on site, and finishes that stand up to close inspection. New architectural homes, renovations or additions, every project receives the same LBP-qualified builders and the same obsession with detail.",
+      "Aaron and Kyly Haynes run Maker Build the way they would want their own home built: straight answers, a dedicated team on site, and finishes that hold up to close inspection. Every project, from a new architectural home to an addition, gets the same qualified builders and attention to detail.",
     marquee: ["Award-winning", "Family owned", "Kinloch + Taupō"],
     awardsTitle: "Two homes entered. Two Gold awards.",
     awardsBody:
-      "In 2021 we entered two homes in the Registered Master Builders House of the Year. Both won Gold, both won their category, and both were named among New Zealand's Top 100 homes.",
+      "In 2021 we entered two homes in the Registered Master Builders House of the Year. Both won Gold, both won their category, and both were named in the national Top 100.",
   },
   about: {
     title: "Family owned. Kinloch made.",
     teamBanner: img("/media/team/crew-panorama.jpg", "The Maker Build team on the hill above Lake Taupō"),
     familyPhoto: img("/media/team/family.jpg", "Aaron and Kyly Haynes with their two kids"),
-    familyCaption: "Aaron, Kyly and the kids",
+    familyCaption: "Aaron and Kyly, with their two children",
     story: [
-      "Maker Build is owned by husband and wife Aaron and Kyly Haynes, joined in 2025 by long-time team member Andy Todd as a Director. Aaron leads the sites, Kyly runs the office, contracts and interiors, and Andy runs the build programme as Site Foreman.",
-      "We're based in Kinloch and build across the wider Taupō area, and we're proud to support the community we build in, from the Kinloch Beach Library and Toy Shed to the local junior league team.",
+      "Maker Build is owned by husband and wife Aaron and Kyly Haynes. Andy Todd, part of the team since 2018, joined them as a part owner and Director in 2025. Aaron leads the sites, Kyly runs the office, contracts and interiors, and Andy keeps the build programme on track as Site Foreman.",
+      "We are based in Kinloch and build across the wider Taupō area. Because we live where we build, every home we finish is one our neighbours will see.",
     ],
   },
 };

@@ -76,7 +76,7 @@ export function ProjectsGrid({ projects, awards }: { projects: Project[]; awards
     <div>
       <div className="mb-8 flex flex-col gap-4 px-gutter md:mb-10 md:flex-row md:items-end md:justify-between">
         <p className="label text-stone">
-          {new Set(tiles.map((t) => t.p.slug)).size} homes / select any photo to see the project
+          {new Set(tiles.map((t) => t.p.slug)).size} homes / select a photo to view the project
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Filter projects">
           {filters.map((f) => (

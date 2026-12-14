@@ -13,7 +13,7 @@ import { getPhotoSet, getServices, getVideos } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Design + build, renovations, alterations and additions in Kinloch and the wider Taupō area.",
+  description: "Design and build new homes, renovations, alterations and additions by Maker Build, an award-winning builder in Kinloch and the wider Taupō area.",
 };
 
 export default async function ServicesPage() {
@@ -25,10 +25,10 @@ export default async function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Build new. <span className="concrete-text">Or make it new.</span>
+            New or existing. <span className="concrete-text">One standard.</span>
           </>
         }
-        intro="A new home from a blank site, or a change to the one you love. Either way you get the same LBP-qualified team, the same straight answers and the same obsession with the finish."
+        intro="Whether you are starting on an empty section or changing the house you live in, you get the same qualified builders, straight answers and a close eye on the finish."
         video={videos.onSite}
       />
 
@@ -67,7 +67,7 @@ export default async function ServicesPage() {
         <div className="mb-10 max-w-3xl">
           <Eyebrow className="mb-5">How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-            Four steps. <span className="concrete-text">No surprises.</span>
+            Four steps, <span className="concrete-text">one builder.</span>
           </SplitReveal>
         </div>
         <ProcessStory steps={process} />
@@ -84,7 +84,7 @@ export default async function ServicesPage() {
             <SplitReveal className="display text-[clamp(2.4rem,5vw,5rem)] text-paper">From slab to frame</SplitReveal>
           </div>
           <Reveal className="md:col-span-4 md:col-start-9">
-            <p className="text-lg text-mist">Time-lapses straight off our Kinloch sites. Watch a home stand up in seconds.</p>
+            <p className="text-lg text-mist">Time-lapse footage from our Kinloch sites, with the frame of a home going up in a few seconds.</p>
           </Reveal>
         </div>
         <Reveal className="grid gap-4 md:grid-cols-2" stagger={0.12}>
@@ -105,7 +105,7 @@ export default async function ServicesPage() {
           ))}
         </Reveal>
         <Reveal className="mt-16">
-          <ArrowLink href="/contact">Talk to us about your project</ArrowLink>
+          <ArrowLink href="/contact">Discuss your build</ArrowLink>
         </Reveal>
       </section>
     </>

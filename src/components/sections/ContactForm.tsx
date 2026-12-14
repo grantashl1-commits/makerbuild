@@ -22,11 +22,11 @@ export function ContactForm() {
         body: JSON.stringify(data),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) throw new Error(json.error || "Something went wrong. Please email us directly.");
+      if (!res.ok) throw new Error(json.error || "Your enquiry could not be sent. Please email us directly.");
       form.reset();
       setState({ status: "sent" });
     } catch (err) {
-      setState({ status: "error", message: err instanceof Error ? err.message : "Something went wrong." });
+      setState({ status: "error", message: err instanceof Error ? err.message : "Your enquiry could not be sent." });
     }
   }
 
@@ -35,7 +35,7 @@ export function ContactForm() {
       <div className="flex min-h-[420px] flex-col justify-center border border-line p-10" role="status">
         <Icon name="check" size={40} className="mb-8 text-glow" />
         <p className="display text-[clamp(2rem,3.5vw,3.5rem)] text-paper">Thanks, we&rsquo;ve got it.</p>
-        <p className="mt-4 max-w-md text-lg text-mist">Kyly or Aaron will be in touch shortly. We can&rsquo;t wait to hear more about your project.</p>
+        <p className="mt-4 max-w-md text-lg text-mist">Kyly or Aaron will read it and be in touch.</p>
       </div>
     );
   }
@@ -62,7 +62,7 @@ export function ContactForm() {
         <span className="label text-stone">Project type</span>
         <select name="projectType" className="field" defaultValue="">
           <option value="" disabled>
-            Choose one
+            Select one
           </option>
           {projectTypes.map((t) => (
             <option key={t}>{t}</option>

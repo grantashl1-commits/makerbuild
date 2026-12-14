@@ -16,16 +16,16 @@ import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
  */
 
 export const buildStages = [
-  { title: "Set out", text: "The site is surveyed and pegged. String lines mark exactly where your home will sit." },
-  { title: "Slab", text: "Boxing, steel and pipes go in, then the slab is poured and left to cure." },
-  { title: "Frames up", text: "Wall frames and roof trusses are stood. For the first time you can walk through your rooms." },
-  { title: "Roof on, closed in", text: "Roof, windows and doors go on, so the inside stays dry from here." },
-  { title: "Wiring and plumbing", text: "The electrician and plumber rough in while the walls are still open." },
-  { title: "Insulation and gib", text: "Insulation goes in, then gib board lines every wall." },
+  { title: "Set out", text: "Surveyed and pegged, with string lines marking exactly where your home will sit on the site." },
+  { title: "Slab", text: "Boxing, reinforcing steel and under-slab plumbing go in, then the slab is poured and left to cure." },
+  { title: "Frames up", text: "Wall frames and roof trusses are stood, and for the first time you can walk through the rooms." },
+  { title: "Roof on, closed in", text: "Roofing, windows and doors go on. Once the house is closed in, the interior stays dry." },
+  { title: "Wiring and plumbing", text: "Electricians and plumbers rough in while the walls are still open." },
+  { title: "Insulation and gib", text: "Insulation goes in, then gib board lines the walls and ceilings." },
   { title: "Paint and finishing", text: "Plastering, paint, the fireplace and the finishing joinery." },
-  { title: "Furnished", text: "Your furniture, your lighting, the pieces that make it yours." },
+  { title: "Furnished", text: "Your furniture and lighting go in, and the house starts to feel like yours." },
   { title: "Landscaped", text: "Deck, lawn, planting and trees tie the house to the site." },
-  { title: "Moving in", text: "Keys handed over. The lights come on, and it's home." },
+  { title: "Moving in", text: "The keys are handed over, the lights come on, and it's home." },
 ];
 
 /* ---------- Geometry (1 m = 40 units) ---------- */

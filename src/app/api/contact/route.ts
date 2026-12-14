@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please fill in your name, email and message." }, { status: 400 });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) {
-    return NextResponse.json({ error: "That email address doesn't look right." }, { status: 400 });
+    return NextResponse.json({ error: "Please check your email address." }, { status: 400 });
   }
 
   const tasks: Promise<unknown>[] = [];
@@ -109,7 +109,7 @@ export async function POST(req: Request) {
   const failed = results.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
   failed.forEach((f) => console.error("[contact]", f.reason));
   if (failed.length === results.length) {
-    return NextResponse.json({ error: "We couldn't send that just now. Please email info@makerbuild.co.nz." }, { status: 502 });
+    return NextResponse.json({ error: "Your enquiry could not be sent just now. Please email info@makerbuild.co.nz." }, { status: 502 });
   }
   return NextResponse.json({ ok: true, delivered: true });
 }

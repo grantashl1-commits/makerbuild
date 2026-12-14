@@ -59,7 +59,7 @@ export default async function Home() {
           <>
             <Eyebrow>Featured home</Eyebrow>
             <p className="display max-w-[16ch] text-[clamp(2.2rem,5vw,5rem)] text-paper">
-              Designed for the landscape. <span className="concrete-text">Built for a lifetime.</span>
+              Architecturally designed. <span className="concrete-text">Built in Kinloch.</span>
             </p>
           </>
         }
@@ -87,7 +87,7 @@ export default async function Home() {
             <div>
               <Eyebrow className="mb-5">Selected work</Eyebrow>
               <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-                Our <span className="concrete-text">homes</span>
+                Our <span className="concrete-text">builds</span>
               </SplitReveal>
             </div>
             <ArrowLink href="/projects" className="hidden md:inline-flex">
@@ -220,7 +220,7 @@ export default async function Home() {
         <div className="mb-10 max-w-3xl">
           <Eyebrow className="mb-5">How we build</Eyebrow>
           <SplitReveal className="display text-[clamp(2.6rem,6vw,6rem)] text-paper">
-            First chat <span className="concrete-text">to final handover</span>
+            From the brief <span className="concrete-text">to the keys</span>
           </SplitReveal>
         </div>
         <ProcessStory steps={process} />
